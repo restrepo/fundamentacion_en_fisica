@@ -22,6 +22,8 @@ El kit (plantilla, scripts y un ejemplo) vive en el repositorio `restrepo/califi
 assets/plantilla.html           plantilla con marcadores __…__
 scripts/construir.py            JSON del examen → página lista para publicar
 scripts/verificar.py            prueba los dos modos con Playwright
+scripts/calificaciones.py       notas por estudiante + fotos → página «Calificaciones» (sección 7)
+assets/plantilla_calificaciones.html  plantilla de esa página
 ejemplos/parcial-2-2025-2.json  ejemplo completo (Parcial 2, dinámica newtoniana)
 ```
 
@@ -156,3 +158,33 @@ Si preguntan cómo se ve el modo estudiante en cada asistente, comparte estas co
 - ChatGPT: https://chatgpt.com/share/6aed1be8-b290-83e8-a2e3-c76cd58fa384
 
 Son ejemplos de uso, no una calibración: las tres se hicieron mientras se ajustaban las reglas de LaTeX y de evaluación, así que una versión posterior de las instrucciones puede dar resultados distintos.
+
+## 7. Calificar una tanda de exámenes recibidos por formulario
+
+Cuando el profesor pida calificar los exámenes que los estudiantes subieron con el formulario de Google del curso (https://bit.ly/fundamentacionenfisica20), el resultado es una página «Calificaciones» publicada como artefacto **privado**: un listado con la nota de cada uno y una pestaña por estudiante con lo que escribió, el puntaje de cada apartado con su justificación y las fotos de sus páginas.
+
+**Todo lo de este paso tiene datos de estudiantes: trabaja en una carpeta fuera del repositorio** (el scratchpad) y nunca hagas commit de esas notas, fotos ni del HTML generado.
+
+1. **Respuestas.** Lee la hoja de respuestas del formulario (Google Sheets o el CSV adjunto) y filtra por la fecha del examen. Cada fila trae nombre, identificación, correo, hora y los enlaces de Drive de las fotos.
+2. **Fotos.** Descárgalas con el conector de Google Drive (`download_file_content`) y cópialas como `CARPETA/orig/eN-pK.jpg` (estudiante N, página K; `eN-p2b.jpg` para una foto repetida o de respaldo). Anota las que lleguen giradas para `--rotar`.
+3. **Calificar.** Mira cada foto y califica cada apartado con la rúbrica de `examen.json` y los criterios del modo profesor: transcribe lo que escribió el estudiante, las unidades solo se exigen en la respuesta final y los criterios de aceptación del JSON (por ejemplo, 1591 o 1592 vueltas). Escribe `CARPETA/notas_eN.txt`:
+   ```
+   e1 Nombre Completo 1234567890 correo@udea.edu.co 26 nov 11:17
+   nota_envio: (opcional) fotos faltantes, giradas, fuera de hora…
+   1-a 12 lo que escribió | por qué ese puntaje
+   1-b 13 … | …
+   obs: una o dos frases generales para el estudiante
+   ```
+   Una línea por cada `id` de la rúbrica; el script se detiene si falta uno o si un puntaje pasa del máximo.
+4. **Generar.**
+   ```bash
+   python3 -B $KIT/scripts/calificaciones.py examenes/<examen>/examen.json CARPETA \
+       -o CARPETA/calificaciones-<examen>.html --rotar e2-p2=180,e3-p1=90 \
+       --fecha "26 de noviembre de 2026" --calificador https://claude.ai/artifact/<id-del-calificador>
+   ```
+   Nota = puntos ÷ total × `escala_max`, redondeada a una décima. Las fotos van incrustadas (reducidas a 1400 px), así que la página es autónoma.
+5. **Revisar y publicar.** Ábrela con Playwright (listado y una pestaña), publícala con Artifact (`icon: "check"`) **sin compartirla**, y envíale al profesor el enlace con el resumen: promedio, rango y los casos que necesitan su decisión (páginas que no llegaron, envíos fuera de hora, fotos ilegibles).
+6. **Respaldo.** Si el profesor lo pide, sube las notas (`notas_eN.txt`) y el HTML a una carpeta de su Google Drive, nunca a un repositorio.
+
+La nota es una propuesta: el profesor la revisa. Si corrige un puntaje, edita la línea en `notas_eN.txt`, regenera y republica en la misma URL.
+
