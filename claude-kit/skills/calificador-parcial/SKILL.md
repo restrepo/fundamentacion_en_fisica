@@ -5,7 +5,7 @@ description: Genera y publica el artefacto Calificador de un examen (modo profes
 
 # Calificador de parciales (profesor + estudiante)
 
-Usa esta skill siempre que el usuario envíe un examen o parcial con solución y pida un calificador, una aplicación para calificar fotos de exámenes, retroalimentación para estudiantes o «el artefacto del profesor y del estudiante», aunque no nombre la skill. El examen puede venir como LaTeX pegado en el mensaje, como un archivo adjunto (`.tex`, `.zip` de Overleaf o `.pdf`) o en un repositorio.
+Usa esta skill siempre que el usuario envíe un examen o parcial con solución y pida un calificador, una aplicación para calificar fotos de exámenes, retroalimentación para estudiantes o «el artefacto del profesor y del estudiante», aunque no nombre la skill. El examen puede venir como LaTeX pegado en el mensaje, como un archivo adjunto (`.tex`, `.zip` de Overleaf o `.pdf`) o en un repositorio. Úsala también cuando pregunten por ejemplos de cómo los estudiantes usan el calificador en Claude, Gemini o ChatGPT (sección 6), o pidan calificar una tanda de exámenes recibidos por el formulario del curso (sección 7).
 
 Produce una página publicada como artefacto con dos modos:
 
@@ -143,7 +143,7 @@ Si el usuario pide cambiar el comportamiento del calificador (textos de la guía
 
 - Mantén los marcadores `__EXAMEN_JSON__`, `__KATEX_CSS__`, `__ETIQUETA__`, `__EXAMEN__`, `__NPAL__`, `__LISTAPAG__`, `__TH_PROBLEMAS__`, `__ESCALA__` y `__TOTAL__`.
 - Reconstruye el ejemplo con `construir.py` y verifícalo.
-- Haz commit, y vuelve a empaquetar las skills con `python3 -B scripts/empaquetar_skills.py` (deja los `.skill` en `dist/`).
+- Haz commit, y vuelve a empaquetar las skills con `python3 -B scripts/empaquetar_skills.py` (deja los `.skill` en `dist/`). Copia la skill a `claude-kit/skills/calificador-parcial/` del repositorio de las lecciones para mantener sincronizada la copia pública.
 - Las convenciones de escritura matemática están en la constante `ESTANDAR_LATEX` de la plantilla: convenciones comunes del curso y una sección de delimitadores por asistente. Claude: `$...$` en línea y `$$...$$` solo en su propia línea, nunca dentro de oraciones, listas o tablas. Gemini: igual, con `$$` solo para ecuaciones complejas. ChatGPT: `<math>...</math>`. El chat dentro de la página renderiza `$...$`, `$$...$$` y `\[...\]`.
 - Las instrucciones que copia el estudiante traen, solo para Gemini, reglas de evaluación rigurosa subordinadas a la rúbrica del examen.
 - Las instrucciones que copia el estudiante piden al asistente, antes de evaluar cada problema, repetir la respuesta del estudiante reescrita en LaTeX de la forma más literal posible, porque al compartir la conversación las imágenes suelen perderse. En todas las evaluaciones las unidades solo se exigen en la respuesta final, no en los cálculos intermedios.
