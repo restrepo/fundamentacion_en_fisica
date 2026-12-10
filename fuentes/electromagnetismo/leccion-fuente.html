@@ -1493,6 +1493,41 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
   </div>
 </section>
 
+<section class="diapositiva compacta" data-seccion="Inducción y ondas" id="dp-ebc" data-label="En la onda, E = cB" data-speaker-notes="§ 4.5. Relación entre los campos de una onda electromagnética en el vacío: E = cB, en cada punto y en cada instante. Pregunta de predicción antes de revelar el ejemplo: la luz del Sol al mediodía trae un campo eléctrico de unos 870 V/m (valor máximo); su campo magnético, ¿es mayor o menor que el de la Tierra (unos 30 μT en Colombia)? Respuesta: B = E/c ≈ 2,9 μT, unas diez veces menor. Derivación con la ley de Faraday, sin derivadas: el lazo rectangular de altura h está en el plano de la pantalla; B sale de la pantalla y E apunta hacia arriba, perpendiculares entre sí y a la dirección de avance. En Δt el frente avanza cΔt y el flujo magnético por el lazo crece ΔΦ_B = B h cΔt, así que la fem es Bhc. La fem es el trabajo por unidad de carga al recorrer el lazo: solo el lado izquierdo, dentro de la onda, tiene E a lo largo de él, así que la fem es Eh. Igualando, E = cB. Unidades: (m/s)·T = (m/s)·N/(A·m) = N/C = V/m. Consecuencia: sobre una carga que se mueve con rapidez v, la fuerza magnética de la onda es qvB = qE·(v/c), mucho menor que la eléctrica qE si v ≪ c; por eso los efectos de la luz sobre la materia son casi siempre eléctricos. Con la misma idea y la ley de Ampère–Maxwell sale B = μ₀ε₀ c E; juntas dan c = 1/√(μ₀ε₀). El deslizador mueve el frente de onda.">
+  <p class="ceja">§ 4.5 · Ecuaciones de Maxwell · Relación entre los campos</p>
+  <h2 class="titulo">En la onda, \(E = cB\)</h2>
+  <div class="g2-60">
+    <figure class="svgbox" style="margin:0">
+      <div class="svghd"><span>Frente de onda que cruza un lazo</span><span class="val" id="ebc-lect"></span></div>
+      <div id="ebc-fig"></div>
+      <label class="ctrl"><span>Frente de onda</span><input type="range" id="ebc-x" min="0" max="1" step="0.01" value="0.35"><span class="v" id="ebc-xv"></span></label>
+    </figure>
+    <div class="pila">
+      <p style="margin:0">Un lazo de altura \(h\) en el plano de \(\vect{E}\): \(\vect{B}\) sale de la pantalla y el frente avanza con rapidez \(c\).</p>
+      <ol class="an-pasos" style="margin:0">
+        <li class="frag">En \(\Delta t\) el frente avanza \(c\,\Delta t\): el flujo magnético crece \(\Delta\Phi_B = B\,h\,c\,\Delta t\).</li>
+        <li class="frag">Faraday: \(\varepsilon = \Delta\Phi_B/\Delta t = B\,h\,c\).</li>
+        <li class="frag">Solo el lado dentro de la onda tiene \(\vect{E}\) a lo largo de él: \(\varepsilon = E\,h\).</li>
+      </ol>
+      <div class="kf frag" style="padding:6px 20px">\[ E = c\,B \]</div>
+      <div class="caja c2 frag" style="padding:8px 18px;font-size:26px"><p style="margin:0"><strong>Luz del Sol al mediodía:</strong> \(E \approx \qty{870}{V/m}\), así que \(B = E/c \approx \qty{2{,}9}{\mu T}\), unas diez veces menor que el campo de la Tierra.</p></div>
+      <p class="nota" style="margin-top:10px">La fuerza magnética sobre una carga, \(qvB = qE\,v/c\), es mucho menor que la eléctrica si \(v \ll c\). <span class="prop" data-pop="pop-ebc-var">¿Qué es cada símbolo?</span></p>
+    </div>
+  </div>
+  <div class="pop-src" id="pop-ebc-var" style="display:none"><h4>Los símbolos de \(E = cB\)</h4>
+    <table class="pop-tab">
+      <tr><td>\(E\)</td><td>magnitud del campo eléctrico de la onda</td><td>V/m = N/C</td></tr>
+      <tr><td>\(B\)</td><td>magnitud del campo magnético de la onda</td><td>T</td></tr>
+      <tr><td>\(c\)</td><td>rapidez de la luz en el vacío, \(\qty{3{,}00\times 10^{8}}{m/s}\)</td><td>m/s</td></tr>
+      <tr><td>\(h\)</td><td>altura del lazo, a lo largo de \(\vect{E}\)</td><td>m</td></tr>
+      <tr><td>\(\Delta t\)</td><td>intervalo de tiempo pequeño</td><td>s</td></tr>
+      <tr><td>\(\Phi_B\)</td><td>flujo magnético por el lazo: \(B\) por el área que ya cubrió la onda</td><td>\(\mathrm{T\cdot m^{2}}\)</td></tr>
+      <tr><td>\(\varepsilon\)</td><td>fem inducida en el lazo: trabajo por unidad de carga al recorrerlo</td><td>V</td></tr>
+      <tr><td>\(q\), \(v\)</td><td>carga de una partícula y su rapidez</td><td>C, m/s</td></tr>
+    </table>
+  </div>
+</section>
+
 <section class="diapositiva compacta" data-seccion="Inducción y ondas" id="dp-desplaz" data-label="Corriente de desplazamiento" data-speaker-notes="§ 4.5. La teoría de la corriente de desplazamiento. La ley de Ampère cuenta la corriente que atraviesa una superficie apoyada en el lazo, y cualquier superficie con el mismo borde debería dar lo mismo. Con la superficie plana, el cable la atraviesa: I_enc = I. Con una superficie en forma de bolsa que pasa entre las placas, no la cruza ningún cable: I_enc = 0. ¡Contradicción! La resuelve el término de Maxwell: por la bolsa pasa un flujo eléctrico que cambia, y ε₀ ΔΦ_E/Δt = ε₀ A ΔE/Δt = ΔQ/Δt = I. Esa «corriente de desplazamiento» I_d completa la ley: ΣB·ΔL = μ₀(I + I_d). Los botones cambian de superficie.">
   <p class="ceja">§ 4.5 · Ecuaciones de Maxwell · Corriente de desplazamiento</p>
   <h2 class="titulo">La corriente de desplazamiento salva la ley de Ampère</h2>
@@ -4751,6 +4786,56 @@ function sentidoLazo(svg, P) {           /* flechas que marcan el recorrido anti
   rf.addEventListener('input', () => { t = 0; dibuja(); });
   document.addEventListener('slidechange', () => { t = 0; });
   dibuja(); requestAnimationFrame(bucle);
+})();
+
+/* ═══ E = cB: FRENTE DE ONDA QUE CRUZA UN LAZO ═════════════════════════ */
+(function () {
+  const host = document.getElementById('ebc-fig');
+  if (!host) return;
+  const rx = document.getElementById('ebc-x');
+  const L = 380, R = 800, T = 150, Bt = 450, DX = 90;   /* lazo y avance c·Δt en píxeles */
+  function pinta() {
+    const u = +rx.value, xf = L + DX + u * (R - L - DX), x0 = xf - DX;
+    host.innerHTML = '';
+    const svg = nodo('svg', { viewBox: '0 0 1180 560', class: 'fig', role: 'img', 'aria-label': 'Frente de una onda electromagnética que avanza y cubre parte de un lazo rectangular' }, host);
+    const defs = nodo('defs', {}, svg);
+    const mk = nodo('marker', { id: 'ebc-fl', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
+    nodo('path', { d: 'M0 0L10 5L0 10z', style: 'fill:var(--caso2)' }, mk);
+    const mk2 = nodo('marker', { id: 'ebc-fc', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
+    nodo('path', { d: 'M0 0L10 5L0 10z', style: 'fill:var(--tinta)' }, mk2);
+    /* región ya alcanzada por la onda */
+    nodo('rect', { x: 40, y: 90, width: xf - 40, height: 420, style: 'fill:var(--res-50)' }, svg);
+    /* franja barrida en Δt */
+    nodo('rect', { x: x0, y: T, width: DX, height: Bt - T, style: 'fill:var(--caso1-50);stroke:none' }, svg);
+    /* B: sale de la pantalla (⊙) */
+    for (let x = 80; x < xf - 20; x += 90) for (let y = 125; y <= 490; y += 90) {
+      nodo('circle', { cx: x, cy: y, r: 12, style: 'fill:none;stroke:var(--caso1);stroke-width:3' }, svg);
+      nodo('circle', { cx: x, cy: y, r: 3.5, style: 'fill:var(--caso1)' }, svg);
+    }
+    /* E: hacia arriba */
+    for (let x = 125; x < xf - 20; x += 180) {
+      if (Math.abs(x - (L - 26)) < 70) continue;
+      nodo('line', { x1: x, y1: 470, x2: x, y2: 150, 'marker-end': 'url(#ebc-fl)', style: 'stroke:var(--caso2);stroke-width:4' }, svg);
+    }
+    /* lazo */
+    nodo('rect', { x: L, y: T, width: R - L, height: Bt - T, style: 'fill:none;stroke:var(--res);stroke-width:6' }, svg);
+    nodo('line', { x1: L - 26, y1: Bt - 20, x2: L - 26, y2: T + 20, 'marker-end': 'url(#ebc-fl)', style: 'stroke:var(--caso2);stroke-width:5' }, svg);
+    rotulo(svg, L - 66, (T + Bt) / 2, '!E!', { 'font-size': 36, style: 'fill:var(--caso2);font-family:' + FMATH });
+    rotulo(svg, R + 18, (T + Bt) / 2 + 10, '*h*', { 'font-size': 36, style: 'fill:var(--res);font-family:' + FMATH });
+    /* frentes: anterior (punteado) y actual */
+    nodo('line', { x1: x0, y1: 90, x2: x0, y2: 510, style: 'stroke:var(--tinta2);stroke-width:3;stroke-dasharray:8 8' }, svg);
+    nodo('line', { x1: xf, y1: 90, x2: xf, y2: 510, style: 'stroke:var(--tinta);stroke-width:4' }, svg);
+    nodo('line', { x1: xf + 6, y1: 60, x2: xf + 90, y2: 60, 'marker-end': 'url(#ebc-fc)', style: 'stroke:var(--tinta);stroke-width:4' }, svg);
+    rotulo(svg, xf + 100, 70, '*c*', { 'font-size': 34, style: 'fill:var(--tinta);font-family:' + FMATH });
+    nodo('rect', { x: x0 + 8, y: T + 92, width: DX - 16, height: 44, rx: 6, style: 'fill:var(--panel);stroke:var(--caso1);stroke-width:2' }, svg);
+    rotulo(svg, x0 + DX / 2, T + 124, '*c*Δ*t*', { 'text-anchor': 'middle', 'font-size': 28, style: 'fill:var(--caso1);font-family:' + FMATH });
+    rotulo(svg, 60, 545, '⊙ !B! sale de la pantalla · sin campo a la derecha del frente', { 'font-size': 24, style: 'fill:var(--tinta2);font-family:' + FTXT });
+    const dentro = (xf - L) / (R - L);
+    document.getElementById('ebc-xv').textContent = num(100 * dentro, 0) + ' %';
+    document.getElementById('ebc-lect').textContent = 'lazo cubierto: ' + num(100 * dentro, 0) + ' %';
+  }
+  rx.addEventListener('input', pinta);
+  pinta();
 })();
 
 /* ═══ ESPECTRO Y ANTENAS ═══════════════════════════════════════════════ */
