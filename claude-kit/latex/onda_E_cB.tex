@@ -1,0 +1,94 @@
+% =====================================================================
+% Subsección: relación entre los campos de una onda electromagnética,
+% E = cB, deducida con la ley de Faraday y un frente de onda que cruza
+% un lazo (sin derivadas). Es la versión del libro de la diapositiva
+% «En la onda, E = cB» (dp-ebc) del capítulo 4 de las lecciones.
+%
+% Va en main.tex, dentro de \section{Ondas electromagnéticas}, después
+% de la figura del espectro (fig:em) y antes de
+% \section{Generación Controlada de Ondas: La Antena}.
+% Requiere: amsmath, siunitx (v3), tikz con arrows.meta (ya cargados).
+% =====================================================================
+
+\subsection{Relación entre los campos de la onda: \texorpdfstring{$E = cB$}{E = cB}}
+\label{sec:E=cB}
+
+En una onda electromagnética que viaja en el vacío, el campo eléctrico $\boldsymbol{E}$ y el campo magnético $\boldsymbol{B}$ son perpendiculares entre sí y a la dirección en que avanza la onda. Además, sus magnitudes no son independientes: en cada punto y en cada instante
+\begin{equation}
+  E = c\,B \,,
+  \label{eq:E=cB}
+\end{equation}
+donde $c = \qty{3.00e8}{m/s}$ es la rapidez de la luz. Esta relación se puede deducir sin cálculo diferencial, con la ley de inducción de Faraday aplicada al frente de la onda.
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[>=Latex, scale=1]
+    % Región que ya alcanzó la onda (a la izquierda del frente)
+    \fill[blue!8] (0,0) rectangle (5.2,4.2);
+    % Franja que barre el frente en el intervalo Δt
+    \fill[teal!18] (4.2,0.7) rectangle (5.2,3.5);
+    % Campo magnético: sale de la página
+    \foreach \x in {0.4,1.3,...,4.9}
+      \foreach \y in {0.35,1.2,...,4.1}
+        {\draw[teal!70!black, thick] (\x,\y) circle (0.12);
+         \fill[teal!70!black] (\x,\y) circle (0.035);}
+    % Campo eléctrico: hacia arriba
+    \foreach \x in {0.85,1.75}
+      \draw[->, very thick, orange!80!black] (\x,0.5) -- (\x,3.7);
+    % Lazo rectangular de altura h
+    \draw[ultra thick, blue!70!black] (2.65,0.7) rectangle (7.6,3.5);
+    \draw[ultra thick, orange!80!black, postaction={decorate},
+      decoration={markings, mark=at position 0.6 with {\arrow{Latex[length=3mm]}}}]
+      (2.65,0.7) -- (2.65,3.5);
+    \node[fill=blue!8, inner sep=1pt, text=orange!80!black] at (2.65,3.78) {$\boldsymbol{E}$};
+    \node[right, blue!70!black] at (7.6,2.1) {$h$};
+    % Frente anterior (punteado) y frente actual
+    \draw[dashed, gray] (4.2,-0.1) -- (4.2,4.3);
+    \draw[very thick] (5.2,-0.1) -- (5.2,4.3);
+    \draw[->, very thick] (5.3,4.55) -- (6.3,4.55) node[right] {$c$};
+    % Ancho de la franja
+    \draw[<->, teal!50!black] (4.2,-0.35) -- (5.2,-0.35)
+      node[midway, below] {$c\,\Delta t$};
+    \node[align=left, font=\small, anchor=north west] at (0,-0.85)
+      {$\odot$ $\boldsymbol{B}$ sale de la página. A la derecha del frente todavía no hay campo.};
+  \end{tikzpicture}
+  \caption{Frente de una onda electromagnética que avanza con rapidez $c$ y cubre un lazo rectangular de altura $h$ en el plano de la página. En un intervalo $\Delta t$ el frente avanza $c\,\Delta t$ y el flujo magnético por el lazo aumenta.}
+  \label{fig:E=cB}
+\end{figure}
+
+Considere el lazo rectangular de altura $h$ de la figura~\ref{fig:E=cB}, en el plano de la página. La onda avanza hacia la derecha; detrás del frente, $\boldsymbol{E}$ apunta hacia arriba, a lo largo del lado vertical del lazo, y $\boldsymbol{B}$ sale de la página, así que atraviesa el lazo.
+
+\begin{enumerate}
+  \item En un intervalo pequeño $\Delta t$ el frente avanza una distancia $c\,\Delta t$, y la parte del lazo cubierta por la onda crece en un área $h\,c\,\Delta t$. El flujo magnético por el lazo aumenta en
+  \begin{equation}
+    \Delta\Phi_B = B\,h\,c\,\Delta t \,.
+  \end{equation}
+  \item Por la ley de Faraday, la magnitud de la fem inducida en el lazo es
+  \begin{equation}
+    \mathcal{E} = \frac{\Delta\Phi_B}{\Delta t} = B\,h\,c \,.
+  \end{equation}
+  \item La fem es el trabajo por unidad de carga al recorrer el lazo. Los lados horizontales son perpendiculares a $\boldsymbol{E}$ y el lado derecho todavía está fuera de la onda, de modo que solo contribuye el lado izquierdo, de longitud $h$, donde el campo eléctrico va a lo largo del lado:
+  \begin{equation}
+    \mathcal{E} = E\,h \,.
+  \end{equation}
+\end{enumerate}
+Al igualar las dos expresiones de la fem, $E\,h = B\,h\,c$, la altura del lazo se cancela y se obtiene la ecuación~\eqref{eq:E=cB}. Las unidades son consistentes: $\unit{m/s}\cdot\unit{T} = \unit{m/s}\cdot\unit{N/(A.m)} = \unit{N/C} = \unit{V/m}$.
+
+El mismo razonamiento con la ley de Ampère corregida por Maxwell, aplicado a un lazo perpendicular al anterior, da $B\,h = \mu_0 \epsilon_0\, \Delta\Phi_E/\Delta t = \mu_0 \epsilon_0\, E\,h\,c$, es decir, $B = \mu_0 \epsilon_0\, c\,E$. Al combinarla con la ecuación~\eqref{eq:E=cB} se recupera la predicción de Maxwell:
+\begin{equation}
+  c = \frac{1}{\sqrt{\mu_0\,\epsilon_0}} \,.
+\end{equation}
+
+\subsubsection*{Ejemplo: el campo magnético de la luz del Sol}
+
+Al mediodía, la luz del Sol que llega al suelo tiene un campo eléctrico de magnitud máxima $E \approx \qty{870}{V/m}$. Su campo magnético es
+\begin{equation}
+  B = \frac{E}{c} = \frac{\qty{870}{V/m}}{\qty{3.00e8}{m/s}} \approx \qty{2.9e-6}{T} = \qty{2.9}{\micro\tesla} \,,
+\end{equation}
+unas diez veces menor que el campo magnético de la Tierra en Colombia (alrededor de $\qty{30}{\micro\tesla}$).
+
+Por la misma razón, sobre una carga $q$ que se mueve con rapidez $v$, la fuerza magnética de la onda es mucho menor que la eléctrica:
+\begin{equation}
+  \frac{q\,v\,B}{q\,E} = \frac{v}{c} \ll 1 \qquad \text{si } v \ll c \,.
+\end{equation}
+Por eso los efectos de la luz sobre la materia ordinaria se deben casi siempre a su campo eléctrico.
