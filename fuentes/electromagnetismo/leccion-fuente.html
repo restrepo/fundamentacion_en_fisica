@@ -327,6 +327,17 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .gl-dcl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
 .gl-dcl-txt{font-size:25px;line-height:1.35}
 #ac-esfera-peso .pr-opcs{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+#ac-nc-vm .ac-tabla td,#ac-nc-vm .ac-tabla th{padding-top:1px;padding-bottom:1px}
+#ac-nc-vm .ac-trabajo p,#ac-nc-vm .pc-col > p:first-child{font-size:27px;line-height:1.35}
+#ac-nc-vm .ac-pasos{font-size:20px;padding:4px 12px}
+
+/* actividades:justifica-piezas */
+/* justificación en tres piezas: principio, condición, conclusión (ficha E02) */
+.ac-ppc .ac-ppc-f{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;margin-top:4px}
+.ac-ppc .ac-ppc-f b{font-size:22px;color:var(--tinta2)}
+.ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
+.ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
+/* actividades:justifica-piezas-fin */
 /* envio-formulario:css — botón «Enviar» con captura de la diapositiva y formulario */
 .envio-flota{position:absolute;right:58px;bottom:84px;z-index:20;margin:0}
 .envio-fondo{position:absolute;inset:0;z-index:50;background:color-mix(in srgb, var(--tinta) 45%, transparent);display:flex;align-items:center;justify-content:center}
@@ -340,9 +351,6 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .envio-sec{background:var(--panel);color:var(--tinta);border-color:var(--linea)}
 .envio-nota{font-size:26px;color:var(--tinta2)}
 /* envio-formulario:css-fin */
-#ac-nc-vm .ac-tabla td,#ac-nc-vm .ac-tabla th{padding-top:1px;padding-bottom:1px}
-#ac-nc-vm .ac-trabajo p,#ac-nc-vm .pc-col > p:first-child{font-size:27px;line-height:1.35}
-#ac-nc-vm .ac-pasos{font-size:20px;padding:4px 12px}
 </style></head>
 <body>
 <div id="escenario">
@@ -542,6 +550,42 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
   </dialog>
 </section>
 
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Electricidad" id="ac-fuerza-nula" data-label="Actividad: Punto de fuerza nula: ¿y si la carga es negativa?" data-speaker-notes="Respuesta: 1. En k q₁|q₃|/x² = k q₂|q₃|/(d − x)², q₃ se cancela: (d − x) = 2x da x = 4,0 cm para cualquier q₃. Errores: 2, creer que si las dos atraen no hay equilibrio (sí lo hay: tiran en sentidos opuestos); 3, creer que el punto se desplaza hacia la carga mayor; 4, creer que importa el valor de q₃. Es el error del Parcial 3 de 2025-2, apartado 4 c (26 % de logro, 5 de 7 sin respuesta o con la conclusión equivocada). Fichas E02 y E06 del registro de metodologías.">
+  <p class="ceja">§ 4.1 · Ley de Coulomb · Actividad individual</p>
+  <h2 class="titulo">Punto de fuerza nula: ¿y si la carga es negativa?</h2>
+  <div class="g2-60" style="grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr)">
+    <figure class="svgbox pc-figura" style="margin:0"><svg viewBox="0 0 600 230" width="100%" role="img" aria-label="Dos cargas positivas en una recta y una tercera carga entre ellas"><line x1="40" y1="120" x2="560" y2="120" stroke="var(--linea)" stroke-width="3"/><circle cx="60" cy="120" r="22" fill="var(--caso1-50)" stroke="var(--caso1)" stroke-width="3"/><text x="60" y="129" text-anchor="middle" font-size="26" fill="var(--tinta)">+</text><circle cx="540" cy="120" r="30" fill="var(--caso2-50)" stroke="var(--caso2)" stroke-width="3"/><text x="540" y="130" text-anchor="middle" font-size="28" fill="var(--tinta)">+</text><circle cx="220" cy="120" r="14" fill="var(--panel)" stroke="var(--res)" stroke-width="3"/><text x="220" y="128" text-anchor="middle" font-size="22" fill="var(--res)">?</text><text x="30" y="72" text-anchor="start" font-size="22" fill="var(--tinta)">q₁ = +1,0 μC</text><text x="580" y="72" text-anchor="end" font-size="22" fill="var(--tinta)">q₂ = +4,0 μC</text><text x="220" y="88" text-anchor="middle" font-size="22" fill="var(--res)">q₃</text><line x1="60" y1="180" x2="540" y2="180" stroke="var(--tinta2)" stroke-width="2"/><text x="300" y="212" text-anchor="middle" font-size="21" fill="var(--tinta2)">d = 12 cm</text><line x1="60" y1="155" x2="220" y2="155" stroke="var(--res)" stroke-width="2"/><text x="140" y="148" text-anchor="middle" font-size="20" fill="var(--res)">x = 4,0 cm</text></svg></figure>
+    <div class="pila pc-col">
+      <div class="pc-q" data-ok="a"><div class="pr-q">1. Con \(q_3\) positiva, la fuerza neta sobre \(q_3\) se anula en \(x = \qty{4{,}0}{cm}\). Si se cambia \(q_3\) por una carga negativa, ¿dónde se anula la fuerza sobre ella?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">En el mismo punto, \(x = \qty{4{,}0}{cm}\)</button><button type="button" class="pr-opc" data-o="b">En ningún punto entre las cargas: ahora las dos la atraen</button><button type="button" class="pr-opc" data-o="c">Más cerca de \(q_2\), en \(x = \qty{8{,}0}{cm}\)</button><button type="button" class="pr-opc" data-o="d">Depende del valor de \(q_3\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Las dos fuerzas son proporcionales a \(|q_3|\): en la igualdad \(k q_1 |q_3|/x^{2} = k q_2 |q_3|/(d - x)^{2}\) la carga \(q_3\) se cancela. Con \(q_3\) negativa, ambas fuerzas cambian de sentido a la vez (ahora atraen) y se siguen anulando en \(x = \qty{4{,}0}{cm}\).</p></div></div>
+      <div class="ac-just ac-ppc"><span>Justifica con principio, condición y conclusión.</span><label class="ac-ppc-f"><b>Principio</b><textarea rows="1" placeholder="¿Qué ley da cada fuerza sobre q₃?"></textarea></label><label class="ac-ppc-f"><b>Condición</b><textarea rows="1" placeholder="¿Qué cambia y qué no al cambiar el signo de q₃?"></textarea></label><label class="ac-ppc-f"><b>Conclusión</b><textarea rows="1" placeholder="¿Dónde se anula y por qué?"></textarea></label></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-fuerza-nula">📝 Votar en el formulario</button><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pc-verexp">Ver explicación</button><button type="button" class="envio-btn" data-envio="envio-ac-fuerza-nula">📷 Enviar mi justificación</button></div>
+      <div class="pc-pista" style="display:none"><p style="margin:0">💡 Escribe la igualdad de las dos fuerzas con \(q_3\) y mira qué pasa con \(q_3\).</p></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros, y <strong>justifica</strong> por escrito en la casilla.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li>Pulsa «📷 Enviar mi justificación» y envía la captura por el formulario.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+    </div>
+  </div>
+  <dialog id="gform-ac-fuerza-nula" class="gform-dlg" aria-label="Formulario: Actividad: Punto de fuerza nula: ¿y si la carga es negativa?">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Punto de fuerza nula: ¿y si la carga es negativa?" loading="lazy">Cargando…</iframe>
+  </dialog>
+  <!-- envio-formulario:inicio -->
+  <div class="envio-fondo no-captura" id="envio-ac-fuerza-nula" style="display:none" role="dialog" aria-modal="true" aria-labelledby="envio-ac-fuerza-nula-tit">
+    <div class="envio-caja">
+      <button type="button" class="envio-cerrar" aria-label="Cerrar">×</button>
+      <h3 id="envio-ac-fuerza-nula-tit">Enviar tu trabajo</h3>
+      <ol class="envio-pasos">
+        <li><strong>Toma la captura</strong> de la diapositiva completa: se descargará como imagen PNG.
+          <div class="fila-btn"><button type="button" class="envio-accion envio-captura">📷 Tomar captura</button><a class="envio-accion envio-sec envio-descarga" style="display:none" download="fuerza-nula.png">Descargar de nuevo</a></div>
+          <div class="envio-prev"></div></li>
+        <li><strong>Abre el formulario</strong> y adjunta la imagen descargada.
+          <div class="fila-btn"><a class="envio-accion envio-sec" href="https://forms.gle/WJXuYvppqsqQ5NWG8" target="_blank" rel="noopener">Abrir el formulario ↗</a></div></li>
+      </ol>
+      <p class="envio-nota">Para adjuntar archivos, Google Forms puede pedir iniciar sesión con una cuenta de Google.</p>
+    </div>
+  </div>
+  <!-- envio-formulario:fin -->
+</section>
+
 <section class="diapositiva" data-seccion="Electricidad" id="dp-pot" data-label="Energía potencial electrostática">
   <p class="ceja">§ 4.1 · Energía potencial</p>
   <h2 class="titulo">Energía potencial, potencial eléctrico y electronvoltio</h2>
@@ -633,6 +677,23 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
       <tr><td>\(m\), \(g\)</td><td>masa de la partícula y aceleración de la gravedad, \(\qty{9{,}8}{m/s^2}\)</td><td>kg, m/s²</td></tr>
     </table>
   </div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Electricidad" id="ac-u-si" data-label="Actividad: La energía potencial de la esfera: datos en el SI" data-speaker-notes="Respuesta: 3. U = (2,0 × 10⁻⁶ C)(5,0 × 10³ N/C)(0,20 m) = 2,0 × 10⁻³ J. Errores: 1, no pasar μC a C (el error más frecuente del Parcial 3 de 2025-2, apartado 2 a, con 55 % de logro); 2, no pasar cm a m; 4, no convertir nada. Ficha E01 del registro de metodologías.">
+  <p class="ceja">§ 4.1 · Campo eléctrico uniforme · Actividad individual</p>
+  <h2 class="titulo">La energía potencial de la esfera: datos en el SI</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">1. La esfera de la vía tiene \(q = +\qty{2{,}0}{\mu C}\) y está a \(y = \qty{20}{cm}\) de la recta de referencia, en un campo \(E = \qty{5{,}0\times 10^{3}}{N/C}\). ¿Cuánto vale \(U = qEy\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(\qty{2000}{J}\)</button><button type="button" class="pr-opc" data-o="b">\(\qty{0{,}2}{J}\)</button><button type="button" class="pr-opc" data-o="c">\(\qty{2{,}0\times 10^{-3}}{J}\)</button><button type="button" class="pr-opc" data-o="d">\(\qty{2{,}0\times 10^{5}}{J}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Datos en el SI: \(q = \qty{2{,}0\times 10^{-6}}{C}\), \(y = \qty{0{,}20}{m}\). Entonces \(U = (\qty{2{,}0\times 10^{-6}}{C})(\qty{5{,}0\times 10^{3}}{N/C})(\qty{0{,}20}{m}) = \qty{2{,}0\times 10^{-3}}{J}\). Cada distractor es un dato sin convertir.</p></div></div>
+      <label class="ac-just"><span>Escribe primero los datos en el SI.</span><textarea rows="2" placeholder="q = 2,0 μC = 2,0 × 10⁻⁶ C; y = …"></textarea></label>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-u-si">📝 Votar en el formulario</button><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="pc-pista" style="display:none"><p style="margin:0">💡 ¿Cuánto es un microcoulomb en coulombs? ¿Y 20 cm en metros?</p></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros, y <strong>justifica</strong> por escrito en la casilla.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-u-si" class="gform-dlg" aria-label="Formulario: Actividad: La energía potencial de la esfera: datos en el SI">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: La energía potencial de la esfera: datos en el SI" loading="lazy">Cargando…</iframe>
+  </dialog>
 </section>
 
 <section class="diapositiva compacta pc-slide ac-slide" data-seccion="Electricidad" id="ac-esfera-masa" data-label="Actividad: Una esfera cargada en la vía: ¿más masa, más rápido?" data-speaker-notes="Pregunta de predicción para la clase, antes de votar: en la montaña rusa la masa no importa; ¿y en la vía dentro del campo eléctrico? Vista desde arriba: la vía está sobre una mesa horizontal y el campo apunta hacia abajo en la figura, así que el peso no influye. La energía que entrega el campo de A a B es qE(0,20 m) = 2,0 × 10⁻³ J, la misma para las dos esferas. Con ½mv² = qEΔy, v = √(2qEΔy/m): con el doble de masa, v se divide por √2, 1,41 → 1,00 m/s. La ventana de la rapidez en B (clic en 1,41 m/s) deduce v_B = √(2qEy_A/m): ábrela después de la primera votación, porque muestra cómo depende de m. Respuesta: 2. Errores: 1, trasladar la montaña rusa: allí la masa se cancela porque el peso mg es proporcional a m, pero qE no depende de m; 3, pensar que v ∝ 1/m, olvidando que la energía va con v²; 4, creer que más masa significa más energía.">
@@ -5223,6 +5284,10 @@ function sentidoLazo(svg, P) {           /* flechas que marcan el recorrido anti
   rm.addEventListener('input', () => { prepara(); dibuja(); });
   prepara(); dibuja(); requestAnimationFrame(bucle);
 })();
+
+
+
+
 
 
 /* envio-formulario:h2c */

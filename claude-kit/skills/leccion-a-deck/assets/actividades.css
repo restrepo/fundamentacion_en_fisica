@@ -46,3 +46,10 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .ac-just textarea:focus{outline:3px solid var(--res);outline-offset:1px}
 .ac-just-fig{padding:0 18px 12px}
 /* @fin */
+/* @pieza justifica-piezas .ac-ppc-f{ */
+/* justificación en tres piezas: principio, condición, conclusión (ficha E02) */
+.ac-ppc .ac-ppc-f{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;margin-top:4px}
+.ac-ppc .ac-ppc-f b{font-size:22px;color:var(--tinta2)}
+.ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
+.ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
+/* @fin */

@@ -279,6 +279,11 @@ def auditar(fuente, catalogo, hueco_max):
             prob.append('pide el nombre del estudiante (el formulario ya lo identifica)')
         if 'ac-captura' in s['clases'] and 'envio-btn' not in h and 'data-envio' not in h:
             prob.append('actividad con entrega sin botón «📷 …»')
+        if 'ac-captura' in s['clases']:   # ficha E02: justificación con principio, condición y conclusión
+            if 'ac-just' not in h:
+                avisos.append('actividad con entrega sin justificación escrita (ficha E02)')
+            elif 'ac-ppc' not in h:
+                avisos.append('justificación en una sola casilla: considerar las tres piezas (principio, condición, conclusión; ficha E02)')
         if prob:
             rep['actividades'].append({'diapositiva': s['nombre'], 'tipo': s['tipo'], 'problemas': prob})
         if avisos:

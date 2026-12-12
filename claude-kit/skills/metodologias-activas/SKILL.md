@@ -5,6 +5,12 @@ description: Diseña, revisa y mide las actividades de metodologías activas (in
 
 # Metodologías activas en las lecciones
 
+> **Registro de metodologías.** Qué metodologías se usan en el curso, y en qué estado están, lo decide el registro de `restrepo/aprendizaje-activo-con-ia` (`capacitacion/registro.json`, con una ficha por metodología en `capacitacion/fichas/`). Solo se implementan las fichas `aprobada`, `en-implementacion` o `implementada`; una `propuesta` se consulta primero con el profesor. Aprobadas e implementadas en este repositorio:
+>
+> - **E01 · Rutina de unidades SI y potencias de diez:** datos al SI antes de sustituir, exponentes aparte, orden de magnitud. Actividades `ac-pasa-si` (capítulo 1) y `ac-u-si` (capítulo 4).
+> - **E02 · Justificación con principio, condición y conclusión:** en las actividades con entrega nuevas, `justificacion` con `"piezas": true` (tres casillas). La auditoría avisa de las entregas sin justificación o con una sola casilla. Ejemplo: `ac-fuerza-nula` (capítulo 4).
+> - **G04 · Instrucción entre pares** y **G05 · Predicción antes de la demostración:** las convenciones de esta skill.
+
 Esta skill decide **qué actividad poner, dónde y cómo medir si funcionó**. El marcado lo construye `leccion-a-deck` (`scripts/nueva_actividad.py`, `references/actividades.md`): léela antes de crear una diapositiva.
 
 ## Tres usos
@@ -55,7 +61,8 @@ Es una revisión heurística. Antes de corregir, confirma cada hallazgo mirando 
    - Un solo concepto y una situación nueva, no un ejemplo resuelto en clase.
    - Cuatro opciones; cada distractor es un error real del catálogo o del examen. Las notas del expositor dicen la respuesta y el error de cada distractor, con su número.
    - La posición de la clave queda balanceada en la lección (`nueva_actividad.py` baraja las tablas; en las preguntas, ordénalas tú).
-   - En una entrega: pista en forma de **pregunta**, sin solución visible (la captura la incluiría), y sin pedir el nombre.
+   - En una entrega: pista en forma de **pregunta**, sin solución visible (la captura la incluiría), y sin pedir el nombre. La justificación va en tres piezas (principio, condición, conclusión; ficha E02).
+   - Datos con prefijo (μC, cm, nm) cuando la situación los tiene: los distractores pueden ser los datos sin convertir (ficha E01).
    - Convenciones del curso: «ley de la fuerza», «acción y reacción», \(U\), coma decimal. Cada símbolo explicado y cada sigla con ventana.
 4. **Las notas del expositor se leen en clase** con la vista de profesor (`?profesor` y la tecla N, o «↗ Ventana aparte» en la pantalla del computador). Si una diapositiva no tiene espacio para la pregunta de predicción, escríbela al inicio de las notas como «Pregunta de predicción para la clase, antes de explorar: …»; el auditor la reconoce.
 5. **Para convertir un explorador en clase demostrativa interactiva**, coloca antes de él una actividad `individual` que pida la predicción. Las notas deben indicar que se anima solo después de votar. Si la animación es de la misma diapositiva, usa un botón que revele el resultado después del voto, como los dinamómetros de `ac-carro-camion`.

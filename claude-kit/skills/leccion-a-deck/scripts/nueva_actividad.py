@@ -25,7 +25,9 @@ El JSON es un objeto o una lista de objetos:
                   "explicacion": "…"}],
    "pista": "…",
    "justificacion": "Justifica la pregunta 2 en una frase."   opcional: casilla de texto bajo las
-                                          preguntas (o {"texto": …, "ejemplo": …}); entra en la captura
+                                          preguntas (o {"texto": …, "ejemplo": …}); entra en la captura.
+                                          Con {"texto": …, "piezas": true, "ejemplos": {"principio": …,
+                                          "condicion": …, "conclusion": …}} son tres casillas (ficha E02)
    "formulario": "1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k",   ID o URL; null = sin votación
    "captura": {"form": "https://forms.gle/…", "texto": "📷 Enviar mis respuestas",
                "titulo": "Enviar tus respuestas", "archivo": "aplicaciones.png"}}
@@ -103,9 +105,20 @@ def seccion(a):
         col.append('<div class="pc-q" data-ok="%s"><div class="pr-q">%s</div><div class="pr-opcs">%s</div>\n        <div class="pc-fb"></div>%s</div>' % (ok, q['enunciado'], ops, exp))
     if a.get('justificacion'):
         j = a['justificacion'] if isinstance(a['justificacion'], dict) else {'texto': a['justificacion']}
-        caja = '<label class="ac-just"><span>%s</span><textarea rows="2" placeholder="%s"></textarea></label>' % (
-            j.get('texto', 'Justifica tu respuesta en una frase.'),
-            at(j.get('ejemplo', 'Principio + condición + conclusión: «Por …, como …, entonces …».')))
+        if j.get('piezas'):
+            # ficha E02 del registro de metodologías: principio, condición y conclusión por separado
+            ej = j.get('ejemplos', {})
+            filas = ''.join('<label class="ac-ppc-f"><b>%s</b><textarea rows="1" placeholder="%s"></textarea></label>' % (
+                nom, at(ej.get(cl, defecto))) for cl, nom, defecto in (
+                ('principio', 'Principio', 'La ley o el modelo que uso'),
+                ('condicion', 'Condición', 'Por qué aplica en esta situación'),
+                ('conclusion', 'Conclusión', 'La respuesta, ligada a lo anterior')))
+            caja = '<div class="ac-just ac-ppc"><span>%s</span>%s</div>' % (
+                j.get('texto', 'Justifica tu respuesta: principio, condición y conclusión.'), filas)
+        else:
+            caja = '<label class="ac-just"><span>%s</span><textarea rows="2" placeholder="%s"></textarea></label>' % (
+                j.get('texto', 'Justifica tu respuesta en una frase.'),
+                at(j.get('ejemplo', 'Principio + condición + conclusión: «Por …, como …, entonces …».')))
         if j.get('lado') == 'figura' and a.get('figura'):   # bajo la figura, si la columna de preguntas no da abasto
             a['figura'] = a['figura'] + '<div class="ac-just-fig">' + caja + '</div>'
         else:

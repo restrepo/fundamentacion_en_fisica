@@ -149,6 +149,7 @@ Antes de editar, ejecuta `git pull`, porque el usuario también sube cambios des
   El informe lista las ideas previas sin actividad, los tramos sin actividad, los exploradores sin predicción, las ecuaciones con símbolos sin explicar y los problemas de las actividades. Es heurístico: confirma cada hallazgo en la diapositiva.
 - Las pruebas de entrada y salida viven en `claude-kit/skills/metodologias-activas/assets/pruebas.json`. Los formularios se generan con `generar_formularios.py` y las respuestas se analizan con `analizar_pruebas.py`.
 - Las respuestas de los estudiantes no se suben al repositorio.
+- **Registro de metodologías:** solo se implementan las metodologías aprobadas en `capacitacion/registro.json` del repositorio `restrepo/aprendizaje-activo-con-ia`, cada una con su ficha en `capacitacion/fichas/`. Aprobadas e implementadas: E01 (rutina de unidades SI: actividades `ac-pasa-si` y `ac-u-si`), E02 (justificación en tres piezas: `"piezas": true` en `justificacion`, por defecto en las entregas nuevas), G04 y G05. G06 (corrección de exámenes) se implementa en `restrepo/calificador-examenes`.
 
 ## Mantener el kit al día
 

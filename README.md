@@ -62,13 +62,13 @@ varias secciones un mapa de escala «estamos aquí».
 
 ### Capítulo 1 · Preliminares
 
-28 diapositivas en cinco bloques: vectores (magnitud y dirección con el
+29 diapositivas en cinco bloques: vectores (magnitud y dirección con el
 cuadrante correcto, origen desplazado, suma y diferencia arrastrando las
 puntas, invariancia bajo traslaciones, vectores libres y ligados, producto
 escalar y producto vectorial con el torque); unidades y dimensiones (tabla de
 cantidades fundamentales, análisis dimensional, unidades de $G$, cadena de
 factores de conversión y una actividad para arrastrar factores hasta convertir
-unidades elevadas a una potencia, como km³ a m³ o m/s² a km/h²); unidades naturales (electronvoltio, $\hbar$ y un
+unidades elevadas a una potencia, como km³ a m³ o m/s² a km/h², y una actividad con entrega, «Pasa al SI», con la rutina de unidades: prefijos como potencias de diez y datos reales de un parcial); unidades naturales (electronvoltio, $\hbar$ y un
 conversor SI ↔ unidades naturales); transformaciones (rotación de ejes y
 demostración de la invariancia de $r^2$); y práctica: reto de homogeneidad
 dimensional, cuestionario, los 20 ejercicios del capítulo con respuestas y
@@ -99,14 +99,14 @@ centrípeta, órbita Tierra–Luna con una predicción sobre si la Luna está ca
 
 ### Capítulo 4 · Electromagnetismo
 
-74 diapositivas en seis bloques: cargas (motivación: las cargas en la vida
+76 diapositivas en seis bloques: cargas (motivación: las cargas en la vida
 cotidiana, una actividad de instrucción entre pares sobre la varilla frotada
 que atrae papelitos, el metal como superátomo con bandas que se llenan hasta la
 energía de Fermi, el mar de Fermi con la velocidad de deriva, la paradoja del
 enlace covalente con el par de electrones arrastrable y el enlace iónico y
 Van der Waals); electricidad (campo eléctrico y ley de Coulomb con cargas
-arrastrables, una actividad en parejas sobre las cargas 4q y q, energía potencial y electronvoltio, una actividad para arrastrar
-factores de conversión entre J, eV, MeV, GeV y TeV, la energía potencial en un campo uniforme, U = qEy, con placas cargadas y la comparación de qE con el peso para una esfera, un protón y un electrón, una actividad en parejas y una individual sobre la «montaña rusa eléctrica» (esfera cargada en una vía dentro del campo), una actividad con entrega para pasar el campo de N/C a V/m y calcular voltajes con ΔV = EΔy, la fisión del uranio
+arrastrables, una actividad en parejas sobre las cargas 4q y q, una individual con entrega sobre el punto de fuerza nula cuando la tercera carga es negativa (justificación con principio, condición y conclusión), energía potencial y electronvoltio, una actividad para arrastrar
+factores de conversión entre J, eV, MeV, GeV y TeV, la energía potencial en un campo uniforme, U = qEy, con placas cargadas y la comparación de qE con el peso para una esfera, un protón y un electrón, una actividad individual para calcular U con los datos en el SI, una actividad en parejas y una individual sobre la «montaña rusa eléctrica» (esfera cargada en una vía dentro del campo), una actividad con entrega para pasar el campo de N/C a V/m y calcular voltajes con ΔV = EΔy, la fisión del uranio
 como una gota cargada que se parte (energía eléctrica antes y después y la
 idea de Meitner y Frisch), los cinco tipos de enlace químico con sus energías,
 dos actividades sobre enlaces (agua frente a metano y una clasificación con

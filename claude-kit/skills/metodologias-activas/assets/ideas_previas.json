@@ -31,6 +31,11 @@
     {"idea": "Ley de Lenz: el cobre «se pega» al imán", "claves": ["lenz", "anillo"], "pregunta": 5, "fuente": "Ding et al. (2006), BEMA", "sugerencia": "Individual: imán que se acerca o se aleja de una bobina o un anillo."},
     {"idea": "Aplicaciones de la inducción (cocina, generador)", "claves": ["cocina", "generador", "induccion"], "pregunta": 6, "fuente": "Curso", "sugerencia": "Captura con tabla de aplicaciones."},
     {"idea": "Sin corriente de carga no hay campo magnético (desplazamiento)", "claves": ["desplazamiento", "condensador"], "pregunta": 7, "fuente": "Curso; Maxwell", "sugerencia": "Individual: ¿hay B entre las placas mientras el condensador se carga?"},
-    {"idea": "Potencias de diez en c = λf", "claves": ["longitud de onda", "lambda", "fm"], "pregunta": 8, "fuente": "Curso", "sugerencia": "Captura con tabla de emisoras de FM."}
+    {"idea": "Potencias de diez en c = λf", "claves": ["longitud de onda", "lambda", "fm"], "pregunta": 8, "fuente": "Curso", "sugerencia": "Captura con tabla de emisoras de FM."},
+    {"idea": "Sustituir los datos con prefijo sin convertirlos (μC, cm) en U = qEy", "claves": ["datos en el si", "sin convertir"], "pregunta": null, "fuente": "Parcial 3 (2025-2), apartado 2 a (55 %); ficha E01", "sugerencia": "Individual con distractores 2000 J, 0,2 J y 2 × 10⁵: cada uno es un dato sin convertir."},
+    {"idea": "Si una carga cambia de signo, el punto de equilibrio cambia (sin ver que la carga se cancela)", "claves": ["fuerza nula", "fuerza se anula"], "pregunta": null, "fuente": "Parcial 3 (2025-2), apartado 4 c (26 %); fichas E02 y E06", "sugerencia": "Individual con entrega y justificación en tres piezas: ¿dónde se anula la fuerza si q3 es negativa?"}
+  ],
+  "preliminares": [
+    {"idea": "Los prefijos (μ, c, n, k) se pueden dejar para el final o ignorar al sustituir", "claves": ["pasa al si", "potencia de diez", "prefijo"], "pregunta": null, "fuente": "Parcial 3 (2025-2): 4 de 7 no pasaron μC a C ni cm a m; ficha E01 del registro de metodologías", "sugerencia": "Captura «Pasa al SI»: tabla de datos con prefijo, potencia de diez y valor en el SI, con «✓ Comprobar»."}
   ]
 }

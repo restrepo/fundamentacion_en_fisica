@@ -329,3 +329,27 @@ El estudiante aprende física **haciendo lo que hacen los físicos**: observar, 
 | Rediseñar un curso grande completo | SCALE-UP |
 
 Las metodologías se combinan. Harvard pasó de instrucción entre pares sola a instrucción entre pares con JiTT, tutoriales y problemas en grupo, y su ganancia subió de 0,49 a 0,74 (Crouch y Mazur, 2001).
+
+---
+
+# Rutinas aprobadas en el registro de metodologías
+
+Fichas completas, con la evidencia del curso y la bibliografía, en
+`restrepo/aprendizaje-activo-con-ia`, `capacitacion/fichas/`.
+
+## E01 · Rutina de unidades SI y potencias de diez
+
+1. **Datos al SI antes de sustituir**, uno por línea, con el prefijo como potencia de diez.
+2. **Exponentes aparte:** mantisas por un lado, exponentes por otro, resultado normalizado.
+3. **Orden de magnitud:** estimar antes de dar el resultado.
+
+En las lecciones: la actividad `ac-pasa-si` la presenta (capítulo 1) y `ac-u-si` la usa con los datos del Parcial 3 (capítulo 4). Los distractores de las preguntas con datos con prefijo son los resultados con un dato sin convertir. Motivo: en el Parcial 3 de 2025-2 los 7 estudiantes cometieron al menos un error de unidades o de potencias de diez.
+
+## E02 · Justificación con principio, condición y conclusión
+
+- **Principio:** la ley o el modelo. **Condición:** por qué aplica aquí. **Conclusión:** la respuesta, ligada a lo anterior.
+- En las actividades con entrega: `"justificacion": {"texto": …, "piezas": true, "ejemplos": {…}}`, con preguntas guía como ejemplos.
+- En clase: 2 minutos de «justificación en parejas» (uno escribe, el otro revisa que estén las tres piezas).
+
+Motivo: justificación ≈ 40 % frente a cálculo ≈ 59 % en el Parcial 2; 21 % y 26 % en los apartados conceptuales del Parcial 3.
+
