@@ -147,6 +147,11 @@ Si el usuario pide cambiar el comportamiento del calificador (textos de la guía
 - Las convenciones de escritura matemática están en la constante `ESTANDAR_LATEX` de la plantilla: convenciones comunes del curso y una sección de delimitadores por asistente. Claude: `$...$` en línea y `$$...$$` solo en su propia línea, nunca dentro de oraciones, listas o tablas. Gemini: igual, con `$$` solo para ecuaciones complejas. ChatGPT: `<math>...</math>`. El chat dentro de la página renderiza `$...$`, `$$...$$` y `\[...\]`.
 - Las instrucciones que copia el estudiante traen, solo para Gemini, reglas de evaluación rigurosa subordinadas a la rúbrica del examen.
 - Las instrucciones que copia el estudiante piden al asistente, antes de evaluar cada problema, repetir la respuesta del estudiante reescrita en LaTeX de la forma más literal posible, porque al compartir la conversación las imágenes suelen perderse. En todas las evaluaciones las unidades solo se exigen en la respuesta final, no en los cálculos intermedios.
+- **Metodologías aprobadas** en el registro de `restrepo/aprendizaje-activo-con-ia` (`capacitacion/registro.json`; solo se implementan las aprobadas) que ya están en la plantilla:
+  - **E01 · Unidades SI:** el modo profesor nombra en el comentario el dato con prefijo que no se pasó al SI y su conversión; el estudiante pide que se revise.
+  - **E02 · Justificación:** en los apartados que piden explicar, el comentario dice qué pieza falta (principio, condición o conclusión).
+  - **G06 · Corrección de exámenes:** el modo profesor clasifica cada apartado sin puntaje completo en `"tipo"` (constante `TIPOS_ERROR`: concepto, planteamiento, unidades, aritmética, no terminó, no justificó, en blanco; `examen.json` puede reemplazarla con `"tipos_error"`), y el tipo aparece entre corchetes al final del comentario. Las instrucciones que copia el estudiante piden al final la **hoja de corrección** (apartado, puntos perdidos, tipo de error, «qué haré distinto» vacía), sin escribir la corrección por él, y revisar su corrección con un problema parecido. La versión impresa es `plantilla/hoja-correccion.tex`.
+  Antes de cambiar estas reglas o añadir otra metodología, revisa su estado en el registro.
 - Las convenciones de lenguaje del curso están en `CLAUDE.md` de este repositorio y en `instructions.md` del repositorio de las lecciones (`restrepo/fundamentacion_en_fisica`).
 
 ## 6. Ejemplos de uso por estudiantes
@@ -171,11 +176,12 @@ Cuando el profesor pida calificar los exámenes que los estudiantes subieron con
    ```
    e1 Nombre Completo 1234567890 correo@udea.edu.co 26 nov 11:17
    nota_envio: (opcional) fotos faltantes, giradas, fuera de hora…
-   1-a 12 lo que escribió | por qué ese puntaje
+   1-a 12 lo que escribió | por qué ese puntaje [unidades]
    1-b 13 … | …
    obs: una o dos frases generales para el estudiante
    ```
    Una línea por cada `id` de la rúbrica; el script se detiene si falta uno o si un puntaje pasa del máximo.
+   Si el apartado no tiene el puntaje completo, termina el comentario con el tipo de error entre corchetes (`[unidades]`, `[no justificó]`…; ficha G06). `resumen_apartados.py` de `restrepo/aprendizaje-activo-con-ia` cuenta los tipos para la evidencia del curso, sin nombres.
 4. **Generar.**
    ```bash
    python3 -B $KIT/scripts/calificaciones.py examenes/<examen>/examen.json CARPETA \

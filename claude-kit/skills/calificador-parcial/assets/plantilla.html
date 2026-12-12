@@ -230,6 +230,8 @@ DELIMITADORES SI RESPONDE EN GEMINI (KaTeX/MathJax):
 
 DELIMITADORES SI RESPONDE EN CHATGPT:
 1. Use el componente matemático de ChatGPT, <math>...</math>, en lugar de $...$ y $$...$$, con el mismo LaTeX dentro. Las convenciones de escritura se mantienen.`;
+// Tipos de error del curso (ficha G06 del registro de metodologías); examen.json puede reemplazarlos con "tipos_error".
+const TIPOS_ERROR = EXAMEN.tipos_error || ["concepto", "planteamiento", "unidades", "aritmética", "no terminó", "no justificó", "en blanco"];
 const PARTES = PROBLEMAS.flatMap(p => p.partes.map(x => Object.assign(x, {problema:p.n})));
 const estado = {imgs:Array(NP).fill(null), puntos:{}, comentarios:{}, lectura:{}, observ:"", calificado:false};
 let sample = null, sampleTexto = null, ctl = null;
@@ -363,10 +365,13 @@ Criterios:
 - En las preguntas de selección, la opción correcta sin justificación vale el puntaje completo de ese apartado; una opción incorrecta vale 0.
 - Si un apartado está en blanco, dé 0. Si no se puede leer, dé 0 y dígalo en el comentario.
 - No invente lo que no está escrito.
+- Unidades (ficha E01): si el estudiante sustituye un dato con prefijo sin pasarlo al SI (μC, cm, nm, g), dígalo en el comentario nombrando el dato y su conversión correcta.
+- Justificación (ficha E02): en los apartados que piden explicar o justificar, una respuesta completa tiene principio (la ley o el modelo), condición (por qué aplica aquí) y conclusión. Si falta alguna pieza, el comentario dice cuál.
+- Tipo de error (ficha G06): si el apartado no tiene el puntaje completo, clasifique la causa principal en "tipo" con uno de estos valores: ${TIPOS_ERROR.join(", ")}. Si tiene el puntaje completo, "tipo" es "".
 
 Responda SOLO con un objeto JSON con esta forma exacta:
 {"estudiante":{"nombre":"nombre escrito en la página 1 o \\"\\"","identificacion":"número escrito en la página 1 o \\"\\""},
- "apartados":[{"id":"1-I","puntos":8,"lectura":"lo que escribió el estudiante, resumido en pocas palabras","comentario":"por qué ese puntaje, en una frase"}],
+ "apartados":[{"id":"1-I","puntos":8,"lectura":"lo que escribió el estudiante, resumido en pocas palabras","comentario":"por qué ese puntaje, en una frase","tipo":""}],
  "observaciones":"una o dos frases generales para el estudiante"${modo === "estudiante" ? `,
  "retro":[{"problema":1,"bien":"qué hizo bien","revisar":"qué error cometió o qué le faltó, sin dar la respuesta completa si la tuvo mal","pista":"una pregunta o pista para que lo corrija por su cuenta"}]` : ""}}
 Incluya exactamente un elemento en "apartados" por cada id: ${PARTES.map(x => x.id).join(", ")}. Escriba en español de Colombia.${modo === "estudiante" ? ' En "retro" incluya un elemento por cada problema, del 1 al ${PROBLEMAS.length}; diríjase al estudiante de usted, con tono formativo y alentador. En los textos de "comentario" y "retro" escriba las fórmulas en LaTeX entre $...$ (nunca $$...$$ dentro del texto), con coma decimal $9{,}8$ y unidades $19{,}8\\,\\mathrm{m/s}$ (escape las barras invertidas dentro del JSON).' : ""}`;
@@ -385,7 +390,7 @@ $("calificar").onclick = async () => {
     for (const a of lista){
       const x = PARTES.find(p => p.id === String(a.id)); if (!x) continue;
       const v = Math.max(0, Math.min(x.max, Math.round((Number(a.puntos) || 0) * 2) / 2));
-      estado.puntos[x.id] = v; estado.comentarios[x.id] = String(a.comentario || ""); estado.lectura[x.id] = String(a.lectura || "");
+      estado.puntos[x.id] = v; estado.comentarios[x.id] = String(a.comentario || "") + (a.tipo ? ` [${a.tipo}]` : ""); estado.lectura[x.id] = String(a.lectura || "");
     }
     const faltan = PARTES.filter(x => estado.puntos[x.id] === undefined).map(x => x.id);
     estado.observ = String(r?.observaciones || "");
@@ -589,7 +594,9 @@ Por favor:
 0. Antes de evaluar cada problema, repita mi respuesta reescrita en LaTeX de la forma más literal posible: lo que escribí, en el orden en que lo escribí, con mis mismos errores y sin completar ni corregir nada; si algo no se lee, márquelo como [ilegible]. Así la evaluación se puede revisar aunque al compartir la conversación se pierdan las imágenes.
 1. Para cada problema, dígame qué hice bien, qué debo revisar y una pista para corregirlo por mi cuenta, sin darme de una vez la solución completa de lo que tuve mal.
 2. Estime mi puntaje con la rúbrica de abajo (__TOTAL__ puntos en total) y la nota en la escala de 0,0 a __ESCALA__, aclarando que es orientativa: la nota oficial la asigna el profesor. No exija unidades en los cálculos intermedios: solo en la respuesta final de cada apartado.
-3. Después quede disponible para mis preguntas sobre el examen: guíeme con preguntas y pasos.
+3. Al revisar, fíjese en particular en dos cosas: si pasé los datos con prefijo al SI antes de sustituir (μC a C, cm a m, nm a m), y si mis justificaciones tienen principio, condición y conclusión. Si falta una pieza, dígame cuál.
+4. Hoja de corrección: al final, haga una tabla con las columnas «Apartado», «Puntos perdidos», «Tipo de error» (uno de: ${TIPOS_ERROR.join(", ")}) y «Qué haré distinto», con una fila por cada apartado en que perdí puntos. Deje vacía la columna «Qué haré distinto» y no escriba la corrección por mí: la escribo yo. Cuando le muestre mi corrección de un apartado, revísela sin resolverla por mí y, si está bien, propóngame un problema parecido para resolverlo sin ayuda.
+5. Después quede disponible para mis preguntas sobre el examen: guíeme con preguntas y pasos, y pídame que intente cada paso antes de mostrarlo.
 
 Si estas instrucciones se usan en Gemini, evalúe además con estas reglas de rigor académico, como un profesor universitario exigente, sin indulgencia ni validaciones condescendientes:
 - Rigor y fundamentación: no dé por correcta una respuesta basada solo en explicaciones intuitivas o cualitativas cuando el apartado pide un planteamiento, una derivación o un cálculo. Si la conclusión es correcta pero la justificación no tiene sustento físico o matemático, reste puntos significativos.
@@ -601,6 +608,7 @@ Si estas instrucciones se usan en Gemini, evalúe además con estas reglas de ri
   1. Diagnóstico por problema: qué logré, qué imprecisiones o fallas de método cometí y qué me faltó para el puntaje completo.
   2. Tabla de calificación con las columnas «Apartado», «Puntaje máximo», «Puntaje obtenido» y «Descuentos y justificación», una fila por apartado de la rúbrica y una última fila TOTAL con ${PARTES.reduce((s, x) => s + x.max, 0)} puntos máximos, los puntos obtenidos y la nota en la escala de 0,0 a ${fmt(EXAMEN.escala_max)}.
   3. Pistas de mejora para que yo corrija los errores por mi cuenta.
+  4. La hoja de corrección del punto 4, con la columna «Qué haré distinto» vacía.
 
 Use «ley de la fuerza» (F = Δp/Δt) y «acción y reacción», nunca «segunda ley» ni «tercera ley», y escriba la energía potencial como U. Respóndame en español de Colombia.
 
