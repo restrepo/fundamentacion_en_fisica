@@ -310,6 +310,9 @@ dl.glosa dd{margin:0;font-size:29px}
 .pq-slide .pc-col > * + *{margin-top:6px}
 .pq-slide .pc-q + .pc-q{margin-top:6px;padding-top:6px}
 .pq-fila{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;align-items:center}
+/* ficha E03: unidad elegida en un menú validado */
+.pq-fila:has(.pq-unidad){grid-template-columns:minmax(0,1fr) 150px 120px auto}
+.pq-slide .pq-unidad{font:500 22px/1.2 var(--font-body);width:100%;box-sizing:border-box;padding:6px 4px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta)}
 .pq-slide .pr-q{font-size:24px}
 .pq-slide .pr-in{font-size:24px;width:100%;box-sizing:border-box;padding:6px 10px}
 .pq-slide .pr-btn{font-size:21px;padding:6px 10px}
@@ -495,6 +498,27 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 .ac-just textarea:focus{outline:3px solid var(--res);outline-offset:1px}
 .ac-just-fig{padding:0 18px 12px}
 /* actividades:justifica-fin */
+
+/* actividades:justifica-piezas */
+/* justificación en tres piezas: principio, condición, conclusión (ficha E02) */
+.ac-ppc .ac-ppc-f{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;margin-top:4px}
+.ac-ppc .ac-ppc-f b{font-size:22px;color:var(--tinta2)}
+.ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
+.ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
+/* actividades:justifica-piezas-fin */
+
+/* actividades:ejemplo */
+/* ejemplo resuelto con autoexplicación (ficha G03) y cierre «Antes de seguir» (ficha E03) */
+.er-slide .er-enun{font-size:27px;line-height:1.35}
+.er-slide .er-enun p{margin:0}
+.er-pasos{list-style:none;margin:0;padding:0}
+.er-paso{font-size:25px;line-height:1.35;border-left:6px solid var(--caso1);padding:4px 12px;margin:0 0 10px}
+.er-porque{margin-top:4px;font-size:23px}
+.er-porque summary{cursor:pointer;font-weight:600;color:var(--res)}
+.er-porque > div{background:var(--res-50);padding:4px 10px;margin-top:4px}
+.er-cierre{background:var(--caso2-50);border-left:8px solid var(--caso2);padding:6px 14px;font-size:23px;line-height:1.35}
+.er-cierre ol{margin:4px 0 0;padding-left:1.3em}
+/* actividades:ejemplo-fin */
 /* envio-formulario:css — botón «Enviar» con captura de la diapositiva y formulario */
 .envio-flota{position:absolute;right:58px;bottom:84px;z-index:20;margin:0}
 .envio-fondo{position:absolute;inset:0;z-index:50;background:color-mix(in srgb, var(--tinta) 45%, transparent);display:flex;align-items:center;justify-content:center}
@@ -514,7 +538,7 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 <span class="marca">Dinámica newtoniana · Cap. 3</span>
 <p class="credito">Diseño de material de estudio · W. Alexander Flórez</p>
 <!-- ═════════════ §1 · LEYES DE NEWTON ═════════════ -->
-<section class="diapositiva portada" data-seccion="Leyes de Newton" data-label="Dinámica newtoniana" data-speaker-notes="Portada del capítulo 3. La animación muestra el oscilador del ejemplo 3.2.1 integrado con Euler-Cromer.">
+<section id="dp-inicio-leyes-de-newton" class="diapositiva portada" data-seccion="Leyes de Newton" data-label="Dinámica newtoniana" data-speaker-notes="Portada del capítulo 3. La animación muestra el oscilador del ejemplo 3.2.1 integrado con Euler-Cromer.">
   <div>
     <p class="ceja">Fundamentación en Física · Capítulo 3</p>
     <h1>Dinámica newtoniana</h1>
@@ -593,6 +617,23 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 </section>
 
 <!-- ═════════════ §2 · SOLUCIÓN NUMÉRICA ═════════════ -->
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Solución numérica" id="ac-rec-newton" data-label="Actividad: Recuerda sin mirar: leyes de Newton" data-speaker-notes="Práctica de recuperación (ficha G01): 3 minutos, sin cuaderno, al empezar la sección. Respuestas: 1) opción 3, \(12\,\mathrm{kg\,m/s}\). Errores: 1, divide en vez de multiplicar; 2, pone unidades de fuerza; 4, confunde fuerza constante con impulso nulo. 2) opción 1. Errores: 2, confunde la normal con la reacción (actúa sobre el mismo cuerpo); 3, confunde el par peso con el par normal; 4, cree que la acción y reacción solo existen con movimiento.">
+  <p class="ceja">Recuerda sin mirar · Leyes de Newton · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: leyes de Newton</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">Una fuerza neta constante de \(6\,\mathrm{N}\) actúa durante \(2\,\mathrm{s}\) sobre un cuerpo. ¿Cuánto cambia su cantidad de movimiento?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(3\,\mathrm{kg\,m/s}\)</button><button type="button" class="pr-opc" data-o="b">\(12\,\mathrm{N}\)</button><button type="button" class="pr-opc" data-o="c">\(12\,\mathrm{kg\,m/s}\)</button><button type="button" class="pr-opc" data-o="d">Nada, porque la fuerza es constante</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">La ley de la fuerza dice \(\Delta p = F\,\Delta t = (6\,\mathrm{N})(2\,\mathrm{s}) = 12\,\mathrm{kg\,m/s}\).</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Un libro reposa sobre una mesa. ¿Cuál es la reacción a la fuerza que la Tierra hace sobre el libro (su peso)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">La fuerza que el libro hace sobre la Tierra</button><button type="button" class="pr-opc" data-o="b">La fuerza normal de la mesa sobre el libro</button><button type="button" class="pr-opc" data-o="c">La fuerza que el libro hace sobre la mesa</button><button type="button" class="pr-opc" data-o="d">No tiene reacción, porque el libro está en reposo</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Acción y reacción actúan sobre cuerpos distintos y son del mismo tipo: la Tierra atrae al libro y el libro atrae a la Tierra. La normal actúa sobre el libro, así que no puede ser la reacción de otra fuerza sobre el libro.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-newton">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-newton" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: leyes de Newton">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: leyes de Newton" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva" data-seccion="Solución numérica" id="dp-flujo" data-label="El algoritmo de integración" data-speaker-notes="§ 3.2. ↓ recorre el diagrama de flujo bloque a bloque.">
   <p class="ceja">§ 3.2 · Solución numérica</p>
   <h2 class="titulo">Un algoritmo que avanza la física en pasos \(\Delta t\)</h2>
@@ -735,6 +776,23 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 </section>
 
 <!-- ═════════════ §3 · ACELERACIÓN CONSTANTE Y ENERGÍA ═════════════ -->
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Aceleración constante y energía" id="ac-rec-numerica" data-label="Actividad: Recuerda sin mirar: solución numérica" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 2, \(1{,}6\,\mathrm{kg\,m/s}\). Errores: 1, error de signo con \(F&lt;0\); 3, olvida multiplicar por \(\Delta t\); 4, usa \(\Delta t^{2}\). 2) opción 4. Errores: 1, cree que \(\Delta t\) no influye; 2, confunde el paso con la duración total; 3, cree que más pasos acumulan más error.">
+  <p class="ceja">Recuerda sin mirar · Solución numérica · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: solución numérica</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">En el algoritmo de Euler-Cromer, con \(\Delta t = 0{,}1\,\mathrm{s}\), \(p = 2\,\mathrm{kg\,m/s}\) y \(F = -4\,\mathrm{N}\), ¿cuál es el nuevo valor de \(p\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(2{,}4\,\mathrm{kg\,m/s}\)</button><button type="button" class="pr-opc" data-o="b">\(1{,}6\,\mathrm{kg\,m/s}\)</button><button type="button" class="pr-opc" data-o="c">\(-2\,\mathrm{kg\,m/s}\)</button><button type="button" class="pr-opc" data-o="d">\(1{,}96\,\mathrm{kg\,m/s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(p \leftarrow p + F\,\Delta t = 2 + (-4)(0{,}1) = 1{,}6\,\mathrm{kg\,m/s}\).</p></div></div>
+      <div class="pc-q" data-ok="d"><div class="pr-q">¿Qué pasa con la simulación si se reduce \(\Delta t\) a la mitad?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">El resultado no cambia</button><button type="button" class="pr-opc" data-o="b">La simulación dura la mitad del tiempo físico</button><button type="button" class="pr-opc" data-o="c">Es menos precisa, porque hay más pasos</button><button type="button" class="pr-opc" data-o="d">Se acerca más a la solución exacta, con el doble de pasos</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Con un paso más pequeño la fuerza se recalcula más a menudo y el error de cada paso baja; el precio es hacer el doble de cuentas para cubrir el mismo tiempo.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-numerica">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-numerica" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: solución numérica">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: solución numérica" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva" data-seccion="Aceleración constante y energía" id="dp-acel" data-label="Aceleración constante" data-speaker-notes="§ 3.3. Explorador: la pendiente de la recta v–t es a; el área bajo ella es Δx = rectángulo v₀t (verde) + triángulo rayado ½(v − v₀)t = ½at² (ámbar), con cotas de base t y altura v − v₀ = at. ↓ revela 2 pasos. «Completar el rectángulo» muestra que el triángulo es la mitad de t·(v − v₀).">
   <p class="ceja">§ 3.3 · Aceleración constante</p>
   <h2 class="titulo">Pendiente y área de la recta \(v\)–\(t\)</h2>
@@ -927,6 +985,23 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       </div>
     </div>
   </div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Aceleración constante y energía" id="ac-escala-energia" data-label="Actividad: Antes de mover el deslizador: ¿en qué factor cambia?" data-speaker-notes="Predicción de escala (ficha E06): votan antes de mover el deslizador de v₀ en la diapositiva siguiente. Respuestas: 1) opción 4, ×4, porque H = v₀²/(2g). Errores: 1, cree que H no depende de v₀; 2, supone proporcionalidad directa; 3, toma la raíz. 2) opción 1, entre √2. Errores: 2, la masa no siempre se cancela (aquí la energía viene del resorte, no del peso); 3, supone proporcionalidad inversa directa; 4, invierte la dependencia. Después de votar, compruebe la pregunta 1 con el deslizador.">
+  <p class="ceja">§ 3.5 · Predicción de escala · Actividad individual</p>
+  <h2 class="titulo">Antes de mover el deslizador: ¿en qué factor cambia?</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Si duplicas la rapidez inicial \(v_0\) de un lanzamiento vertical, la altura máxima…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">No cambia</button><button type="button" class="pr-opc" data-o="b">Se duplica</button><button type="button" class="pr-opc" data-o="c">Se multiplica por \(\sqrt2\)</button><button type="button" class="pr-opc" data-o="d">Se multiplica por 4</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">De \(\tfrac12 m v_0^{2} = mgH\) sale \(H = v_0^{2}/(2g)\): con \(2v_0\), \(H\) se multiplica por \(2^{2} = 4\). Decide el factor con la expresión simbólica, antes de calcular.</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Un resorte comprimido lanza un bloque sobre una mesa sin fricción. Con el mismo resorte y la misma compresión, si duplicas la masa del bloque, la rapidez de salida…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se divide entre \(\sqrt2\)</button><button type="button" class="pr-opc" data-o="b">No cambia: la masa se cancela</button><button type="button" class="pr-opc" data-o="c">Se reduce a la mitad</button><button type="button" class="pr-opc" data-o="d">Se duplica</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\tfrac12 k x^{2} = \tfrac12 m v^{2}\) da \(v = x\sqrt{k/m}\): con \(2m\), \(v\) queda dividida entre \(\sqrt2\). La masa solo se cancela cuando aparece en los dos lados, como con el peso \(mgh\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-escala-energia">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-escala-energia" class="gform-dlg" aria-label="Formulario: Actividad: Antes de mover el deslizador: ¿en qué factor cambia?">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Antes de mover el deslizador: ¿en qué factor cambia?" loading="lazy">Cargando…</iframe>
+  </dialog>
 </section>
 
 <section class="diapositiva compacta" data-seccion="Aceleración constante y energía" id="dp-caida" data-label="Caída libre: altura máxima y tiempos" data-speaker-notes="§ 3.5. Resultados analíticos del lanzamiento vertical (aceleración constante −g): tiempo de subida v₀/g, altura máxima v₀²/(2g) y tiempo de vuelo 2v₀/g; regresa con la misma rapidez v₀. ↓ revela 3 pasos. Explorador: v₀ y la gravedad de la Tierra, la Luna o Marte.">
@@ -1230,7 +1305,24 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 </section>
 
 <!-- ═════════════ §4 · CANTIDAD DE MOVIMIENTO ═════════════ -->
-<section class="diapositiva compacta" data-seccion="Cantidad de movimiento" data-label="Conservación de la cantidad de movimiento" data-speaker-notes="§ 3.6. Diagrama: dos cuerpos antes, durante y después de chocar dentro de un sistema aislado; las fuerzas internas son iguales y opuestas y la barra de P_total no cambia. ↓ revela 4 pasos de la derivación. M_total es la suma de todas las masas; v_CM = P_total/M_total.">
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Cantidad de movimiento" id="ac-rec-energia" data-label="Actividad: Recuerda sin mirar: aceleración constante y energía" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 4, \(5\,\mathrm{m}\). Errores: 1, da el tiempo de subida (1 s) como altura; 2, olvida el 2 de \(v^{2}/(2g)\); 3, multiplica por 2 en vez de dividir. 2) opción 2. Errores: 1, mezcla el movimiento horizontal con el vertical; 3, cree que la trayectoria más corta tarda menos; 4, cree que los cuerpos pesados caen más rápido.">
+  <p class="ceja">Recuerda sin mirar · Aceleración constante y energía · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: aceleración constante y energía</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Se lanza una pelota hacia arriba a \(10\,\mathrm{m/s}\) (toma \(g = 10\,\mathrm{m/s^{2}}\)). ¿Qué altura máxima alcanza?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="b">\(10\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="c">\(20\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="d">\(5\,\mathrm{m}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Por conservación de la energía, \(\tfrac12 m v^{2} = m g h\), así que \(h = v^{2}/(2g) = 100/20 = 5\,\mathrm{m}\). La masa se cancela.</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">Desde la misma altura y al mismo tiempo, una bala se dispara horizontalmente y otra se deja caer. ¿Cuál llega primero al suelo?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">La disparada, porque va más rápido</button><button type="button" class="pr-opc" data-o="b">Llegan al mismo tiempo</button><button type="button" class="pr-opc" data-o="c">La que se deja caer, porque recorre menos distancia</button><button type="button" class="pr-opc" data-o="d">Depende de la masa de cada bala</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Los movimientos horizontal y vertical son independientes: las dos empiezan con velocidad vertical cero y tienen la misma aceleración \(g\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-energia">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-energia" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: aceleración constante y energía">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: aceleración constante y energía" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
+<section id="dp-inicio-cantidad-de-movimiento" class="diapositiva compacta" data-seccion="Cantidad de movimiento" data-label="Conservación de la cantidad de movimiento" data-speaker-notes="§ 3.6. Diagrama: dos cuerpos antes, durante y después de chocar dentro de un sistema aislado; las fuerzas internas son iguales y opuestas y la barra de P_total no cambia. ↓ revela 4 pasos de la derivación. M_total es la suma de todas las masas; v_CM = P_total/M_total.">
   <p class="ceja">§ 3.6 · Conservación de la cantidad de movimiento</p>
   <h2 class="titulo">Un <span class="prop" data-pop="pop-aislado">sistema aislado</span> no puede cambiar su momento total</h2>
   <div class="g2">
@@ -1420,6 +1512,23 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
 </section>
 
 <!-- ═════════════ §5 · FUERZAS EN ACCIÓN ═════════════ -->
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Fuerzas en acción" id="ac-rec-momento" data-label="Actividad: Recuerda sin mirar: cantidad de movimiento" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 3, \(2\,\mathrm{m/s}\). Errores: 1, promedia las velocidades sin pesar las masas; 2, cree que la velocidad se conserva; 4, confunde la cantidad de movimiento con la velocidad. 2) opción 1. Errores: 2, cree que el fragmento pesado manda; 3, cree que la explosión (fuerza interna) cambia el movimiento del sistema; 4, confunde un fragmento con el sistema.">
+  <p class="ceja">Recuerda sin mirar · Cantidad de movimiento · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: cantidad de movimiento</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">Un carrito de \(2\,\mathrm{kg}\) a \(3\,\mathrm{m/s}\) choca con uno de \(1\,\mathrm{kg}\) en reposo y quedan pegados. ¿Con qué velocidad siguen?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1{,}5\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="b">\(3\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="c">\(2\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="d">\(6\,\mathrm{m/s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">En el sistema aislado se conserva la cantidad de movimiento: \((2\,\mathrm{kg})(3\,\mathrm{m/s}) = (3\,\mathrm{kg})\,v\), así que \(v = 2\,\mathrm{m/s}\).</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Una granada explota en el aire durante su vuelo parabólico. ¿Qué sigue la parábola original?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">El centro de masas de los fragmentos</button><button type="button" class="pr-opc" data-o="b">El fragmento más pesado</button><button type="button" class="pr-opc" data-o="c">Nada: la explosión rompe la parábola</button><button type="button" class="pr-opc" data-o="d">El fragmento que sale hacia adelante</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">La explosión es una fuerza interna. La única fuerza externa sigue siendo el peso total, así que el centro de masas continúa la parábola (mientras ningún fragmento toque el suelo).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-momento">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-momento" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: cantidad de movimiento">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: cantidad de movimiento" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva compacta" data-seccion="Fuerzas en acción" id="dp-galileo" data-label="El plano inclinado de Galileo" data-speaker-notes="§ 3.7. Plano inclinado sin fricción de 6 m, como el de Galileo (unos 12 codos): a = g sin θ. En caída vertical los 6 m duran 1,1 s; con unos pocos grados, entre 4 y 8 s. Así Galileo (hacia 1604) pudo medir el movimiento con relojes de agua y descubrir que la distancia crece como t²: en tiempos iguales recorre distancias en razón 1 : 3 : 5 : 7. ↓ revela 3 pasos.">
   <p class="ceja">§ 3.7 · El plano inclinado</p>
   <h2 class="titulo">Galileo «diluye» la gravedad para poder medirla</h2>
@@ -1520,6 +1629,51 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       </div>
     </div>
   </div>
+</section>
+
+<section class="diapositiva compacta er-slide" data-seccion="Fuerzas en acción" id="ej-rampa" data-label="Ejemplo resuelto: Los cuatro pasos en una rampa con fricción" data-speaker-notes="Ejemplo resuelto (ficha G03). Revele un paso con ↓ y, antes de abrir «¿Por qué?», pida a dos o tres estudiantes que expliquen el paso en voz alta. Al final, haga en voz alta las cuatro preguntas de «Antes de seguir» (ficha E03): sí es un número; sí tiene unidad, m/s²; dos cifras, como μk; interpretación: es menor que g sin θ = 4,9 m/s², como debe ser con fricción. El problema gemelo de la diapositiva siguiente tiene la misma estructura.">
+  <p class="ceja">§ 3.7 · Metodología · Ejemplo resuelto</p>
+  <h2 class="titulo">Los cuatro pasos en una rampa con fricción</h2>
+  <div class="g2-60" style="grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr)">
+    <div class="pila"><div class="caja neutra er-enun"><p>Una caja de \(5{,}0\,\mathrm{kg}\) baja deslizando por una rampa de \(\theta = 30^{\circ}\) con coeficiente de fricción cinética \(\mu_k = 0{,}20\). ¿Cuál es su aceleración? Toma \(g = 9{,}8\,\mathrm{m/s^{2}}\).</p></div><div class="er-cierre frag"><strong>Antes de seguir</strong><ol><li>¿Llegué a un <strong>número</strong>, no a una expresión sin evaluar?</li><li>¿Tiene <strong>unidad</strong>, y es la que se pidió?</li><li>¿El <strong>redondeo</strong> tiene sentido físico (cifras de los datos, vueltas enteras)?</li><li>¿Respondí <strong>lo que se preguntó</strong>, con su interpretación?</li></ol></div></div>
+    <ol class="er-pasos">
+      <li class="frag er-paso"><div class="er-hace"><strong>1 · Ejes.</strong> Eje \(x\) a lo largo de la rampa, hacia abajo; eje \(y\) perpendicular a ella.</div><details class="er-porque"><summary>¿Por qué? Explícalo antes de abrir</summary><div>La caja se mueve a lo largo de la rampa: con estos ejes la aceleración tiene una sola componente y \(a_y = 0\).</div></details></li>
+      <li class="frag er-paso"><div class="er-hace"><strong>2 · Fuerzas.</strong> Sobre la caja: el peso \(mg\) (lo ejerce la Tierra), la normal \(N\) y la fricción \(f_k = \mu_k N\) hacia arriba de la rampa (las ejerce la rampa).</div><details class="er-porque"><summary>¿Por qué? Explícalo antes de abrir</summary><div>Solo actúan la Tierra y los cuerpos que tocan la caja. La fricción cinética se opone al deslizamiento.</div></details></li>
+      <li class="frag er-paso"><div class="er-hace"><strong>3 · Ecuaciones.</strong> En \(y\): \(N - mg\cos\theta = 0\). En \(x\): \(mg\sin\theta - \mu_k N = ma\).</div><details class="er-porque"><summary>¿Por qué? Explícalo antes de abrir</summary><div>Es la ley de la fuerza componente por componente. En \(y\) no hay aceleración, así que esa ecuación da \(N\).</div></details></li>
+      <li class="frag er-paso"><div class="er-hace"><strong>4 · Resolver.</strong> \(a = g\,(\sin\theta - \mu_k\cos\theta) = 9{,}8\,(0{,}500 - 0{,}20\times 0{,}866) \approx 3{,}2\,\mathrm{m/s^{2}}\).</div><details class="er-porque"><summary>¿Por qué? Explícalo antes de abrir</summary><div>Al sustituir \(N = mg\cos\theta\), la masa se cancela. Se dan dos cifras significativas, como en \(\mu_k\).</div></details></li>
+    </ol>
+  </div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-captura" data-seccion="Fuerzas en acción" id="ac-gemelo-rampa" data-label="Actividad: Ahora tú: un trineo que baja por una colina" data-speaker-notes="Problema gemelo del ejemplo de la rampa (ficha G03): misma estructura, otros datos. Respuestas de la tabla: 1, x a lo largo de la colina (una sola componente de la aceleración); 2, peso, normal y fricción (la Tierra y lo que toca el trineo); 3, N = mg cos θ (no hay aceleración perpendicular); 4, mg sin θ − μk N = ma (ley de la fuerza a lo largo del movimiento). Pregunta: opción 3, 2,4 m/s². Errores: 1, olvida la fricción (3,4); 2, suma la fricción en vez de restarla (4,3); 4, intercambia seno y coseno (8,9). En las capturas, cuente cuántos pasos tienen una razón correcta.">
+  <p class="ceja">§ 3.7 · Problema gemelo · Actividad con entrega</p>
+  <h2 class="titulo">Ahora tú: un trineo que baja por una colina</h2>
+  <div class="pila pc-col">
+      <p class="chico" style="margin:0">Un trineo de \(20\,\mathrm{kg}\) baja por una colina nevada de \(\theta = 20^{\circ}\) con \(\mu_k = 0{,}10\) (\(g = 9{,}8\,\mathrm{m/s^{2}}\)). Completa cada paso y su razón, como en el ejemplo.</p>
+      <table class="ac-tabla"><thead><tr><th>Paso</th><th>Lo que escribes</th><th>¿Por qué?</th></tr></thead><tbody><tr><td>1 · Ejes</td><td><select data-ok="x a lo largo de la colina, hacia abajo"><option value="">— elige —</option><option>N = mg cos θ</option><option>x a lo largo de la colina, hacia abajo</option><option>Peso, normal y fricción hacia arriba</option><option>mg sin θ − μk N = ma</option></select></td><td><select data-ok="La aceleración queda con una sola componente"><option value="">— elige —</option><option>Actúan la Tierra y lo que toca al trineo</option><option>Ley de la fuerza a lo largo del movimiento</option><option>La aceleración queda con una sola componente</option><option>No hay aceleración perpendicular a la colina</option></select></td></tr><tr><td>2 · Fuerzas</td><td><select data-ok="Peso, normal y fricción hacia arriba"><option value="">— elige —</option><option>x a lo largo de la colina, hacia abajo</option><option>mg sin θ − μk N = ma</option><option>N = mg cos θ</option><option>Peso, normal y fricción hacia arriba</option></select></td><td><select data-ok="Actúan la Tierra y lo que toca al trineo"><option value="">— elige —</option><option>Ley de la fuerza a lo largo del movimiento</option><option>No hay aceleración perpendicular a la colina</option><option>La aceleración queda con una sola componente</option><option>Actúan la Tierra y lo que toca al trineo</option></select></td></tr><tr><td>3 · Ecuación en y</td><td><select data-ok="N = mg cos θ"><option value="">— elige —</option><option>x a lo largo de la colina, hacia abajo</option><option>N = mg cos θ</option><option>Peso, normal y fricción hacia arriba</option><option>mg sin θ − μk N = ma</option></select></td><td><select data-ok="No hay aceleración perpendicular a la colina"><option value="">— elige —</option><option>La aceleración queda con una sola componente</option><option>No hay aceleración perpendicular a la colina</option><option>Actúan la Tierra y lo que toca al trineo</option><option>Ley de la fuerza a lo largo del movimiento</option></select></td></tr><tr><td>4 · Ecuación en x</td><td><select data-ok="mg sin θ − μk N = ma"><option value="">— elige —</option><option>x a lo largo de la colina, hacia abajo</option><option>N = mg cos θ</option><option>mg sin θ − μk N = ma</option><option>Peso, normal y fricción hacia arriba</option></select></td><td><select data-ok="Ley de la fuerza a lo largo del movimiento"><option value="">— elige —</option><option>No hay aceleración perpendicular a la colina</option><option>La aceleración queda con una sola componente</option><option>Actúan la Tierra y lo que toca al trineo</option><option>Ley de la fuerza a lo largo del movimiento</option></select></td></tr></tbody></table>
+      <div class="pc-q" data-ok="c"><div class="pr-q">4 · Resolver. ¿Cuál es la aceleración del trineo?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(3{,}4\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="b">\(4{,}3\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="c">\(2{,}4\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="d">\(8{,}9\,\mathrm{m/s^{2}}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(a = g\,(\sin\theta - \mu_k\cos\theta) = 9{,}8\,(0{,}342 - 0{,}10\times 0{,}940) \approx 2{,}4\,\mathrm{m/s^{2}}\).</p></div></div>
+      <div class="ac-just ac-ppc"><span>Antes de seguir: ¿tu resultado es razonable? Justifícalo en tres piezas.</span><label class="ac-ppc-f"><b>Principio</b><textarea rows="1" placeholder="¿Qué ley usaste?"></textarea></label><label class="ac-ppc-f"><b>Condición</b><textarea rows="1" placeholder="¿Por qué la fricción va hacia arriba de la colina?"></textarea></label><label class="ac-ppc-f"><b>Conclusión</b><textarea rows="1" placeholder="¿Es menor que g sin θ, como debe ser?"></textarea></label></div>
+      <div class="fila-btn"><button type="button" class="btn ac-validar">✓ Comprobar</button><button type="button" class="btn pc-verexp">Ver explicación</button><button type="button" class="envio-btn" data-envio="envio-ac-gemelo-rampa">📷 Enviar mi solución</button></div>
+      <p class="pc-fb ac-validar-fb"></p>
+      <div class="ac-pasos"><strong>Actividad con entrega</strong><ol><li><strong>Resuelve</strong> en la diapositiva, sin consultar a tus compañeros.</li><li>Pulsa «✓ Comprobar» y corrige lo que quede en rojo.</li><li>Pulsa «📷 Enviar mi solución» y <strong>toma la captura</strong>: se descarga como imagen.</li><li><strong>Abre el formulario</strong> y adjunta la imagen.</li></ol></div>
+  </div>
+  <!-- envio-formulario:inicio -->
+  <div class="envio-fondo no-captura" id="envio-ac-gemelo-rampa" style="display:none" role="dialog" aria-modal="true" aria-labelledby="envio-ac-gemelo-rampa-tit">
+    <div class="envio-caja">
+      <button type="button" class="envio-cerrar" aria-label="Cerrar">×</button>
+      <h3 id="envio-ac-gemelo-rampa-tit">Enviar tu solución del problema gemelo</h3>
+      <ol class="envio-pasos">
+        <li><strong>Toma la captura</strong> de la diapositiva completa: se descargará como imagen PNG.
+          <div class="fila-btn"><button type="button" class="envio-accion envio-captura">📷 Tomar captura</button><a class="envio-accion envio-sec envio-descarga" style="display:none" download="gemelo-trineo.png">Descargar de nuevo</a></div>
+          <div class="envio-prev"></div></li>
+        <li><strong>Abre el formulario</strong> y adjunta la imagen descargada.
+          <div class="fila-btn"><a class="envio-accion envio-sec" href="https://forms.gle/WJXuYvppqsqQ5NWG8" target="_blank" rel="noopener">Abrir el formulario ↗</a></div></li>
+      </ol>
+      <p class="envio-nota">Para adjuntar archivos, Google Forms puede pedir iniciar sesión con una cuenta de Google.</p>
+    </div>
+  </div>
+  <!-- envio-formulario:fin -->
 </section>
 
 <section class="diapositiva compacta pc-slide ac-slide" data-seccion="Fuerzas en acción" id="ac-ascensor" data-label="Actividad: la báscula en el ascensor" data-speaker-notes="Actividad en parejas: con rapidez constante la aceleración es cero y la normal (lo que marca la báscula) es igual al peso. Respuesta: 4. Error común: «si sube, marca más» (1), confundir velocidad con aceleración. Variante para discutir: arrancando hacia arriba sí marca más.">
@@ -1698,6 +1852,37 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
     <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: el satélite geoestacionario" loading="lazy">Cargando…</iframe>
   </dialog>
   <p class="puente">→ ¿Por qué el inverso del <em>cuadrado</em>?</p>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-captura" data-seccion="Fuerzas en acción" id="ac-quien-empuja-grav" data-label="Actividad: ¿Quién empuja a quién? La Tierra, la Luna y una manzana" data-speaker-notes="Tabla de interacciones (ficha E04): antes de escribir una ecuación, cada fuerza con quién la sufre, quién la ejerce, la distancia y el sentido. Respuestas: F_LT, sobre la Luna, por la Tierra, r_TL, hacia la Tierra; F_TL, sobre la Tierra, por la Luna, r_TL, hacia la Luna; F_MT, sobre la manzana, por la Tierra, R_T, hacia la Tierra; F_TM, sobre la Tierra, por la manzana, R_T, hacia la manzana. Pregunta: opción 3, son iguales (acción y reacción). Errores: 1, cree que el cuerpo de más masa hace más fuerza; 2, cree que la distancia es distinta para cada fuerza del par; 4, cree que acción y reacción dependen del movimiento.">
+  <p class="ceja">§ 3.8 · Gravitación universal · Actividad con entrega</p>
+  <h2 class="titulo">¿Quién empuja a quién? La Tierra, la Luna y una manzana</h2>
+  <div class="pila pc-col">
+      <p class="chico" style="margin:0">Convención: \(\vect{F}_{AB}\) es la fuerza <strong>sobre</strong> \(A\) <strong>ejercida por</strong> \(B\). Toma \(L\): Luna, \(T\): Tierra, \(M\): manzana en el suelo. Llena la tabla antes de escribir la ley de gravitación.</p>
+      <table class="ac-tabla"><thead><tr><th>Fuerza</th><th>Actúa sobre</th><th>Ejercida por</th><th>Distancia</th><th>Sentido</th></tr></thead><tbody><tr><td>\(\vect{F}_{LT}\)</td><td><select data-ok="la Luna"><option value="">— elige —</option><option>la Luna</option><option>la manzana</option><option>el Sol</option><option>la Tierra</option></select></td><td><select data-ok="la Tierra"><option value="">— elige —</option><option>la manzana</option><option>la Tierra</option><option>el Sol</option><option>la Luna</option></select></td><td><select data-ok="r_TL = 3,84×10⁸ m"><option value="">— elige —</option><option>no importa</option><option>R_T = 6,37×10⁶ m</option><option>r_TL = 3,84×10⁸ m</option><option>r_TL − R_T</option></select></td><td><select data-ok="hacia la Tierra"><option value="">— elige —</option><option>hacia la Tierra</option><option>hacia la Luna</option><option>hacia la manzana</option><option>hacia arriba</option></select></td></tr><tr><td>\(\vect{F}_{TL}\)</td><td><select data-ok="la Tierra"><option value="">— elige —</option><option>el Sol</option><option>la Luna</option><option>la manzana</option><option>la Tierra</option></select></td><td><select data-ok="la Luna"><option value="">— elige —</option><option>la Luna</option><option>la Tierra</option><option>la manzana</option><option>el Sol</option></select></td><td><select data-ok="r_TL = 3,84×10⁸ m"><option value="">— elige —</option><option>r_TL = 3,84×10⁸ m</option><option>r_TL − R_T</option><option>no importa</option><option>R_T = 6,37×10⁶ m</option></select></td><td><select data-ok="hacia la Luna"><option value="">— elige —</option><option>hacia arriba</option><option>hacia la manzana</option><option>hacia la Luna</option><option>hacia la Tierra</option></select></td></tr><tr><td>\(\vect{F}_{MT}\)</td><td><select data-ok="la manzana"><option value="">— elige —</option><option>el Sol</option><option>la manzana</option><option>la Luna</option><option>la Tierra</option></select></td><td><select data-ok="la Tierra"><option value="">— elige —</option><option>la Luna</option><option>la Tierra</option><option>la manzana</option><option>el Sol</option></select></td><td><select data-ok="R_T = 6,37×10⁶ m"><option value="">— elige —</option><option>no importa</option><option>r_TL − R_T</option><option>r_TL = 3,84×10⁸ m</option><option>R_T = 6,37×10⁶ m</option></select></td><td><select data-ok="hacia la Tierra"><option value="">— elige —</option><option>hacia la Tierra</option><option>hacia la manzana</option><option>hacia arriba</option><option>hacia la Luna</option></select></td></tr><tr><td>\(\vect{F}_{TM}\)</td><td><select data-ok="la Tierra"><option value="">— elige —</option><option>la Luna</option><option>la manzana</option><option>el Sol</option><option>la Tierra</option></select></td><td><select data-ok="la manzana"><option value="">— elige —</option><option>la Tierra</option><option>el Sol</option><option>la Luna</option><option>la manzana</option></select></td><td><select data-ok="R_T = 6,37×10⁶ m"><option value="">— elige —</option><option>r_TL = 3,84×10⁸ m</option><option>R_T = 6,37×10⁶ m</option><option>r_TL − R_T</option><option>no importa</option></select></td><td><select data-ok="hacia la manzana"><option value="">— elige —</option><option>hacia arriba</option><option>hacia la manzana</option><option>hacia la Luna</option><option>hacia la Tierra</option></select></td></tr></tbody></table>
+      <div class="pc-q" data-ok="c"><div class="pr-q">¿Cuál tiene mayor magnitud, \(\vect{F}_{TM}\) o \(\vect{F}_{MT}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(\vect{F}_{MT}\), porque la Tierra tiene mucha más masa</button><button type="button" class="pr-opc" data-o="b">\(\vect{F}_{TM}\), porque actúa a una distancia menor</button><button type="button" class="pr-opc" data-o="c">Son iguales en magnitud: son un par de acción y reacción</button><button type="button" class="pr-opc" data-o="d">Depende de si la manzana está cayendo o en reposo</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(F = GM_Tm/R_T^{2}\) para las dos: es la misma interacción vista desde cada cuerpo. Lo que cambia es el efecto, \(a = F/m\): la manzana acelera mucho y la Tierra casi nada.</p></div></div>
+      <div class="ac-just ac-ppc"><span>Justifica la pregunta en tres piezas.</span><label class="ac-ppc-f"><b>Principio</b><textarea rows="1" placeholder="¿Qué ley relaciona las dos fuerzas?"></textarea></label><label class="ac-ppc-f"><b>Condición</b><textarea rows="1" placeholder="¿Por qué aplica a este par?"></textarea></label><label class="ac-ppc-f"><b>Conclusión</b><textarea rows="1" placeholder="¿Qué concluyes de sus magnitudes?"></textarea></label></div>
+      <div class="fila-btn"><button type="button" class="btn ac-validar">✓ Comprobar</button><button type="button" class="btn pc-verexp">Ver explicación</button><button type="button" class="envio-btn" data-envio="envio-ac-quien-empuja-grav">📷 Enviar mi tabla</button></div>
+      <p class="pc-fb ac-validar-fb"></p>
+      <div class="ac-pasos"><strong>Actividad con entrega</strong><ol><li><strong>Resuelve</strong> en la diapositiva, sin consultar a tus compañeros.</li><li>Pulsa «✓ Comprobar» y corrige lo que quede en rojo.</li><li>Pulsa «📷 Enviar mi tabla» y <strong>toma la captura</strong>: se descarga como imagen.</li><li><strong>Abre el formulario</strong> y adjunta la imagen.</li></ol></div>
+  </div>
+  <!-- envio-formulario:inicio -->
+  <div class="envio-fondo no-captura" id="envio-ac-quien-empuja-grav" style="display:none" role="dialog" aria-modal="true" aria-labelledby="envio-ac-quien-empuja-grav-tit">
+    <div class="envio-caja">
+      <button type="button" class="envio-cerrar" aria-label="Cerrar">×</button>
+      <h3 id="envio-ac-quien-empuja-grav-tit">Enviar tu tabla de interacciones</h3>
+      <ol class="envio-pasos">
+        <li><strong>Toma la captura</strong> de la diapositiva completa: se descargará como imagen PNG.
+          <div class="fila-btn"><button type="button" class="envio-accion envio-captura">📷 Tomar captura</button><a class="envio-accion envio-sec envio-descarga" style="display:none" download="quien-empuja-gravedad.png">Descargar de nuevo</a></div>
+          <div class="envio-prev"></div></li>
+        <li><strong>Abre el formulario</strong> y adjunta la imagen descargada.
+          <div class="fila-btn"><a class="envio-accion envio-sec" href="https://forms.gle/WJXuYvppqsqQ5NWG8" target="_blank" rel="noopener">Abrir el formulario ↗</a></div></li>
+      </ol>
+      <p class="envio-nota">Para adjuntar archivos, Google Forms puede pedir iniciar sesión con una cuenta de Google.</p>
+    </div>
+  </div>
+  <!-- envio-formulario:fin -->
 </section>
 
 <section class="diapositiva compacta" data-seccion="Fuerzas en acción" id="dp-lineas" data-label="Por qué el campo decae como 1/r²" data-speaker-notes="§ 3.8. Responde a la prueba de la Luna: ¿por qué el cuadrado? Justificación del 1/r² sin el concepto de fuerza y solo con álgebra: el campo se representa con líneas que llegan a la masa; su número es proporcional a M; la intensidad del campo (la aceleración de caída libre, en m/s²) es la densidad de líneas sobre una esfera, N/(4πr²). A doble distancia, las mismas líneas se reparten en 4 veces el área. Con N = 4πGM queda g = GM/r²; como las líneas apuntan hacia M, en forma vectorial g(r) = −GM r̂/r² = −GM r/r³. Con g₀ = 9,8 m/s² en R se obtiene GM. Clic en el paso 4: explorador del campo vectorial con sonda y equipotenciales (Tierra, Luna, Marte, Júpiter). ↓ revela 4 pasos.">
@@ -2256,6 +2441,24 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
   <p class="puente">→ Una cantidad más que se conserva: el momento angular</p>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Momento angular y Kepler" id="ac-rec-fuerzas" data-label="Actividad: Recuerda sin mirar: fuerzas en acción" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 1, \(4{,}9\,\mathrm{m/s^{2}}\). Errores: 2, ignora el ángulo; 3, usa el coseno; 4, cree que la normal cancela todo el peso. 2) opción 2. Errores: 1, olvida el cuadrado de \(1/r^{2}\); 3, cree que la fuerza crece con la distancia; 4, cree que la gravedad no depende de la distancia.">
+  <p class="ceja">Recuerda sin mirar · Fuerzas en acción · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: fuerzas en acción</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="a"><div class="pr-q">Un bloque baja por un plano inclinado sin fricción de \(30^{\circ}\) (toma \(g = 9{,}8\,\mathrm{m/s^{2}}\)). ¿Cuál es su aceleración?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(4{,}9\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="b">\(9{,}8\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="c">\(8{,}5\,\mathrm{m/s^{2}}\)</button><button type="button" class="pr-opc" data-o="d">\(0\), porque la normal cancela el peso</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Solo la componente del peso a lo largo del plano acelera el bloque: \(a = g\sin\theta = 9{,}8 \times 0{,}5 = 4{,}9\,\mathrm{m/s^{2}}\). La normal cancela solo la componente perpendicular.</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">Si la distancia entre dos cuerpos se triplica, la fuerza gravitacional entre ellos…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se reduce a la tercera parte</button><button type="button" class="pr-opc" data-o="b">Se reduce a la novena parte</button><button type="button" class="pr-opc" data-o="c">Se triplica</button><button type="button" class="pr-opc" data-o="d">No cambia</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(F = GMm/r^{2}\): con \(3r\), la fuerza queda dividida entre \(3^{2} = 9\). Es la misma idea de la prueba de la Luna, que está a unos 60 radios terrestres y siente \(1/3600\) de \(g\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-fuerzas">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-fuerzas" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: fuerzas en acción">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: fuerzas en acción" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva compacta" data-seccion="Momento angular y Kepler" id="dp-mang" data-label="Momento angular" data-speaker-notes="§ 3.10. Momento angular L = r × p: perpendicular al plano de r y p; magnitud r p sen θ = r p⊥, el área del paralelogramo. Solo la componente de p perpendicular a r cuenta. Explorador: cambia el ángulo entre r y p; ⊙ sale del plano, ⊗ entra. Torque τ = r × F. ↓ revela 3 pasos.">
   <p class="ceja">§ 3.10 · Momento angular</p>
   <h2 class="titulo">Momento angular: \(\vect{L} = \vect{r} \times \vect{p}\)</h2>
@@ -2480,6 +2683,23 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
   </div>
 </section>
 
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Práctica" id="ac-intercalada-cap3" data-label="Actividad: Práctica intercalada: lo de capítulos anteriores" data-speaker-notes="Práctica intercalada (ficha G02): preguntas de capítulos anteriores mezcladas con las de este. Pregunta 1, intercalada: capítulo 2. Respuesta: opción 4, \(22\,\mu\mathrm{s}\). Errores: 1, cree que la vida media es igual en todo marco; 2, divide por \(\gamma\) (contracción en vez de dilatación); 3, suma en vez de multiplicar. Pregunta 2, intercalada: capítulo 1. Respuesta: opción 2, \(20\,\mathrm{m/s}\). Errores: 1, multiplica por 3,6; 3, convierte solo los kilómetros; 4, divide entre 60.">
+  <p class="ceja">Práctica intercalada · Actividad individual</p>
+  <h2 class="titulo">Práctica intercalada: lo de capítulos anteriores</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Capítulo 2. Un muón vive \(2{,}2\,\mu\mathrm{s}\) en reposo. ¿Cuánto vive, medido en el laboratorio, si viaja con \(\gamma = 10\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(2{,}2\,\mu\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="b">\(0{,}22\,\mu\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="c">\(12{,}2\,\mu\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="d">\(22\,\mu\mathrm{s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Dilatación del tiempo: \(\Delta t = \gamma\,\Delta t_0 = 10\times 2{,}2\,\mu\mathrm{s} = 22\,\mu\mathrm{s}\). Por eso los muones de los rayos cósmicos llegan al suelo.</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">Capítulo 1. Un carro va a \(72\,\mathrm{km/h}\). ¿Cuánto es en \(\mathrm{m/s}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(259{,}2\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="b">\(20\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="c">\(72\,000\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="d">\(1{,}2\,\mathrm{m/s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(72\,\mathrm{km/h}\cdot\dfrac{1000\,\mathrm{m}}{1\,\mathrm{km}}\cdot\dfrac{1\,\mathrm{h}}{3600\,\mathrm{s}} = 20\,\mathrm{m/s}\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-intercalada-cap3">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-intercalada-cap3" class="gform-dlg" aria-label="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva" data-seccion="Práctica" id="dp-reto" data-label="Reto: completa la tabla" data-speaker-notes="Juego: el alumno completa dos pasos de Euler-Cromer con Δt = 0,5 s.">
   <p class="ceja">Reto</p>
   <h2 class="titulo">Sé el computador: dos pasos con \(\Delta t = \qty{0{,}5}{s}\)</h2>
@@ -2697,11 +2917,11 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Se deja caer desde el reposo una piedra de \(m = \qty{1{,}0}{kg}\) desde \(h = \qty{100}{m}\). Por acción y reacción, la piedra atrae a la Tierra (\(M_T = 5{,}97\times 10^{24}\,\mathrm{kg}\), \(R_T = \qty{6371}{km}\)) con la misma fuerza. El sistema está aislado: su centro de masa no se mueve.</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="1.64" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Aceleración de la Tierra, en \(10^{-24}\,\mathrm{m/s^2}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁻²⁴" aria-label="a) Aceleración de la Tierra, en \(10^{-24}\,\mathrm{m/s^2}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.64" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Aceleración de la Tierra (\(\times 10^{-24}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁻²⁴" aria-label="a) Aceleración de la Tierra"><select class="pq-unidad" data-ok="m/s²" aria-label="Unidad"><option value="">unidad</option><option>m/s</option><option>m/s²</option><option>N</option><option>m</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">La fuerza sobre la Tierra es \(m g = \qty{9{,}8}{N}\): \(a_T = mg/M_T = 9{,}8/(5{,}97\times 10^{24}) \approx 1{,}64\times 10^{-24}\,\mathrm{m/s^2}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="1.067" data-tol="0.003"><div class="pq-fila"><div class="pr-q">b) Antes de soltarla: distancia del centro de la Tierra al CM, en \(10^{-18}\,\mathrm{m}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁻¹⁸" aria-label="b) Antes de soltarla: distancia del centro de la Tierra al CM, en \(10^{-18}\,\mathrm{m}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.067" data-tol="0.003"><div class="pq-fila"><div class="pr-q">b) Antes de soltarla: distancia del centro de la Tierra al CM (\(\times 10^{-18}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁻¹⁸" aria-label="b) Antes de soltarla: distancia del centro de la Tierra al CM"><select class="pq-unidad" data-ok="m" aria-label="Unidad"><option value="">unidad</option><option>m</option><option>m/s</option><option>m²</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Con \(r_T + r_p = R_T + h\) y \(M_T r_T = m r_p\): \(r_T = \dfrac{m\,(R_T + h)}{M_T + m} \approx 1{,}067\times 10^{-18}\,\mathrm{m}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="1.675" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Distancia que sube la Tierra, \(d_T\), en \(10^{-23}\,\mathrm{m}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁻²³" aria-label="c) Distancia que sube la Tierra, \(d_T\), en \(10^{-23}\,\mathrm{m}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.675" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Distancia que sube la Tierra, \(d_T\) (\(\times 10^{-23}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁻²³" aria-label="c) Distancia que sube la Tierra, \(d_T\)"><select class="pq-unidad" data-ok="m" aria-label="Unidad"><option value="">unidad</option><option>m</option><option>m/s</option><option>m²</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Después, \(r_T^{\prime} = m R_T/(M_T + m)\). El CM no se mueve: \(d_T = r_T - r_T^{\prime} = \dfrac{m h}{M_T + m} \approx 1{,}68\times 10^{-23}\,\mathrm{m}\), cien millones de veces menos que un núcleo.</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-tierra-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Pon el origen en el CM. En cada instante \(M_T r_T = m r_p\), y \(r_T + r_p\) es la distancia entre la piedra y el centro de la Tierra. El desplazamiento de la Tierra es cuánto cambia \(r_T\).</p></div>
@@ -2737,13 +2957,13 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Un automóvil de \(m = \qty{1200}{kg}\) acelera en línea recta desde el reposo hasta \(\qty{25}{m/s}\) en \(\qty{10}{s}\), bajo una fuerza neta constante.</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="2.5" data-tol="0.02"><div class="pq-fila"><div class="pr-q">a) Aceleración \(a\), en \(\mathrm{m/s^2}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s²" aria-label="a) Aceleración \(a\), en \(\mathrm{m/s^2}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="2.5" data-tol="0.02"><div class="pq-fila"><div class="pr-q">a) Aceleración \(a\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Aceleración \(a\)"><select class="pq-unidad" data-ok="m/s²" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m/s</option><option>N</option><option>m</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(a = \Delta v/\Delta t = (\qty{25}{m/s})/(\qty{10}{s}) = \qty{2{,}5}{m/s^2}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="3000" data-tol="10"><div class="pq-fila"><div class="pr-q">b) Fuerza neta \(F\), en \(\mathrm{N}\)</div><input class="pr-in pc-in" type="text" placeholder="N" aria-label="b) Fuerza neta \(F\), en \(\mathrm{N}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3000" data-tol="10"><div class="pq-fila"><div class="pr-q">b) Fuerza neta \(F\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Fuerza neta \(F\)"><select class="pq-unidad" data-ok="N" aria-label="Unidad"><option value="">unidad</option><option>J</option><option>kg</option><option>N</option><option>W</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Ley de la fuerza: \(F = \Delta p/\Delta t = m\,\Delta v/\Delta t = (1200)(25)/10 = \qty{3000}{N}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="375" data-tol="1"><div class="pq-fila"><div class="pr-q">c) Trabajo total \(W\), con la energía, en \(\mathrm{kJ}\)</div><input class="pr-in pc-in" type="text" placeholder="kJ" aria-label="c) Trabajo total W, con la energía, en kJ"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="375" data-tol="1"><div class="pq-fila"><div class="pr-q">c) Trabajo total \(W\), con la energía, en \(\mathrm{kJ}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Trabajo total W, con la energía, en kJ"><select class="pq-unidad" data-ok="kJ" aria-label="Unidad"><option value="">unidad</option><option>kW</option><option>kN</option><option>kJ</option><option>kg</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Teorema del trabajo y la energía: \(W = \Delta K = \tfrac12 (1200)(25)^{2} - 0 = \qty{375}{kJ}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="125" data-tol="0.5"><div class="pq-fila"><div class="pr-q">d) Desplazamiento \(\Delta x\), en \(\mathrm{m}\)</div><input class="pr-in pc-in" type="text" placeholder="m" aria-label="d) Desplazamiento Δx, en m"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="125" data-tol="0.5"><div class="pq-fila"><div class="pr-q">d) Desplazamiento \(\Delta x\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="d) Desplazamiento Δx, en m"><select class="pq-unidad" data-ok="m" aria-label="Unidad"><option value="">unidad</option><option>m/s</option><option>m²</option><option>m</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(W = F\,\Delta x \Rightarrow \Delta x = W/F = (375\,000\,\mathrm{J})/(\qty{3000}{N}) = \qty{125}{m}\).</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-auto-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Empieza por \(a = \Delta v/\Delta t\). El trabajo de la fuerza neta es igual al cambio de energía cinética, \(W = \Delta K\); y como la fuerza es constante, \(W = F\,\Delta x\).</p></div>
@@ -2777,11 +2997,11 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Un bloque de piedra de \(\qty{2{,}0}{kg}\) se deja caer desde el reposo desde lo alto de un acantilado de \(\qty{50}{m}\). Sin resistencia del aire, use solo la conservación de la energía mecánica, \(K_i + U_i = K_f + U_f\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="980" data-tol="2"><div class="pq-fila"><div class="pr-q">a) Energía potencial inicial \(U_i\), en \(\mathrm{J}\)</div><input class="pr-in pc-in" type="text" placeholder="J" aria-label="a) Energía potencial inicial \(U_i\), en \(\mathrm{J}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="980" data-tol="2"><div class="pq-fila"><div class="pr-q">a) Energía potencial inicial \(U_i\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Energía potencial inicial \(U_i\)"><select class="pq-unidad" data-ok="J" aria-label="Unidad"><option value="">unidad</option><option>N</option><option>W</option><option>kg·m/s</option><option>J</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(U_i = m g h = (2{,}0)(9{,}8)(50) = \qty{980}{J}\), y \(K_i = 0\) porque parte del reposo.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="980" data-tol="2"><div class="pq-fila"><div class="pr-q">b) Energía cinética \(K_f\) justo antes del impacto, en \(\mathrm{J}\)</div><input class="pr-in pc-in" type="text" placeholder="J" aria-label="b) Energía cinética \(K_f\) justo antes del impacto, en \(\mathrm{J}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="980" data-tol="2"><div class="pq-fila"><div class="pr-q">b) Energía cinética \(K_f\) justo antes del impacto</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Energía cinética \(K_f\) justo antes del impacto"><select class="pq-unidad" data-ok="J" aria-label="Unidad"><option value="">unidad</option><option>J</option><option>N</option><option>W</option><option>kg·m/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">En el suelo \(U_f = 0\): \(K_f = K_i + U_i - U_f = \qty{980}{J}\). Toda la energía potencial se volvió cinética.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="31.3" data-tol="0.1"><div class="pq-fila"><div class="pr-q">c) Rapidez \(v_f\) justo antes del impacto, en \(\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s" aria-label="c) Rapidez \(v_f\) justo antes del impacto, en \(\mathrm{m/s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="31.3" data-tol="0.1"><div class="pq-fila"><div class="pr-q">c) Rapidez \(v_f\) justo antes del impacto</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Rapidez \(v_f\) justo antes del impacto"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m</option><option>s</option><option>m/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\tfrac12 m v_f^{2} = m g h \Rightarrow v_f = \sqrt{2 g h} = \sqrt{2(9{,}8)(50)} \approx \qty{31{,}3}{m/s}\). La masa se cancela.</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-acant-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Escoge \(U = 0\) en el suelo. Arriba solo hay energía potencial; abajo, justo antes del impacto, solo cinética.</p></div>
@@ -2813,9 +3033,9 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Un cajón de \(\qty{10}{kg}\) se arrastra sobre un piso horizontal con una cuerda que ejerce \(\qty{50}{N}\) a \(30^\circ\) por encima de la horizontal. El cajón se mueve con <strong>velocidad constante</strong>.</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="73" data-tol="0.3"><div class="pq-fila"><div class="pr-q">a) Fuerza normal \(F_N\), en \(\mathrm{N}\)</div><input class="pr-in pc-in" type="text" placeholder="N" aria-label="a) Fuerza normal \(F_N\), en \(\mathrm{N}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="73" data-tol="0.3"><div class="pq-fila"><div class="pr-q">a) Fuerza normal \(F_N\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Fuerza normal \(F_N\)"><select class="pq-unidad" data-ok="N" aria-label="Unidad"><option value="">unidad</option><option>N</option><option>J</option><option>kg</option><option>W</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Vertical: \(F_N + F\sin 30^\circ - m g = 0 \Rightarrow F_N = 98 - 25 = \qty{73}{N}\), menor que el peso.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="43.3" data-tol="0.2"><div class="pq-fila"><div class="pr-q">b) Fuerza de fricción \(f_k\), en \(\mathrm{N}\)</div><input class="pr-in pc-in" type="text" placeholder="N" aria-label="b) Fuerza de fricción \(f_k\), en \(\mathrm{N}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="43.3" data-tol="0.2"><div class="pq-fila"><div class="pr-q">b) Fuerza de fricción \(f_k\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Fuerza de fricción \(f_k\)"><select class="pq-unidad" data-ok="N" aria-label="Unidad"><option value="">unidad</option><option>J</option><option>kg</option><option>N</option><option>W</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Horizontal: \(F\cos 30^\circ - f_k = 0 \Rightarrow f_k = (50)(0{,}866) \approx \qty{43{,}3}{N}\).</p></div></div>
       <div class="pc-q pq-q" data-ok-num="0.593" data-tol="0.006"><div class="pq-fila"><div class="pr-q">c) Coeficiente de fricción cinética \(\mu_k\)</div><input class="pr-in pc-in" type="text" placeholder="μ_k" aria-label="c) Coeficiente de fricción cinética \(\mu_k\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\mu_k = f_k/F_N = 43{,}3/73 \approx 0{,}59\).</p></div></div>
@@ -2851,9 +3071,9 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Una partícula de masa \(m\) con \(v_{1i} = 3{,}0\times 10^{6}\,\mathrm{m/s}\) choca de frente y de forma perfectamente elástica con otra de la <strong>misma masa</strong>, en reposo (\(v_{2i} = 0\)).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="0" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Velocidad final \(v_{1f}\), en \(10^{6}\,\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁶ m/s" aria-label="a) Velocidad final \(v_{1f}\), en \(10^{6}\,\mathrm{m/s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="0" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Velocidad final \(v_{1f}\) (\(\times 10^{6}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁶" aria-label="a) Velocidad final \(v_{1f}\)"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m</option><option>m/s</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(v_{1f} = \dfrac{m_1 - m_2}{m_1 + m_2}\,v_{1i} = \dfrac{0}{2m}\,v_{1i} = 0\): la primera partícula se detiene.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="3" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) Velocidad final \(v_{2f}\), en \(10^{6}\,\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁶ m/s" aria-label="b) Velocidad final \(v_{2f}\), en \(10^{6}\,\mathrm{m/s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) Velocidad final \(v_{2f}\) (\(\times 10^{6}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁶" aria-label="b) Velocidad final \(v_{2f}\)"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m</option><option>s</option><option>m/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(v_{2f} = \dfrac{2m_1}{m_1 + m_2}\,v_{1i} = v_{1i} = 3{,}0\times 10^{6}\,\mathrm{m/s}\).</p></div></div>
       <div class="pc-q pq-q" data-ok-num="100" data-tol="0.5"><div class="pq-fila"><div class="pr-q">c) Energía cinética que recibe la partícula 2, en %</div><input class="pr-in pc-in" type="text" placeholder="%" aria-label="c) Energía cinética que recibe la partícula 2, en %"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(K_{2f}/K_{1i} = (v_{2f}/v_{1i})^{2} = 1\): el 100 %. Las partículas intercambian sus velocidades.</p></div></div>
@@ -2888,13 +3108,13 @@ table.tw-tab tr.tw-area td{color:var(--caso1);font-weight:700}
       <div class="pq-enun">Una rueda de bicicleta de \(m = \qty{2{,}0}{kg}\) y \(R = \qty{0{,}25}{m}\), con toda su masa en el aro (\(I = mR^{2}\)), cuelga de una cuerda por un extremo de su eje horizontal, a \(d = \qty{0{,}36}{m}\) de su centro. La rueda gira a \(5{,}0\) vueltas por segundo.</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="3.93" data-tol="0.03"><div class="pq-fila"><div class="pr-q">a) Momento angular \(L = I\omega\), en \(\mathrm{kg\,m^2/s}\)</div><input class="pr-in pc-in" type="text" placeholder="kg·m²/s" aria-label="a) Momento angular \(L = I\omega\), en \(\mathrm{kg\,m^2/s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3.93" data-tol="0.03"><div class="pq-fila"><div class="pr-q">a) Momento angular \(L = I\omega\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Momento angular \(L = I\omega\)"><select class="pq-unidad" data-ok="kg·m²/s" aria-label="Unidad"><option value="">unidad</option><option>N·m</option><option>kg·m/s</option><option>kg·m²/s</option><option>rad/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(I = (2{,}0)(0{,}25)^{2} = \qty{0{,}125}{kg\,m^2}\), \(\omega = 2\pi(5{,}0) = \qty{31{,}4}{rad/s}\): \(L \approx \qty{3{,}93}{kg\,m^2/s}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="7.06" data-tol="0.03"><div class="pq-fila"><div class="pr-q">b) Torque del peso \(\tau = mgd\), en \(\mathrm{N\,m}\)</div><input class="pr-in pc-in" type="text" placeholder="N·m" aria-label="b) Torque del peso \(\tau = mgd\), en \(\mathrm{N\,m}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="7.06" data-tol="0.03"><div class="pq-fila"><div class="pr-q">b) Torque del peso \(\tau = mgd\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Torque del peso \(\tau = mgd\)"><select class="pq-unidad" data-ok="N·m" aria-label="Unidad"><option value="">unidad</option><option>N</option><option>W</option><option>kg·m²/s</option><option>N·m</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\tau = (2{,}0)(9{,}8)(0{,}36) \approx \qty{7{,}06}{N\,m}\), horizontal y perpendicular a \(\vect{L}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="1.80" data-tol="0.02"><div class="pq-fila"><div class="pr-q">c) Rapidez angular de precesión \(\Omega = \tau/L\), en \(\mathrm{rad/s}\)</div><input class="pr-in pc-in" type="text" placeholder="rad/s" aria-label="c) Rapidez angular de precesión \(\Omega = \tau/L\), en \(\mathrm{rad/s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.80" data-tol="0.02"><div class="pq-fila"><div class="pr-q">c) Rapidez angular de precesión \(\Omega = \tau/L\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Rapidez angular de precesión \(\Omega = \tau/L\)"><select class="pq-unidad" data-ok="rad/s" aria-label="Unidad"><option value="">unidad</option><option>rad/s</option><option>rad</option><option>s</option><option>m/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\Omega = 7{,}06/3{,}93 \approx \qty{1{,}80}{rad/s}\): el eje gira en el plano horizontal en lugar de caer.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="3.5" data-tol="0.05"><div class="pq-fila"><div class="pr-q">d) Tiempo de una vuelta del eje, en \(\mathrm{s}\)</div><input class="pr-in pc-in" type="text" placeholder="s" aria-label="d) Tiempo de una vuelta del eje, en \(\mathrm{s}\)"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3.5" data-tol="0.05"><div class="pq-fila"><div class="pr-q">d) Tiempo de una vuelta del eje</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="d) Tiempo de una vuelta del eje"><select class="pq-unidad" data-ok="s" aria-label="Unidad"><option value="">unidad</option><option>Hz</option><option>m</option><option>s</option><option>rad</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(T_p = 2\pi/\Omega \approx \qty{3{,}5}{s}\). Con el doble de giro, \(L\) se duplica y \(T_p\) también.</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-rueda-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Un torque perpendicular a \(\vect{L}\) no cambia su magnitud, solo su dirección: en un tiempo \(\Delta t\) el eje gira un ángulo \(\Delta\phi = \tau\,\Delta t/L\).</p></div>
@@ -6042,10 +6262,16 @@ function lienzoOrbita(cv, trazos, marcas) {
       }));
       const inp = $('.pc-in', q);
       if (inp) {
+        const uni = $('.pq-unidad', q);              /* ficha E03: la unidad se elige y se valida */
         const revisa = () => {
-          const ok = Math.abs(lee(inp.value) - +q.dataset.okNum) <= +q.dataset.tol;
-          inp.style.borderColor = ok ? 'var(--res)' : 'var(--mal)';
-          fb.className = 'pc-fb ' + (ok ? 'ok' : 'mal'); fb.textContent = ok ? '✓ ¡Correcto!' : '✗ Aún no. Revisa el cálculo o pide una pista.';
+          const okN = Math.abs(lee(inp.value) - +q.dataset.okNum) <= +q.dataset.tol;
+          const okU = !uni || uni.value === uni.dataset.ok;
+          const ok = okN && okU;
+          inp.style.borderColor = okN ? 'var(--res)' : 'var(--mal)';
+          if (uni) uni.style.borderColor = okU ? 'var(--res)' : 'var(--mal)';
+          fb.className = 'pc-fb ' + (ok ? 'ok' : 'mal');
+          fb.textContent = ok ? '✓ ¡Correcto!' : !okN ? '✗ Aún no. Revisa el cálculo o pide una pista.'
+            : uni.value ? '✗ El número está bien, pero la unidad no.' : '✗ El número está bien. Falta elegir la unidad.';
           if (ok) muestra(q);
         };
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); revisa(); } });
@@ -6829,6 +7055,12 @@ function lienzoOrbita(cv, trazos, marcas) {
     });
   });
 })();
+
+
+
+
+
+
 
 
 

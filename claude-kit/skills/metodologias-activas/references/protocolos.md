@@ -353,3 +353,36 @@ En las lecciones: la actividad `ac-pasa-si` la presenta (capítulo 1) y `ac-u-si
 
 Motivo: justificación ≈ 40 % frente a cálculo ≈ 59 % en el Parcial 2; 21 % y 26 % en los apartados conceptuales del Parcial 3.
 
+## E03 · Cierre de cada cálculo
+
+- Las preguntas numéricas (`pq-q`) piden la **unidad en un menú** (`<select class="pq-unidad" data-ok="…">`) junto al número; la retroalimentación separa «el número está bien, pero la unidad no». Las conversiones (MeV, nm, ns, cm, kJ) conservan la unidad en el enunciado.
+- Cada ejemplo resuelto (`"tipo": "ejemplo"`) termina con el bloque «Antes de seguir»: unidades en el resultado final, orden de magnitud razonable, signo y sentido, y una frase que responde la pregunta.
+
+## E04 · ¿Quién empuja a quién?
+
+Antes de escribir la ecuación, una **tabla de interacciones**: cada fuerza con el cuerpo que la sufre, el que la ejerce, la distancia y el sentido (`\(\vect{F}_{AB}\)`: sobre \(A\), ejercida por \(B\)). En las lecciones: `ac-quien-empuja-grav` (capítulo 3, Tierra, Luna y manzana) y `ac-quien-empuja-coulomb` (capítulo 4, tres cargas en línea), con tabla de menús validada, justificación en tres piezas y captura.
+
+## E06 · Predicción de escala
+
+Antes de un explorador con deslizador, una actividad `individual` pregunta **en qué factor cambia** el resultado si se duplica un dato («¿se duplica, se reduce a la mitad o cambia en un factor \(1/\sqrt{2}\)?»), y se decide con la expresión simbólica. En las lecciones: `ac-escala-energia` (antes de `dp-caida`, capítulo 3) y `ac-escala-coulomb` (antes de `dp-coul`, capítulo 4). Ideas previas: «la masa siempre se cancela en la conservación de la energía» y «si una carga cambia de signo, cambia el equilibrio».
+
+## G01 · Práctica de recuperación al inicio de cada sección
+
+Cada sección, salvo la primera y la de práctica, empieza con una actividad `individual` de dos preguntas sobre la sección anterior, ceja «Recuerda sin mirar · …» y notas que empiezan «Práctica de recuperación (ficha G01)». La auditoría cuenta las secciones que la tienen. Ids `ac-rec-*`.
+
+## G02 · Práctica intercalada
+
+Al final de los capítulos 1 a 4, tras `dp-practica`, una actividad `ac-intercalada-capN` mezcla preguntas de capítulos anteriores; sus notas dicen «Intercalada: capítulo N» por pregunta. La auditoría las cuenta (no aplica al capítulo 0).
+
+## G03 · Ejemplo resuelto y problema gemelo
+
+**Cada sección con un procedimiento nuevo tiene ejemplo → gemelo:** un ejemplo resuelto (`"tipo": "ejemplo"`) con pasos que se revelan uno a uno y un «¿Por qué? Explícalo antes de abrir» en cada paso, seguido de una actividad gemela con otros datos que el estudiante resuelve solo. Primer caso: `ej-rampa` y `ac-gemelo-rampa` (capítulo 3, plano inclinado con fricción).
+
+## G08 · Tutor de IA con salvaguardas
+
+Todo asistente que se agregue a las lecciones sigue las cuatro reglas de `instructions.md`: pide primero el intento, pistas en escalera sin la solución completa, problema gemelo al terminar y resumen de errores para la hoja de corrección.
+
+## G09 · Estructura del curso y transparencia
+
+El capítulo 0 abre con «Cómo funciona este curso» (`dp-curso`), la actividad `ac-como-estudiar` y «Cómo estudiar» (`dp-estudiar`). La guía de una página está en `guia-de-estudio.html`, enlazada desde `index.html` y el `README.md`.
+

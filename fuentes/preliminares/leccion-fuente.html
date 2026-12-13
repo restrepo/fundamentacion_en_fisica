@@ -238,7 +238,7 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 <span class="marca">Preliminares · Cap. 1</span>
 <p class="credito">Diseño de material de estudio · W. Alexander Flórez</p>
 <!-- ═════════════ §1 · VECTORES ═════════════ -->
-<section class="diapositiva portada" data-seccion="Vectores" data-label="Preliminares">
+<section id="dp-inicio-vectores" class="diapositiva portada" data-seccion="Vectores" data-label="Preliminares">
   <div>
     <p class="ceja">Fundamentación en Física · Capítulo 1</p>
     <h1>Preliminares</h1>
@@ -395,7 +395,24 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 </section>
 
 <!-- ═════════════ §2 · UNIDADES Y DIMENSIONES ═════════════ -->
-<section class="diapositiva compacta" data-seccion="Unidades y dimensiones" data-label="Cantidades fundamentales">
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Unidades y dimensiones" id="ac-rec-vectores" data-label="Actividad: Recuerda sin mirar: vectores" data-speaker-notes="Práctica de recuperación (ficha G01): 3 minutos, sin cuaderno, al empezar la sección. Respuestas: 1) opción 2, 5 m. Errores: 1, suma las componentes con signo (−3 + 4); 3, suma los valores absolutos; 4, olvida la raíz. 2) opción 4. Errores: 1, cree que el desplazamiento depende del origen; 2, confunde trasladar con no hacer nada; 3, cree que la dirección cambia.">
+  <p class="ceja">Recuerda sin mirar · Vectores · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: vectores</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">¿Cuál es la magnitud de \(\vect{r} = (-3, 4)\,\mathrm{m}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="b">\(5\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="c">\(7\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="d">\(25\,\mathrm{m}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(r = \sqrt{(-3)^{2} + 4^{2}} = \sqrt{25} = 5\,\mathrm{m}\). Las componentes se elevan al cuadrado, así que el signo no importa.</p></div></div>
+      <div class="pc-q" data-ok="d"><div class="pr-q">Se traslada el origen del sistema de referencia \(2\,\mathrm{m}\) a la derecha. ¿Qué pasa con el desplazamiento \(\Delta\vect{r}\) entre dos posiciones de un objeto?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Cambia: sus componentes disminuyen en \(2\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="b">Cambian las posiciones y el desplazamiento por igual</button><button type="button" class="pr-opc" data-o="c">Conserva su magnitud, pero cambia su dirección</button><button type="button" class="pr-opc" data-o="d">No cambia: el origen se cancela en la resta</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Cambian las posiciones \(\vect{r}_1\) y \(\vect{r}_2\), pero \(\Delta\vect{r} = \vect{r}_2 - \vect{r}_1\) no, porque el corrimiento del origen se cancela: es un vector libre.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-vectores">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-vectores" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: vectores">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: vectores" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
+<section id="dp-inicio-unidades-y-dimensiones" class="diapositiva compacta" data-seccion="Unidades y dimensiones" data-label="Cantidades fundamentales">
   <p class="ceja">§ 1.2 · Simplificación de unidades</p>
   <h2 class="titulo">Cantidades fundamentales, sus dimensiones y sus unidades</h2>
   <div class="g2-60">
@@ -523,7 +540,24 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 </section>
 
 <!-- ═════════════ §3 · UNIDADES NATURALES ═════════════ -->
-<section class="diapositiva" data-seccion="Unidades naturales" data-label="El electronvoltio y ħ">
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Unidades naturales" id="ac-rec-dimensiones" data-label="Actividad: Recuerda sin mirar: unidades y dimensiones" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 3, \(v = v_0 + at^{2}\): \([at^{2}] = \mathsf{L}\), no \(\mathsf{L}/\mathsf{T}\). Los otros tres son correctos. 2) opción 1, 10 m/s. Errores: 2, multiplica por 3,6 en vez de dividir; 3, divide entre 60 (minutos); 4, solo pasa los kilómetros a metros.">
+  <p class="ceja">Recuerda sin mirar · Unidades y dimensiones · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: unidades y dimensiones</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">¿Cuál de estas ecuaciones es dimensionalmente incorrecta?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(x = v_0 t + \tfrac12 a t^{2}\)</button><button type="button" class="pr-opc" data-o="b">\(v^{2} = v_0^{2} + 2a\,\Delta x\)</button><button type="button" class="pr-opc" data-o="c">\(v = v_0 + a t^{2}\)</button><button type="button" class="pr-opc" data-o="d">\(t = \sqrt{2h/g}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\([a t^{2}] = (\mathsf{L}/\mathsf{T}^{2})\,\mathsf{T}^{2} = \mathsf{L}\), que no se puede sumar con una velocidad, \(\mathsf{L}/\mathsf{T}\). Solo se suman peras con peras.</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">¿Cuánto es \(36\,\mathrm{km/h}\) en \(\mathrm{m/s}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(10\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="b">\(129{,}6\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="c">\(0{,}6\,\mathrm{m/s}\)</button><button type="button" class="pr-opc" data-o="d">\(36\,000\,\mathrm{m/s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(36\,\mathrm{km/h}\cdot\dfrac{1000\,\mathrm{m}}{1\,\mathrm{km}}\cdot\dfrac{1\,\mathrm{h}}{3600\,\mathrm{s}} = 10\,\mathrm{m/s}\). Cada factor vale 1 y las unidades se cancelan.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-dimensiones">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-dimensiones" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: unidades y dimensiones">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: unidades y dimensiones" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
+<section id="dp-inicio-unidades-naturales" class="diapositiva" data-seccion="Unidades naturales" data-label="El electronvoltio y ħ">
   <p class="ceja">§ 1.4 · Unidades naturales</p>
   <h2 class="titulo">Todo en términos de energía: el <span class="prop" data-pop="pop-ev">electronvoltio</span></h2>
   <div class="g2">
@@ -562,6 +596,23 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 </section>
 
 <!-- ═════════════ §4 · TRANSFORMACIONES ═════════════ -->
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Transformaciones" id="ac-rec-naturales" data-label="Actividad: Recuerda sin mirar: unidades naturales" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 4, 1 V. Errores: 1, confunde la carga del electrón con el voltaje; 2, confunde el electronvoltio con el joule; 3, prefijo. 2) opción 2, 938 MeV: con \(c = 1\), masa y energía tienen la misma unidad. Errores: 1, multiplica por \(c^{2}\) dos veces; 3, unidad de \(\hbar\); 4, pierde el prefijo.">
+  <p class="ceja">Recuerda sin mirar · Unidades naturales · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: unidades naturales</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Un electronvoltio es la energía que gana un electrón al atravesar una diferencia de potencial de…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1{,}6\times 10^{-19}\,\mathrm{V}\)</button><button type="button" class="pr-opc" data-o="b">\(1\,\mathrm{J}\)</button><button type="button" class="pr-opc" data-o="c">\(1\,\mathrm{kV}\)</button><button type="button" class="pr-opc" data-o="d">\(1\,\mathrm{V}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E = qV = e\cdot 1\,\mathrm{V}\), así que \(1\,\mathrm{eV} = 1{,}602\times 10^{-19}\,\mathrm{J}\). El número \(1{,}602\times 10^{-19}\) es la carga del electrón en coulombs, no un voltaje.</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">La masa del protón es \(938\,\mathrm{MeV}/c^{2}\). En unidades naturales, con \(c = 1\), se escribe…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(938\,\mathrm{MeV}\cdot c^{2}\)</button><button type="button" class="pr-opc" data-o="b">\(938\,\mathrm{MeV}\)</button><button type="button" class="pr-opc" data-o="c">\(938\,\mathrm{MeV\cdot s}\)</button><button type="button" class="pr-opc" data-o="d">\(938\,\mathrm{eV}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">La masa por \(c^{2}\) tiene unidades de energía. Con \(c = 1\), masa y energía se miden en electronvoltios: \(m_p = 938\,\mathrm{MeV}\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-naturales">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-naturales" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: unidades naturales">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: unidades naturales" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva" data-seccion="Transformaciones" id="dp-rot" data-label="Rotación del sistema de referencia">
   <p class="ceja">§ 1.5 · Noción de transformaciones</p>
   <h2 class="titulo">Rotar los ejes cambia las coordenadas, no la longitud</h2>
@@ -642,6 +693,23 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
       </div>
     </div>
   </div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Práctica" id="ac-intercalada-cap1" data-label="Actividad: Práctica intercalada: lo de capítulos anteriores" data-speaker-notes="Práctica intercalada (ficha G02): preguntas de capítulos anteriores mezcladas con las de este. Pregunta 1, intercalada: capítulo 0. Respuesta: opción 2, 1 eV. Errores: 1, multiplica en vez de dividir; 3, confunde nanómetros con metros; 4, invierte el cociente. Pregunta 2, intercalada: capítulo 0. Respuesta: opción 4, \(+2\). Errores: 1, cree que todo barión tiene carga \(+1\); 2, suma \(\tfrac23\) una sola vez; 3, cree que tres quarks iguales se cancelan.">
+  <p class="ceja">Práctica intercalada · Actividad individual</p>
+  <h2 class="titulo">Práctica intercalada: lo de capítulos anteriores</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">Capítulo 0. Con \(hc \approx 1240\,\mathrm{eV\,nm}\), ¿qué energía tiene un fotón infrarrojo de \(1240\,\mathrm{nm}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1240^{2}\,\mathrm{eV}\)</button><button type="button" class="pr-opc" data-o="b">\(1\,\mathrm{eV}\)</button><button type="button" class="pr-opc" data-o="c">\(1240\times 10^{-9}\,\mathrm{eV}\)</button><button type="button" class="pr-opc" data-o="d">\(1/1240\,\mathrm{eV}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E = hc/\lambda = 1240/1240 = 1\,\mathrm{eV}\). Las unidades nm se cancelan.</p></div></div>
+      <div class="pc-q" data-ok="d"><div class="pr-q">Capítulo 0. Con \(Q_u = +\tfrac23\), ¿cuál es la carga del barión \(\Delta^{++} = uuu\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(+1\)</button><button type="button" class="pr-opc" data-o="b">\(+\tfrac23\)</button><button type="button" class="pr-opc" data-o="c">\(0\)</button><button type="button" class="pr-opc" data-o="d">\(+2\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(3\times\tfrac23 = +2\): por eso se llama \(\Delta^{++}\). Que tres quarks iguales convivan en el mismo estado obligó a inventar el color.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-intercalada-cap1">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-intercalada-cap1" class="gform-dlg" aria-label="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores" loading="lazy">Cargando…</iframe>
+  </dialog>
 </section>
 
 <section class="diapositiva compacta" data-seccion="Práctica" data-label="Ejercicios 1 a 10">

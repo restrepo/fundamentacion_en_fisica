@@ -40,6 +40,16 @@ El JSON es un objeto o una lista. Claves:
 | `formulario` | no | ID o URL `docs.google.com/forms/d/…` del formulario de **votación** (incrustado en `<dialog class="gform-dlg">`). Por defecto, el del curso; `null` lo quita. `captura` no lleva votación salvo que se pida. |
 | `captura` | `captura`: sí (puede ser `{}`) | `{form, texto, titulo, archivo}`: llama a la skill **boton-formulario** (`agregar_boton_formulario.py --id … --lugar fila`), que pone el botón «📷 …» en la fila de botones, la ventana de dos pasos (tomar captura → abrir el formulario) y, una sola vez, html2canvas y su módulo. `form` por defecto: el de entregas del curso. |
 
+### Ejemplo resuelto: `"tipo": "ejemplo"` (ficha G03)
+
+```json
+{"tipo": "ejemplo", "id": "ej-rampa", "despues_de": "dp-metodo", "seccion": "…", "ceja": "§ 3.7 · …",
+ "titulo": "…", "notas": "…", "enunciado": "<p>…</p>", "figura": "<svg…>",
+ "pasos": [{"titulo": "Diagrama", "hace": "…", "porque": "…"}, …], "cierre": true}
+```
+
+Diapositiva compacta `er-slide`, ceja «… · Ejemplo resuelto». Izquierda: el enunciado en caja neutra, la figura opcional y el bloque **«Antes de seguir»** (E03: unidades en el resultado final, orden de magnitud, signo y sentido, una frase que responde la pregunta; `"cierre": false` lo quita). Derecha: los pasos como fragmentos, cada uno con un `<details>` «¿Por qué? Explícalo antes de abrir». Después va siempre un **gemelo**: una actividad con otros datos que el estudiante resuelve solo. Pieza CSS: `ejemplo` (centinela `.er-paso{`).
+
 El script busca `agregar_boton_formulario.py` junto a esta skill
 (`../boton-formulario`), en `skills/boton-formulario` del repositorio de
 lecciones, en `/mnt/skills/*/` y en `~/.claude/skills/`; si no lo encuentra,

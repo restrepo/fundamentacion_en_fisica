@@ -15,6 +15,8 @@ Revisa, por lección:
   5. Actividades: cuatro opciones, clave válida, explicación, notas con la
      respuesta y los errores, formulario de votación (pares), «✓ Comprobar»
      en menús, que no pidan el nombre, y balance de la posición de la clave.
+  6. Ficha G01: secciones que no empiezan con una actividad «Recuerda sin mirar».
+  7. Ficha G02: actividades marcadas «Intercalada: capítulo N» en las notas.
 
 Es una revisión heurística: cada hallazgo es una sugerencia que una persona
 confirma, no un error de construcción.
@@ -288,6 +290,27 @@ def auditar(fuente, catalogo, hueco_max):
             rep['actividades'].append({'diapositiva': s['nombre'], 'tipo': s['tipo'], 'problemas': prob})
         if avisos:
             rep['avisos'].append({'diapositiva': s['nombre'], 'tipo': s['tipo'], 'problemas': avisos})
+    # 6. ficha G01: cada sección, salvo la primera, empieza con una actividad de recuperación
+    rep['recuperacion'] = {'secciones': 0, 'sin': []}
+    vistas = []
+    for s in contenido:
+        sec = s['seccion'].strip()
+        if not sec or (vistas and vistas[-1] == sec) or sin_tildes(sec) in ('practica', 'ejercicios'):
+            continue
+        vistas.append(sec)
+        if len(vistas) == 1:
+            continue
+        rep['recuperacion']['secciones'] += 1
+        n = sin_tildes(s['notas'] + ' ' + s['label'] + ' ' + texto_plano(s['html'])[:200])
+        if not (s['tipo'] in ACTIVAS and ('recuerda sin mirar' in n or 'recuperacion' in n)):
+            rep['recuperacion']['sin'].append(f"{sec} (empieza en `{s['nombre']}`)")
+
+    # 7. ficha G02: preguntas intercaladas de capítulos anteriores, marcadas en las notas
+    rep['intercaladas'] = [s['nombre'] for s in activas
+                           if re.search(r'intercalada: capitulo \d', sin_tildes(s['notas']))]
+    cap = re.search(r'Cap[ií]tulo\s+(\d+)', texto_plano(filas[0]['html'])) if filas else None
+    rep['capitulo'] = int(cap.group(1)) if cap else None
+
     rep['posiciones'] = dict(sorted(Counter(posiciones).items()))
     rep['racha_max'] = max((len(m.group(0)) for m in re.finditer(r'(\d)\1*', ''.join(map(str, posiciones)))), default=0)
     return rep
@@ -334,6 +357,20 @@ def informe(rep):
         L.append('No siguen las convenciones de las actividades nuevas; conviene corregirlos al revisar cada una.\n')
         for a in rep['avisos']:
             L.append(f"- `{a['diapositiva']}`: " + '; '.join(a['problemas']) + '.')
+        L.append('')
+    rec = rep.get('recuperacion')
+    if rec and rec['secciones']:
+        L.append(f"### Recuperación al inicio de cada sección (ficha G01): {rec['secciones'] - len(rec['sin'])} de {rec['secciones']}\n")
+        for x in rec['sin']:
+            L.append(f'- Sin actividad «Recuerda sin mirar»: {x}.')
+        L.append('')
+    if 'intercaladas' in rep and rep.get('capitulo') != 0:
+        n = len(rep['intercaladas'])
+        L.append(f"### Práctica intercalada (ficha G02): {n} actividad{'es' if n != 1 else ''} con preguntas de capítulos anteriores\n")
+        if n:
+            L.append('- ' + ', '.join(f'`{x}`' for x in rep['intercaladas']) + '.')
+        else:
+            L.append('- Ninguna actividad tiene «Intercalada: capítulo N» en las notas. Al final del capítulo va al menos una.')
         L.append('')
     if rep['posiciones']:
         pos = ', '.join(f"{k}: {v}" for k, v in rep['posiciones'].items())

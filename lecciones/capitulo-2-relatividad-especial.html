@@ -205,6 +205,10 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .envio-btn,.envio-accion{font:600 var(--t-peq, 30px)/1 var(--font-body);padding:12px 22px;border:2px solid var(--res);background:var(--res);color:var(--papel);cursor:pointer;text-decoration:none;display:inline-block}
 .envio-sec{background:var(--panel);color:var(--tinta);border-color:var(--linea)}
 .envio-nota{font-size:26px;color:var(--tinta2)}
+.ac-ppc .ac-ppc-f{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;margin-top:4px}
+.ac-ppc .ac-ppc-f b{font-size:22px;color:var(--tinta2)}
+.ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
+.ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
 
 /* ══ CAPA DEL SISTEMA DE DISEÑO ═══════════════════════════════════════════
    Va DESPUÉS del CSS de la lección. Dos partes:
@@ -660,20 +664,6 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
   <p class="credito">Diseño de material de estudio · W. Alexander Flórez</p>
   <div class="giro">Gira el dispositivo para ver la presentación a pantalla completa</div>
   <div id="lienzo">
-<section class="diapositiva portada" data-seccion="Transformaciones de Lorentz" data-label="Relatividad especial">
-  <div>
-    <p class="ceja">Fundamentación en Física · Capítulo 2</p>
-    <h1>Relatividad especial</h1>
-    <div class="regla"></div>
-    <p class="sub">Dos postulados bastan para cambiar el espacio y el tiempo: transformaciones de Lorentz, dilatación del tiempo, contracción de la longitud, suma de velocidades y la equivalencia entre masa y energía.</p>
-  </div>
-  <figure class="pt-fig svgbox" style="margin:0">
-    <div class="svghd"><span>Reloj de luz en una nave</span><span class="val" id="hero-lect"></span></div>
-    <canvas class="lienzo" id="hero-cv" width="720" height="560"></canvas>
-  </figure>
-  <p class="ayuda"><kbd>→</kbd> diapositiva siguiente &nbsp;·&nbsp; <kbd>↑</kbd><kbd>↓</kbd> pasos dentro de la diapositiva &nbsp;·&nbsp; <kbd>espacio</kbd> todo en orden &nbsp;·&nbsp; <kbd>F</kbd> pantalla completa</p>
-</section>
-
 <section class="diapositiva" data-seccion="Transformaciones de Lorentz" data-label="Los postulados">
   <p class="ceja">§ 2.1 · Introducción</p>
   <h2 class="titulo">Dos postulados de Einstein</h2>
@@ -801,9 +791,26 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Tiempo y longitud" data-label="§ 2 · Tiempo y longitud" data-speaker-notes="Separador: Tiempo y longitud. 4 diapositivas.">
   <div class="p-num">§ 2</div>
   <h2 class="p-tit">Tiempo y longitud</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Predice: ¿cuánto vive un pion en el acelerador?</span><span>Un reloj en movimiento marcha más despacio</span><span>Predice: ¿cuánto mide la nave en movimiento?</span><span>La pelota, la cancha, el tenista y la hormiga</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: transformaciones de Lorentz</span><span>Predice: ¿cuánto vive un pion en el acelerador?</span><span>Un reloj en movimiento marcha más despacio</span><span>Predice: ¿cuánto mide la nave en movimiento?</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Tiempo y longitud" id="ac-rec-lorentz" data-label="Actividad: Recuerda sin mirar: transformaciones de Lorentz" data-speaker-notes="Práctica de recuperación (ficha G01): 3 minutos, sin cuaderno. Respuestas: 1) opción 3, \(\gamma = 1{,}25\). Errores: 1, da \(1/\gamma\); 2, usa \(\beta\); 4, suma \(1 + \beta\). 2) opción 1, el intervalo. Errores: 2 y 3, cree que tiempo o distancia son absolutos (Galileo); 4, la simultaneidad es relativa.">
+  <p class="ceja">Recuerda sin mirar · Transformaciones de Lorentz · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: transformaciones de Lorentz</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">¿Cuánto vale el factor de Lorentz \(\gamma\) para \(v = 0{,}6c\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(0{,}8\)</button><button type="button" class="pr-opc" data-o="b">\(0{,}6\)</button><button type="button" class="pr-opc" data-o="c">\(1{,}25\)</button><button type="button" class="pr-opc" data-o="d">\(1{,}6\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\gamma = 1/\sqrt{1 - 0{,}6^{2}} = 1/\sqrt{0{,}64} = 1/0{,}8 = 1{,}25\). Siempre \(\gamma \ge 1\).</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Dos observadores inerciales en movimiento relativo miden el mismo par de eventos. ¿Qué cantidad obtienen igual?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">El intervalo \((c\,\Delta t)^{2} - \Delta x^{2}\)</button><button type="button" class="pr-opc" data-o="b">El tiempo \(\Delta t\) entre los eventos</button><button type="button" class="pr-opc" data-o="c">La distancia \(\Delta x\) entre los eventos</button><button type="button" class="pr-opc" data-o="d">Si los eventos son simultáneos o no</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\Delta t\) y \(\Delta x\) cambian de un sistema a otro, y la simultaneidad también; el intervalo \(\Delta S^{2} = (c\,\Delta t)^{2} - \Delta x^{2}\) es invariante, como la longitud de un vector bajo rotaciones.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-lorentz">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-lorentz" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: transformaciones de Lorentz">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: transformaciones de Lorentz" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Tiempo y longitud" id="ac-dilatacion" data-label="Actividad: Predice: ¿cuánto vive un pion en el acelerador?" data-speaker-notes="Actividad individual, predicción antes del explorador de los relojes de luz. Respuesta: 1 (Δt = γΔt₀ ≈ 7,1 × 26 ns ≈ 185 ns). Errores: 2) tiempo absoluto; 3) divide por γ, invierte la dilatación; 4) multiplica por 0,99, confunde γ con v/c.">
   <p class="ceja">§ 2.3 · Dilatación del tiempo · Actividad individual</p>
@@ -976,26 +983,25 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Suma de velocidades" data-label="§ 3 · Suma de velocidades" data-speaker-notes="Separador: Suma de velocidades. 3 diapositivas.">
   <div class="p-num">§ 3</div>
   <h2 class="p-tit">Suma de velocidades</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(3,1fr)"><span>0,8c + 0,7c no puede dar 1,5c</span><span>Predice: el láser y la sonda de una nave</span><span>Suma clásica frente a suma relativista</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(3,1fr)"><span>Recuerda sin mirar: tiempo y longitud</span><span>Predice: el láser y la sonda de una nave</span><span>Suma clásica frente a suma relativista</span></div>
 </section>
 
 
-<section class="diapositiva compacta" data-seccion="Suma de velocidades" data-label="Derivación de la suma de velocidades">
-  <p class="ceja">§ 2.5 · Suma de velocidades relativista</p>
-  <h2 class="titulo">\(0{,}8c + 0{,}7c\) no puede dar \(1{,}5c\)</h2>
-  <div class="g2">
-    <div class="pila">
-      <p>Una nave (\(S'\)) se aleja de la Tierra (\(S\)) a \(v\) y dispara una sonda a \(u'\) respecto a ella. Con \(u = x/t\) y \(u' = x'/t'\):</p>
-      <div class="frag">\[ u' = \dfrac{x'}{t'} = \dfrac{\gamma\,(x - vt)}{\gamma\left(t - \dfrac{vx}{c^{2}}\right)} = \dfrac{u - v}{1 - \dfrac{uv}{c^{2}}}. \]</div>
-      <div class="caja neutra frag">\[ \begin{aligned} u'\left(1 - \dfrac{uv}{c^{2}}\right) &= u - v \\ u' + v &= u\left(1 + \dfrac{u'v}{c^{2}}\right) \end{aligned} \]</div>
-    </div>
-    <div class="pila">
-      <div class="kf frag">\[ u = \dfrac{u' + v}{1 + \dfrac{u'v}{c^{2}}} \]</div>
-      <div class="caja frag"><p style="margin:0">\(v = 0{,}8c\), \(u' = 0{,}7c\):
-        \[ u = \dfrac{1{,}5c}{1 + 0{,}56} \approx 0{,}9615c. \]</p></div>
-      <div class="caja c2 frag"><p style="margin:0">Despejando, \(c^{2} = \dfrac{u u' v}{u' + v - u}\). Si \(u \approx u' + v\) (Galileo), \(c^{2} \to \infty\): no hay velocidad límite.</p></div>
-    </div>
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Suma de velocidades" id="ac-rec-tiempo-longitud" data-label="Actividad: Recuerda sin mirar: tiempo y longitud" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 4, 80 m. Errores: 1, multiplica por \(\gamma\) (dilata en vez de contraer); 2, cree que la longitud es absoluta; 3, usa \(\beta L_0\). 2) opción 2, 30 ns. Errores: 1, divide por \(\gamma\); 3, tiempo absoluto; 4, suma \(\gamma\).">
+  <p class="ceja">Recuerda sin mirar · Tiempo y longitud · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: tiempo y longitud</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Una nave mide \(100\,\mathrm{m}\) en reposo y pasa junto a la Tierra a \(0{,}6c\) (\(\gamma = 1{,}25\)). ¿Cuánto mide para un observador en la Tierra?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(125\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="b">\(100\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="c">\(60\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="d">\(80\,\mathrm{m}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Los \(100\,\mathrm{m}\) son la longitud propia. La Tierra mide \(L = L_0/\gamma = 100/1{,}25 = 80\,\mathrm{m}\).</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">Un reloj que viaja con una partícula marca \(10\,\mathrm{ns}\) entre dos eventos. Si \(\gamma = 3\), ¿cuánto mide el laboratorio?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(3{,}3\,\mathrm{ns}\)</button><button type="button" class="pr-opc" data-o="b">\(30\,\mathrm{ns}\)</button><button type="button" class="pr-opc" data-o="c">\(10\,\mathrm{ns}\)</button><button type="button" class="pr-opc" data-o="d">\(13\,\mathrm{ns}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Los \(10\,\mathrm{ns}\) son tiempo propio, porque los dos eventos ocurren donde está el reloj. El laboratorio mide \(\Delta t = \gamma\,\Delta t_0 = 30\,\mathrm{ns}\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-tiempo-longitud">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
   </div>
+  <dialog id="gform-ac-rec-tiempo-longitud" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: tiempo y longitud">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: tiempo y longitud" loading="lazy">Cargando…</iframe>
+  </dialog>
 </section>
 
 <section class="diapositiva compacta pc-slide ac-slide" data-seccion="Suma de velocidades" id="ac-laser-sonda" data-label="Actividad: Predice: el láser y la sonda de una nave" data-speaker-notes="Actividad en parejas (instrucción entre pares), predicción antes del laboratorio de suma de velocidades. Pregunta 1: respuesta 2 (c, por el segundo postulado). Errores: 1) suma galileana; 3) resta; 4) la rapidez de la luz depende de la fuente. Pregunta 2: respuesta 3: u = (0,5c + 0,5c)/(1 + 0,25) = 0,8c. Errores: 1) suma galileana, «justo c»; 2) cree que en relatividad las rapideces no se combinan; 4) multiplica las rapideces.">
@@ -1040,9 +1046,26 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Dinámica relativista" data-label="§ 4 · Dinámica relativista" data-speaker-notes="Separador: Dinámica relativista. 4 diapositivas.">
   <div class="p-num">§ 4</div>
   <h2 class="p-tit">Dinámica relativista</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Del intervalo invariante al cuadrimomento</span><span>E = γ m c² contiene a Newton… y algo más</span><span>Predice: más energía para un protón del LHC</span><span>Energía cinética: Newton frente a Einstein</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: suma de velocidades</span><span>Del intervalo invariante al cuadrimomento</span><span>E = γ m c² contiene a Newton… y algo más</span><span>Predice: más energía para un protón del LHC</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Dinámica relativista" id="ac-rec-velocidades" data-label="Actividad: Recuerda sin mirar: suma de velocidades" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 1, \(u \approx 0{,}88c\): \(u = 1{,}2c/(1 + 0{,}36)\). Errores: 2, suma de Galileo; 3, cree que todo satura en \(c\); 4, ignora la nave. 2) opción 3, \(c\). Errores: 1 y 2, suma o resta de Galileo; 4, cree que depende de \(v\).">
+  <p class="ceja">Recuerda sin mirar · Suma de velocidades · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: suma de velocidades</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="a"><div class="pr-q">Una nave se aleja de la Tierra a \(0{,}6c\) y lanza hacia adelante una sonda a \(0{,}6c\) respecto a ella. ¿Con qué rapidez se mueve la sonda según la Tierra?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">unos \(0{,}88c\)</button><button type="button" class="pr-opc" data-o="b">\(1{,}2c\)</button><button type="button" class="pr-opc" data-o="c">exactamente \(c\)</button><button type="button" class="pr-opc" data-o="d">\(0{,}6c\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(u = \dfrac{u' + v}{1 + u'v/c^{2}} = \dfrac{1{,}2c}{1{,}36} \approx 0{,}88c\): mayor que \(0{,}6c\), pero menor que \(c\).</p></div></div>
+      <div class="pc-q" data-ok="c"><div class="pr-q">En la suma relativista, si la sonda es un pulso de luz (\(u' = c\)), la Tierra mide…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(c + v\)</button><button type="button" class="pr-opc" data-o="b">\(c - v\)</button><button type="button" class="pr-opc" data-o="c">\(c\), para cualquier \(v\)</button><button type="button" class="pr-opc" data-o="d">un valor que depende de \(v\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(u = \dfrac{c + v}{1 + v/c} = c\). La fórmula respeta el segundo postulado: la luz va a \(c\) para todos.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-velocidades">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-velocidades" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: suma de velocidades">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: suma de velocidades" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva compacta" data-seccion="Dinámica relativista" id="dp-cuadri" data-label="Cuadrivectores">
   <p class="ceja">§ 2.6 · Cuadrivectores</p>
@@ -1151,7 +1174,7 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Práctica" data-label="§ 5 · Práctica" data-speaker-notes="Separador: Práctica. 4 diapositivas.">
   <div class="p-num">§ 5</div>
   <h2 class="p-tit">Práctica</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>¿Tiempo propio o dilatado? ¿Longitud propia o contraída?</span><span>Comprueba lo aprendido</span><span>Postulados, tiempo, longitud y transformaciones</span><span>Velocidades, energía, momento e intervalo</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>¿Tiempo propio o dilatado? ¿Longitud propia o contraída?</span><span>Comprueba lo aprendido</span><span>Práctica intercalada: lo de capítulos anteriores</span><span>Postulados, tiempo, longitud y transformaciones</span></div>
 </section>
 
 
@@ -1199,6 +1222,23 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       </div>
     </div>
   </div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Práctica" id="ac-intercalada-cap2" data-label="Actividad: Práctica intercalada: lo de capítulos anteriores" data-speaker-notes="Práctica intercalada (ficha G02): preguntas de capítulos anteriores mezcladas con las de este. Pregunta 1, intercalada: capítulo 1. Respuesta: opción 3, \(\sim 3\times 10^{7}\,\mathrm{s}\). Errores: 1, cuenta solo los días; 2, cuenta las horas; 4, se pasa en dos órdenes. Pregunta 2, intercalada: capítulo 0. Respuesta: opción 1. Errores: 2, cree que la ligadura domina; 3, confunde con el protón, donde la interacción sí domina; 4, cree que el electrón pesa como el protón.">
+  <p class="ceja">Práctica intercalada · Actividad individual</p>
+  <h2 class="titulo">Práctica intercalada: lo de capítulos anteriores</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="c"><div class="pr-q">Capítulo 1. En orden de magnitud, ¿cuántos segundos tiene un año?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(\sim 4\times 10^{2}\,\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="b">\(\sim 9\times 10^{3}\,\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="c">\(\sim 3\times 10^{7}\,\mathrm{s}\)</button><button type="button" class="pr-opc" data-o="d">\(\sim 3\times 10^{9}\,\mathrm{s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(365 \times 24 \times 3600 \approx 3{,}15\times 10^{7}\,\mathrm{s}\): un año son unos \(\pi\times 10^{7}\,\mathrm{s}\).</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Capítulo 0. El hidrógeno tiene una energía de ligadura de \(13{,}6\,\mathrm{eV}\) y masa de unos \(938\,\mathrm{MeV}/c^{2}\). ¿De dónde sale casi toda esa masa?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">De la masa del protón: la ligadura es despreciable</button><button type="button" class="pr-opc" data-o="b">De la energía de ligadura del electrón</button><button type="button" class="pr-opc" data-o="c">De la interacción entre el electrón y el protón, como en el protón</button><button type="button" class="pr-opc" data-o="d">Por partes iguales del electrón y del protón</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(13{,}6\,\mathrm{eV}\) es una parte en \(10^{8}\) de la masa: el átomo es «tipo sistema solar». En el protón pasa lo contrario: el 99 % es interacción.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-intercalada-cap2">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-intercalada-cap2" class="gform-dlg" aria-label="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores" loading="lazy">Cargando…</iframe>
+  </dialog>
 </section>
 
 <section class="diapositiva compacta" data-seccion="Práctica" data-label="Ejercicios 1 a 6">

@@ -19,6 +19,8 @@ El sitio está publicado con GitHub Pages en
 | Capítulo 3 · Dinámica newtoniana | [capitulo-3-dinamica-newtoniana.html](https://restrepo.github.io/fundamentacion_en_fisica/lecciones/capitulo-3-dinamica-newtoniana.html) |
 | Capítulo 4 · Electromagnetismo | [capitulo-4-electromagnetismo.html](https://restrepo.github.io/fundamentacion_en_fisica/lecciones/capitulo-4-electromagnetismo.html) |
 
+📘 **Guía de estudio:** [Cómo estudiar este curso](https://restrepo.github.io/fundamentacion_en_fisica/guia-de-estudio.html) (`guia-de-estudio.html`), una página con los hábitos que funcionan y lo que pide el examen.
+
 Cada lección es **un único archivo HTML autocontenido** (MathJax y estilos en
 línea): también funciona descargado y abierto sin conexión.
 

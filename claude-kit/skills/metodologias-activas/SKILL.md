@@ -10,6 +10,14 @@ description: Diseña, revisa y mide las actividades de metodologías activas (in
 > - **E01 · Rutina de unidades SI y potencias de diez:** datos al SI antes de sustituir, exponentes aparte, orden de magnitud. Actividades `ac-pasa-si` (capítulo 1) y `ac-u-si` (capítulo 4).
 > - **E02 · Justificación con principio, condición y conclusión:** en las actividades con entrega nuevas, `justificacion` con `"piezas": true` (tres casillas). La auditoría avisa de las entregas sin justificación o con una sola casilla. Ejemplo: `ac-fuerza-nula` (capítulo 4).
 > - **G04 · Instrucción entre pares** y **G05 · Predicción antes de la demostración:** las convenciones de esta skill.
+> - **E03 · Cierre de cada cálculo:** unidad en un menú validado en las preguntas numéricas; bloque «Antes de seguir» en los ejemplos resueltos.
+> - **E04 · ¿Quién empuja a quién?:** tabla de interacciones antes de la ecuación (`ac-quien-empuja-grav`, `ac-quien-empuja-coulomb`).
+> - **E06 · Predicción de escala:** en qué factor cambia el resultado, antes del explorador (`ac-escala-energia`, `ac-escala-coulomb`).
+> - **G01 · Recuperación al inicio de cada sección** (`ac-rec-*`) y **G02 · Práctica intercalada** (`ac-intercalada-capN`): la auditoría cuenta ambas.
+> - **G03 · Ejemplo resuelto → gemelo:** `"tipo": "ejemplo"` en `nueva_actividad.py` y una actividad gemela después (`ej-rampa`, `ac-gemelo-rampa`).
+> - **G08 · Tutor de IA con salvaguardas** (reglas en `instructions.md`) y **G09 · Estructura del curso** (capítulo 0 y `guia-de-estudio.html`).
+>
+> Las rutinas están en `references/protocolos.md`, «Rutinas aprobadas».
 
 Esta skill decide **qué actividad poner, dónde y cómo medir si funcionó**. El marcado lo construye `leccion-a-deck` (`scripts/nueva_actividad.py`, `references/actividades.md`): léela antes de crear una diapositiva.
 

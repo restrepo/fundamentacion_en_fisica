@@ -53,3 +53,15 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
 .ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
 /* @fin */
+/* @pieza ejemplo .er-paso{ */
+/* ejemplo resuelto con autoexplicación (ficha G03) y cierre «Antes de seguir» (ficha E03) */
+.er-slide .er-enun{font-size:27px;line-height:1.35}
+.er-slide .er-enun p{margin:0}
+.er-pasos{list-style:none;margin:0;padding:0}
+.er-paso{font-size:25px;line-height:1.35;border-left:6px solid var(--caso1);padding:4px 12px;margin:0 0 10px}
+.er-porque{margin-top:4px;font-size:23px}
+.er-porque summary{cursor:pointer;font-weight:600;color:var(--res)}
+.er-porque > div{background:var(--res-50);padding:4px 10px;margin-top:4px}
+.er-cierre{background:var(--caso2-50);border-left:8px solid var(--caso2);padding:6px 14px;font-size:23px;line-height:1.35}
+.er-cierre ol{margin:4px 0 0;padding-left:1.3em}
+/* @fin */

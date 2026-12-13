@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo estudiar · Fundamentación en Física</title>
+<meta name="description" content="Guía de una página para estudiar Fundamentación en Física: práctica con pruebas, estudio espaciado, problemas sin mirar la solución y hoja de corrección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#FAF9F6;--sup:#F2F0EA;--tx:#1B1A18;--tx2:#57524C;--div:#D6D1C6;--ac:#1D4ED8;--ac1:#E8EEFC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--sup:#211F1C;--tx:#F2F0EA;--tx2:#B3ADA2;--div:#3A3632;--ac:#7FA2F5;--ac1:#1E2A4A}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 18px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(24px,6vw,72px) clamp(18px,5vw,40px)}
+.ceja{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:0 0 8px}
+h1{font:800 clamp(40px,8vw,76px)/1.02 Archivo,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 18px;border-top:10px solid var(--ac);padding-top:22px}
+.lead{max-width:62ch;color:var(--tx2);margin:0 0 36px}
+h2{font:800 24px/1.2 Archivo,system-ui,sans-serif;margin:40px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--div)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.tarjeta{display:block;text-decoration:none;color:inherit;background:var(--sup);border:2px solid var(--div);border-left:8px solid var(--ac);border-radius:6px;padding:18px 20px}
+a.tarjeta:hover{border-color:var(--ac);background:var(--ac1)}
+a.tarjeta:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tarjeta b{display:block;font-size:21px;margin:2px 0 6px}
+.tarjeta span{color:var(--tx2);font-size:16px}
+.proximo{opacity:.55;border-left-color:var(--div)!important;pointer-events:none}
+ul{padding-left:1.1em} li{margin-bottom:6px}
+a{color:var(--ac)}
+footer{margin-top:48px;padding-top:14px;border-top:2px solid var(--div);color:var(--tx2);font-size:15px}
+.descargas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:8px}
+.descarga{display:flex;flex-direction:column;gap:6px;background:var(--sup);border:2px solid var(--div);border-radius:6px;padding:16px 18px}
+.descarga b{font-size:19px}
+.descarga span{color:var(--tx2);font-size:15.5px;flex:1}
+.btn-desc{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:9px 16px;border-radius:6px;background:var(--ac);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none}
+.btn-desc:hover{filter:brightness(1.08)}
+.btn-desc:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.descarga.todo{grid-column:1/-1;border-left:8px solid var(--ac)}
+.descarga small{color:var(--tx2);font-size:14px}
+ol{padding-left:1.3em} ol li{margin-bottom:10px}
+.caja{background:var(--sup);border:2px solid var(--div);border-left:8px solid var(--ac);border-radius:6px;padding:14px 18px;margin:18px 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="ceja"><a href="index.html">Fundamentación en Física</a> · Guía de estudio</p>
+  <h1>Cómo estudiar este curso</h1>
+  <p class="lead">Una página para leer al empezar el semestre y antes de cada parcial. Lo que se siente como estudiar (releer, subrayar, ver la solución) deja poco recuerdo; lo que cuesta un poco más es lo que funciona.</p>
+
+  <h2>Cuatro hábitos que sí funcionan</h2>
+  <ol>
+    <li><b>Ponte a prueba en lugar de releer.</b> Cierra el libro y escribe lo que recuerdas de la sección, o resuelve una pregunta de práctica. Recordar con esfuerzo deja más huella que leer dos veces lo mismo.</li>
+    <li><b>Reparte el estudio.</b> Cuatro sesiones de 45 minutos a lo largo de dos semanas rinden más que una noche de cuatro horas antes del parcial. Al empezar cada sesión, repasa sin mirar algo de la semana anterior.</li>
+    <li><b>Resuelve los problemas sin mirar la solución.</b> Inténtalo hasta escribir dónde te quedaste. Solo entonces mira una pista o el primer paso, y sigue tú. Al final, resuelve un problema parecido sin ayuda.</li>
+    <li><b>Lleva una hoja de corrección.</b> Cada vez que te equivocas, anota el error con tus palabras, la idea correcta y un problema donde aparece. Antes del parcial, esa hoja es lo primero que repasas.</li>
+  </ol>
+
+  <h2>Qué pide el examen</h2>
+  <p>Cada parcial califica por separado tres tipos de apartado. Los criterios se publican antes del examen.</p>
+  <ul>
+    <li><b>Cálculo:</b> la expresión simbólica primero, los números al final y las unidades en el resultado final.</li>
+    <li><b>Justificación:</b> tres piezas, el principio que aplicas, por qué aplica en este caso y qué concluyes.</li>
+    <li><b>Cierre:</b> una frase que responde la pregunta con el resultado y su interpretación física.</li>
+  </ul>
+
+  <div class="caja">
+    <p style="margin:0"><b>Si sientes que no aprendes en la clase activa, es normal.</b> En los estudios con cursos de física, quienes trabajan en clase con preguntas y discusión aprenden más que con clase magistral, aunque sienten que aprenden menos. El esfuerzo de pensar el problema antes de ver la respuesta es justamente lo que deja el aprendizaje.</p>
+  </div>
+
+  <h2>Si usas un asistente de IA</h2>
+  <p>Úsalo como tutor, no como solucionario: cuéntale primero lo que intentaste, pídele pistas en lugar de la solución y, al terminar, pídele un problema parecido para resolverlo sin ayuda.</p>
+
+  <footer>Lecturas: Dunlosky et al. (2013), técnicas de estudio; Deslauriers et al. (2019), sensación de aprender en la clase activa. · <a href="index.html">Volver a las lecciones</a></footer>
+</main>
+</body>
+</html>

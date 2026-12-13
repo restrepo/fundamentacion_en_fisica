@@ -305,6 +305,8 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .pq-slide .pc-col > * + *{margin-top:6px}
 .pq-slide .pc-q + .pc-q{margin-top:6px;padding-top:6px}
 .pq-fila{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:10px;align-items:center}
+.pq-fila:has(.pq-unidad){grid-template-columns:minmax(0,1fr) 150px 120px auto}
+.pq-slide .pq-unidad{font:500 22px/1.2 var(--font-body);width:100%;box-sizing:border-box;padding:6px 4px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta)}
 .pq-slide .pr-q{font-size:24px}
 .pq-slide .pr-in{font-size:24px;width:100%;box-sizing:border-box;padding:6px 10px}
 .pq-slide .pr-btn{font-size:21px;padding:6px 10px}
@@ -325,6 +327,15 @@ section.diapositiva .gform-btn{font:600 24px/1 var(--font-body);padding:8px 14px
 .ac-ppc .ac-ppc-f b{font-size:22px;color:var(--tinta2)}
 .ac-ppc textarea{width:100%;font:400 22px/1.3 var(--font-body);padding:5px 8px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);resize:vertical}
 .ac-ppc textarea:focus{outline:3px solid var(--res);outline-offset:1px}
+.er-slide .er-enun{font-size:27px;line-height:1.35}
+.er-slide .er-enun p{margin:0}
+.er-pasos{list-style:none;margin:0;padding:0}
+.er-paso{font-size:25px;line-height:1.35;border-left:6px solid var(--caso1);padding:4px 12px;margin:0 0 10px}
+.er-porque{margin-top:4px;font-size:23px}
+.er-porque summary{cursor:pointer;font-weight:600;color:var(--res)}
+.er-porque > div{background:var(--res-50);padding:4px 10px;margin-top:4px}
+.er-cierre{background:var(--caso2-50);border-left:8px solid var(--caso2);padding:6px 14px;font-size:23px;line-height:1.35}
+.er-cierre ol{margin:4px 0 0;padding-left:1.3em}
 .envio-flota{position:absolute;right:58px;bottom:84px;z-index:20;margin:0}
 .envio-fondo{position:absolute;inset:0;z-index:50;background:color-mix(in srgb, var(--tinta) 45%, transparent);display:flex;align-items:center;justify-content:center}
 .envio-caja{position:relative;width:1180px;max-height:900px;overflow:auto;background:var(--panel);border:2px solid var(--tinta);box-shadow:var(--shadow-lg, 0 18px 48px color-mix(in srgb, var(--color-text) 25%, transparent));padding:30px 40px;font-size:30px;text-align:left}
@@ -791,22 +802,6 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
   <p class="credito">Diseño de material de estudio · W. Alexander Flórez</p>
   <div class="giro">Gira el dispositivo para ver la presentación a pantalla completa</div>
   <div id="lienzo">
-<section class="diapositiva portada" data-seccion="Cargas" data-label="Electromagnetismo">
-  <div>
-    <p class="ceja">Fundamentación en Física · Capítulo 4</p>
-    <h1>Electromagnetismo</h1>
-    <div class="regla"></div>
-    <p class="sub">De la ley de Coulomb a las ondas de Maxwell, y de ahí al átomo que no debería existir: el colapso clásico que obligó a inventar el modelo de Bohr.</p>
-  </div>
-  <figure class="pt-fig svgbox" style="margin:0">
-    <div class="svghd"><span>Campo de un dipolo</span><span class="val" id="hero-lect">cargas de prueba siguiendo E</span></div>
-    <canvas class="lienzo" id="hero-cv" width="720" height="560"></canvas>
-  </figure>
-  <p class="ayuda"><kbd>→</kbd> diapositiva siguiente &nbsp;·&nbsp; <kbd>↑</kbd><kbd>↓</kbd> pasos dentro de la diapositiva &nbsp;·&nbsp; <kbd>espacio</kbd> todo en orden &nbsp;·&nbsp; <kbd>F</kbd> pantalla completa</p>
-
-  <dl class="siglas-def" hidden><dt>EPM</dt><dd><b>Empresas Públicas de Medellín</b>: la empresa de servicios públicos que distribuye la energía eléctrica, el agua y el gas en Medellín y buena parte de Antioquia.</dd><dt>NHMFL</dt><dd><b>National High Magnetic Field Laboratory</b>: el Laboratorio Nacional de Campos Magnéticos Altos de EE. UU., en Florida.</dd></dl>
-</section>
-
 <section class="diapositiva compacta" data-seccion="Cargas" id="dp-cotid" data-label="Las cargas en la vida cotidiana">
   <p class="ceja">§ 4.0 · Motivación</p>
   <h2 class="titulo">Las cargas eléctricas son reales</h2>
@@ -938,9 +933,43 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Electricidad" data-label="§ 2 · Electricidad" data-speaker-notes="Separador: Electricidad. 4 diapositivas.">
   <div class="p-num">§ 2</div>
   <h2 class="p-tit">Electricidad</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>El campo eléctrico E y la fuerza F = q E</span><span>Una carga de 4q frente a una de q</span><span>Punto de fuerza nula: ¿y si la carga es negativa?</span><span>Energía potencial, potencial eléctrico y electronvoltio</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: cargas</span><span>Antes de arrastrar las cargas: ¿en qué factor cambia?</span><span>El campo eléctrico E y la fuerza F = q E</span><span>¿Quién empuja a quién? Tres cargas en línea</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Electricidad" id="ac-rec-cargas" data-label="Actividad: Recuerda sin mirar: cargas" data-speaker-notes="Práctica de recuperación (ficha G01): 3 minutos, sin cuaderno, al empezar la sección. Respuestas: 1) opción 2. Errores: 1, inventa una fuerza nuclear entre protones; 3, cree que la gravedad pesa a escala atómica; 4, cree que cargas iguales se atraen. 2) opción 3. Errores: 1, confunde la rapidez de la señal con la de los electrones; 2, cree que la corriente la llevan los iones fijos; 4, cree que el bombillo guarda carga.">
+  <p class="ceja">Recuerda sin mirar · Cargas · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: cargas</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">En la molécula \(\mathrm{H_2}\) los dos protones se repelen y los dos electrones también. ¿De dónde sale la atracción que forma el enlace?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">De una fuerza nuclear entre los dos protones</button><button type="button" class="pr-opc" data-o="b">De los electrones, que pasan más tiempo entre los dos protones y atraen a ambos</button><button type="button" class="pr-opc" data-o="c">De la atracción gravitacional entre los átomos</button><button type="button" class="pr-opc" data-o="d">De que los dos electrones se atraen entre sí</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Los electrones concentrados entre los núcleos atraen a los dos protones a la vez; esa atracción gana a las dos repulsiones. Toda la química es la ley de Coulomb más la mecánica cuántica.</p></div></div>
+      <div class="pc-q" data-ok="c"><div class="pr-q">En un cable de cobre los electrones avanzan (derivan) muy despacio. ¿Por qué el bombillo se prende casi al instante?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Porque los electrones viajan a la rapidez de la luz</button><button type="button" class="pr-opc" data-o="b">Porque la corriente la llevan los iones positivos de la red</button><button type="button" class="pr-opc" data-o="c">Porque el cable ya está lleno de electrones y todos empiezan a moverse casi a la vez</button><button type="button" class="pr-opc" data-o="d">Porque el bombillo guarda carga de la vez anterior</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">El metal es un mar de electrones. Al cerrar el circuito, el campo eléctrico se establece casi a la rapidez de la luz y pone en marcha a todos los electrones del cable, aunque cada uno avance poco.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-cargas">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-cargas" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: cargas">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: cargas" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Electricidad" id="ac-escala-coulomb" data-label="Actividad: Antes de arrastrar las cargas: ¿en qué factor cambia?" data-speaker-notes="Predicción de escala (ficha E06): votan antes de usar el explorador de la diapositiva siguiente. Respuestas: 1) opción 2, la cuarta parte, por 1/r². Errores: 1, supone 1/r; 3, cree que crece con la distancia; 4, cree que no depende de r. 2) opción 3, no cambia. Errores: 1 y 4, creen que el punto se mueve; 2, cree que el equilibrio desaparece. Al cambiar el signo de q₃ se invierten las dos fuerzas sobre ella, y siguen cancelándose donde antes. Compruebe la pregunta 1 con el explorador.">
+  <p class="ceja">§ 4.1 · Predicción de escala · Actividad individual</p>
+  <h2 class="titulo">Antes de arrastrar las cargas: ¿en qué factor cambia?</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">Si duplicas la distancia entre dos cargas, la fuerza eléctrica entre ellas…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se reduce a la mitad</button><button type="button" class="pr-opc" data-o="b">Se reduce a la cuarta parte</button><button type="button" class="pr-opc" data-o="c">Se duplica</button><button type="button" class="pr-opc" data-o="d">No cambia</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(F = k\,\abs{q_1 q_2}/r^{2}\): con \(2r\), \(F\) queda dividida entre \(2^{2} = 4\).</p></div></div>
+      <div class="pc-q" data-ok="c"><div class="pr-q">Una carga \(q_3\) está en equilibrio en un punto entre dos cargas positivas fijas. Si \(q_3\) se reemplaza por una carga negativa de igual magnitud, el punto de equilibrio…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se acerca a la carga fija mayor</button><button type="button" class="pr-opc" data-o="b">Deja de existir</button><button type="button" class="pr-opc" data-o="c">No cambia</button><button type="button" class="pr-opc" data-o="d">Se acerca a la carga fija menor</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Las dos fuerzas sobre \(q_3\) son proporcionales a \(q_3\): al cambiar su signo, ambas se invierten y se siguen cancelando en el mismo punto. La condición de equilibrio no depende de \(q_3\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-escala-coulomb">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-escala-coulomb" class="gform-dlg" aria-label="Formulario: Actividad: Antes de arrastrar las cargas: ¿en qué factor cambia?">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Antes de arrastrar las cargas: ¿en qué factor cambia?" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva" data-seccion="Electricidad" id="dp-coul" data-label="Campo eléctrico y ley de Coulomb">
   <p class="ceja">§ 4.1 · Electricidad</p>
@@ -970,6 +999,37 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <tr><td class="izq">\(e\)</td><td class="izq">carga elemental (exacta)</td><td class="izq">\(\qty{1{,}602\,176\,634\times 10^{-19}}{C}\)</td></tr>
     </table>
     <p style="margin:10px 0 0">Relaciones: \(\varepsilon_0 = 1/(\mu_0 c^{2})\) y \(k = 1/(4\pi\varepsilon_0) = \mu_0 c^{2}/4\pi \approx 10^{-7}\,c^{2}\). El \(4\pi\) es el área de la esfera unitaria: el campo se reparte sobre \(4\pi r^{2}\). \(\mu_0 = 4\pi\times 10^{-7}\) era exacto hasta 2019; hoy \(c\) y \(e\) son exactos y \(\varepsilon_0\), \(\mu_0\), \(k\) se miden (CODATA 2022). El paréntesis es la incertidumbre en las últimas cifras: \(8{,}854\,187\,818\,8(14)\) significa \(\pm 14\) unidades de la última cifra, es decir, \(\pm 0{,}000\,000\,001\,4\).</p></div>
+</section>
+
+<section class="diapositiva compacta pc-slide ac-slide ac-captura" data-seccion="Electricidad" id="ac-quien-empuja-coulomb" data-label="Actividad: ¿Quién empuja a quién? Tres cargas en línea" data-speaker-notes="Tabla de interacciones (ficha E04). Cargas: q₁ = +2 μC en x = 0, q₂ = −3 μC en x = 10 cm, q₃ = +1 μC en x = 30 cm. Respuestas: F_31, sobre q₃, por q₁, 30 cm, hacia +x (repulsión); F_32, sobre q₃, por q₂, 20 cm, hacia −x (atracción); F_13, sobre q₁, por q₃, 30 cm, hacia −x; F_23, sobre q₂, por q₃, 20 cm, hacia +x. Pregunta: opción 4, 0,47 N hacia −x (F_31 ≈ 0,20 N, F_32 ≈ 0,67 N). Errores: 1, error de sentido; 2, usa la posición de q₂ (10 cm) como distancia; 3, suma las magnitudes sin sentido.">
+  <p class="ceja">§ 4.1 · Electricidad · Actividad con entrega</p>
+  <h2 class="titulo">¿Quién empuja a quién? Tres cargas en línea</h2>
+  <div class="pila pc-col">
+      <p class="chico" style="margin:0">\(q_1 = +2\,\mu\mathrm{C}\) en \(x = 0\), \(q_2 = -3\,\mu\mathrm{C}\) en \(x = 10\,\mathrm{cm}\) y \(q_3 = +1\,\mu\mathrm{C}\) en \(x = 30\,\mathrm{cm}\). \(\vect{F}_{AB}\) es la fuerza sobre \(q_A\) ejercida por \(q_B\). Llena la tabla antes de usar la ley de Coulomb.</p>
+      <table class="ac-tabla"><thead><tr><th>Fuerza</th><th>Actúa sobre</th><th>Ejercida por</th><th>Distancia</th><th>Sentido</th></tr></thead><tbody><tr><td>\(\vect{F}_{31}\)</td><td><select data-ok="q₃"><option value="">— elige —</option><option>q₃</option><option>las tres</option><option>q₂</option><option>q₁</option></select></td><td><select data-ok="q₁"><option value="">— elige —</option><option>q₂</option><option>el campo</option><option>q₁</option><option>q₃</option></select></td><td><select data-ok="30 cm"><option value="">— elige —</option><option>10 cm</option><option>40 cm</option><option>20 cm</option><option>30 cm</option></select></td><td><select data-ok="hacia +x"><option value="">— elige —</option><option>hacia +x</option><option>hacia −x</option><option>no tiene sentido definido</option><option>hacia +y</option></select></td></tr><tr><td>\(\vect{F}_{32}\)</td><td><select data-ok="q₃"><option value="">— elige —</option><option>las tres</option><option>q₂</option><option>q₁</option><option>q₃</option></select></td><td><select data-ok="q₂"><option value="">— elige —</option><option>el campo</option><option>q₃</option><option>q₁</option><option>q₂</option></select></td><td><select data-ok="20 cm"><option value="">— elige —</option><option>40 cm</option><option>20 cm</option><option>10 cm</option><option>30 cm</option></select></td><td><select data-ok="hacia −x"><option value="">— elige —</option><option>hacia +x</option><option>hacia −x</option><option>hacia +y</option><option>no tiene sentido definido</option></select></td></tr><tr><td>\(\vect{F}_{13}\)</td><td><select data-ok="q₁"><option value="">— elige —</option><option>las tres</option><option>q₁</option><option>q₂</option><option>q₃</option></select></td><td><select data-ok="q₃"><option value="">— elige —</option><option>el campo</option><option>q₃</option><option>q₂</option><option>q₁</option></select></td><td><select data-ok="30 cm"><option value="">— elige —</option><option>10 cm</option><option>20 cm</option><option>40 cm</option><option>30 cm</option></select></td><td><select data-ok="hacia −x"><option value="">— elige —</option><option>hacia +x</option><option>hacia +y</option><option>no tiene sentido definido</option><option>hacia −x</option></select></td></tr><tr><td>\(\vect{F}_{23}\)</td><td><select data-ok="q₂"><option value="">— elige —</option><option>q₃</option><option>q₁</option><option>q₂</option><option>las tres</option></select></td><td><select data-ok="q₃"><option value="">— elige —</option><option>el campo</option><option>q₁</option><option>q₂</option><option>q₃</option></select></td><td><select data-ok="20 cm"><option value="">— elige —</option><option>40 cm</option><option>20 cm</option><option>30 cm</option><option>10 cm</option></select></td><td><select data-ok="hacia +x"><option value="">— elige —</option><option>hacia +y</option><option>hacia −x</option><option>hacia +x</option><option>no tiene sentido definido</option></select></td></tr></tbody></table>
+      <div class="pc-q" data-ok="d"><div class="pr-q">¿Cuál es la fuerza neta sobre \(q_3\)? (\(k = 8{,}99\times 10^{9}\,\mathrm{N\,m^{2}/C^{2}}\))</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(0{,}47\,\mathrm{N}\) hacia \(+x\)</button><button type="button" class="pr-opc" data-o="b">\(2{,}5\,\mathrm{N}\) hacia \(-x\)</button><button type="button" class="pr-opc" data-o="c">\(0{,}87\,\mathrm{N}\) hacia \(-x\)</button><button type="button" class="pr-opc" data-o="d">\(0{,}47\,\mathrm{N}\) hacia \(-x\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(F_{31} = k\,(2\times 10^{-6})(1\times 10^{-6})/(0{,}30)^{2} \approx 0{,}20\,\mathrm{N}\) hacia \(+x\) y \(F_{32} = k\,(3\times 10^{-6})(1\times 10^{-6})/(0{,}20)^{2} \approx 0{,}67\,\mathrm{N}\) hacia \(-x\): neta \(\approx 0{,}47\,\mathrm{N}\) hacia \(-x\).</p></div></div>
+      <div class="ac-just ac-ppc"><span>Justifica el sentido de \(\vect{F}_{32}\) en tres piezas.</span><label class="ac-ppc-f"><b>Principio</b><textarea rows="1" placeholder="¿Qué dice la ley de Coulomb del sentido?"></textarea></label><label class="ac-ppc-f"><b>Condición</b><textarea rows="1" placeholder="¿Qué signos tienen q₂ y q₃?"></textarea></label><label class="ac-ppc-f"><b>Conclusión</b><textarea rows="1" placeholder="¿Hacia dónde apunta la fuerza sobre q₃?"></textarea></label></div>
+      <div class="fila-btn"><button type="button" class="btn ac-validar">✓ Comprobar</button><button type="button" class="btn pc-verexp">Ver explicación</button><button type="button" class="envio-btn" data-envio="envio-ac-quien-empuja-coulomb">📷 Enviar mi tabla</button></div>
+      <p class="pc-fb ac-validar-fb"></p>
+      <div class="ac-pasos"><strong>Actividad con entrega</strong><ol><li><strong>Resuelve</strong> en la diapositiva, sin consultar a tus compañeros.</li><li>Pulsa «✓ Comprobar» y corrige lo que quede en rojo.</li><li>Pulsa «📷 Enviar mi tabla» y <strong>toma la captura</strong>: se descarga como imagen.</li><li><strong>Abre el formulario</strong> y adjunta la imagen.</li></ol></div>
+  </div>
+  <!-- envio-formulario:inicio -->
+  <div class="envio-fondo no-captura" id="envio-ac-quien-empuja-coulomb" style="display:none" role="dialog" aria-modal="true" aria-labelledby="envio-ac-quien-empuja-coulomb-tit">
+    <div class="envio-caja">
+      <button type="button" class="envio-cerrar" aria-label="Cerrar">×</button>
+      <h3 id="envio-ac-quien-empuja-coulomb-tit">Enviar tu tabla de interacciones</h3>
+      <ol class="envio-pasos">
+        <li><strong>Toma la captura</strong> de la diapositiva completa: se descargará como imagen PNG.
+          <div class="fila-btn"><button type="button" class="envio-accion envio-captura">📷 Tomar captura</button><a class="envio-accion envio-sec envio-descarga" style="display:none" download="quien-empuja-coulomb.png">Descargar de nuevo</a></div>
+          <div class="envio-prev"></div></li>
+        <li><strong>Abre el formulario</strong> y adjunta la imagen descargada.
+          <div class="fila-btn"><a class="envio-accion envio-sec" href="https://forms.gle/WJXuYvppqsqQ5NWG8" target="_blank" rel="noopener">Abrir el formulario ↗</a></div></li>
+      </ol>
+      <p class="envio-nota">Para adjuntar archivos, Google Forms puede pedir iniciar sesión con una cuenta de Google.</p>
+    </div>
+  </div>
+  <!-- envio-formulario:fin -->
 </section>
 
 <section class="diapositiva compacta pc-slide ac-slide" data-seccion="Electricidad" id="ac-coulomb" data-label="Actividad: Una carga de 4q frente a una de q" data-speaker-notes="Actividad en parejas (instrucción entre pares). Pregunta 1: respuesta 3 (la misma: por acción y reacción, las dos fuerzas de Coulomb son iguales y opuestas). Errores: 1) «la carga mayor empuja más», el mismo error del choque bus–carro llevado a la electrostática (CSEM); 2) invierte el efecto; 4) eleva al cuadrado la razón de cargas. Pregunta 2: respuesta 4 (se cuadruplica: F ∝ 1/r²). Errores: 1) proporcionalidad inversa lineal; 2) proporcionalidad directa; 3) cree que la fuerza no depende de la distancia.">
@@ -1496,9 +1556,26 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Magnetismo" data-label="§ 3 · Magnetismo" data-speaker-notes="Separador: Magnetismo. 4 diapositivas.">
   <div class="p-num">§ 3</div>
   <h2 class="p-tit">Magnetismo</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Limaduras de hierro: el campo magnético se hace visible</span><span>Predice: la brújula bajo el cable</span><span>Las corrientes crean campos magnéticos</span><span>Solo cuenta la parte de B a lo largo del camino</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: electricidad</span><span>Limaduras de hierro: el campo magnético se hace visible</span><span>Predice: la brújula bajo el cable</span><span>Las corrientes crean campos magnéticos</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Magnetismo" id="ac-rec-electricidad" data-label="Actividad: Recuerda sin mirar: electricidad" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 1, \(100\,\mathrm{eV}\). Errores: 2, confunde el electronvoltio con el julio; 3, multiplica la carga en coulombs por el número de eV; 4, confunde energía con potencial. 2) opción 2, carga. Errores: 1, la idea más común, que los mAh miden energía; 3, confunde con potencia; 4, confunde con voltaje.">
+  <p class="ceja">Recuerda sin mirar · Electricidad · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: electricidad</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="a"><div class="pr-q">Un electrón atraviesa una diferencia de potencial de \(100\,\mathrm{V}\). ¿Cuánta energía gana?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(100\,\mathrm{eV}\)</button><button type="button" class="pr-opc" data-o="b">\(100\,\mathrm{J}\)</button><button type="button" class="pr-opc" data-o="c">\(1{,}6\times 10^{-17}\,\mathrm{eV}\)</button><button type="button" class="pr-opc" data-o="d">\(1{,}6\times 10^{-17}\,\mathrm{V}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(U = qV = e\,(100\,\mathrm{V}) = 100\,\mathrm{eV}\), que en julios es \(1{,}6\times 10^{-17}\,\mathrm{J}\).</p></div></div>
+      <div class="pc-q" data-ok="b"><div class="pr-q">La batería de un celular dice «5000 mAh». ¿Qué mide ese número?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Energía</button><button type="button" class="pr-opc" data-o="b">Carga</button><button type="button" class="pr-opc" data-o="c">Potencia</button><button type="button" class="pr-opc" data-o="d">Voltaje</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(Q = I\,t\): miliamperios por horas es carga, \(1\,\mathrm{mAh} = 3{,}6\,\mathrm{C}\). La energía es \(W = VQ\), así que depende también del voltaje.</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-electricidad">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-electricidad" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: electricidad">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: electricidad" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva" data-seccion="Magnetismo" id="dp-limaduras" data-label="Limaduras de hierro y un imán" data-speaker-notes="§ 4.3. Primera diapositiva de magnetismo. Explorador: limaduras de hierro esparcidas al azar sobre una hoja. Con «Colocar el imán» aparece un imán de barra y cada limadura, que se imanta y se comporta como una agujita, gira hasta quedar paralela al campo; donde el campo es intenso (cerca de los polos) lo hace primero y las limaduras se acumulan allí. «Agitar la hoja» imita los golpecitos que se dan en el experimento real para que las limaduras lejanas, donde el campo es débil, terminen de alinearse. «Mostrar las líneas de campo» superpone las líneas calculadas: fuera del imán van de N a S. Pregunta para la clase: ¿qué pasa si se parte el imán por la mitad? (cada trozo tiene N y S: no hay monopolos magnéticos).">
   <p class="ceja">§ 4.3 · Magnetismo</p>
@@ -1732,9 +1809,26 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Inducción y ondas" data-label="§ 4 · Inducción y ondas" data-speaker-notes="Separador: Inducción y ondas. 4 diapositivas.">
   <div class="p-num">§ 4</div>
   <h2 class="p-tit">Inducción y ondas</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Un campo magnético variable induce corriente</span><span>El imán se aleja de la bobina</span><span>El agua hace girar un imán y las bobinas generan corriente</span><span>Frenado regenerativo: el motor se vuelve generador</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: magnetismo</span><span>Un campo magnético variable induce corriente</span><span>El imán se aleja de la bobina</span><span>El agua hace girar un imán y las bobinas generan corriente</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Inducción y ondas" id="ac-rec-magnetismo" data-label="Actividad: Recuerda sin mirar: magnetismo" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 4. Errores: 1, invierte la regla; 2, cree que solo la carga neta produce fuerzas; 3, cree que la atracción exige corrientes iguales. 2) opción 1. Errores: 2, aplica \(1/r^{2}\) como en Coulomb; 3, cree que \(B\) no depende de la distancia; 4, invierte la dependencia.">
+  <p class="ceja">Recuerda sin mirar · Magnetismo · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: magnetismo</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="d"><div class="pr-q">Dos alambres paralelos llevan corrientes en el mismo sentido. ¿Qué hacen?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se repelen</button><button type="button" class="pr-opc" data-o="b">No interactúan, porque los alambres son neutros</button><button type="button" class="pr-opc" data-o="c">Se atraen, pero solo si las corrientes son iguales</button><button type="button" class="pr-opc" data-o="d">Se atraen</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">Cada corriente crea un campo \(\vect{B}\) en el otro alambre y \(\vect{F} = I\,\vect{L}\times\vect{B}\) apunta hacia el primero: corrientes paralelas se atraen, antiparalelas se repelen.</p></div></div>
+      <div class="pc-q" data-ok="a"><div class="pr-q">Por la ley de Ampère, un alambre recto produce \(B = \mu_0 I/(2\pi r)\). Si te alejas al doble de distancia, \(B\)…</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Se reduce a la mitad</button><button type="button" class="pr-opc" data-o="b">Se reduce a la cuarta parte</button><button type="button" class="pr-opc" data-o="c">No cambia</button><button type="button" class="pr-opc" data-o="d">Se duplica</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(B\) es proporcional a \(1/r\): con \(2r\) queda la mitad. El lazo de Ampère es una circunferencia, cuya longitud crece como \(r\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-magnetismo">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-magnetismo" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: magnetismo">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: magnetismo" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva" data-seccion="Inducción y ondas" id="dp-far" data-label="Ley de Faraday">
   <p class="ceja">§ 4.4 · Ley de inducción de Faraday</p>
@@ -2204,9 +2298,26 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Del átomo clásico a Bohr" data-label="§ 5 · Del átomo clásico a Bohr" data-speaker-notes="Separador: Del átomo clásico a Bohr. 4 diapositivas.">
   <div class="p-num">§ 5</div>
   <h2 class="p-tit">Del átomo clásico a Bohr</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Una estrella de neutrones cae en un agujero negro</span><span>El átomo clásico debería colapsar en ∼ 10⁻¹¹ s</span><span>Predice: un electrón que gira alrededor del núcleo</span><span>El muro de los aceleradores circulares: P ∝ γ⁴</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>Recuerda sin mirar: inducción y ondas</span><span>Una estrella de neutrones cae en un agujero negro</span><span>El átomo clásico debería colapsar en ∼ 10⁻¹¹ s</span><span>Predice: un electrón que gira alrededor del núcleo</span></div>
 </section>
 
+
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Del átomo clásico a Bohr" id="ac-rec-induccion" data-label="Actividad: Recuerda sin mirar: inducción y ondas" data-speaker-notes="Práctica de recuperación (ficha G01). Respuestas: 1) opción 2. Errores: 1, cree que basta un campo, no su cambio; 3, mismo error con la intensidad; 4, no conoce la inducción. 2) opción 4, \(3\,\mathrm{m}\). Errores: 1 y 2, se equivoca en la potencia de 10 del mega; 3, multiplica en vez de dividir.">
+  <p class="ceja">Recuerda sin mirar · Inducción y ondas · Actividad individual</p>
+  <h2 class="titulo">Recuerda sin mirar: inducción y ondas</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="b"><div class="pr-q">Un imán está quieto dentro de una bobina conectada a un amperímetro. ¿Hay corriente inducida?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">Sí, porque hay campo magnético dentro de la bobina</button><button type="button" class="pr-opc" data-o="b">No, porque el flujo magnético no cambia</button><button type="button" class="pr-opc" data-o="c">Sí, siempre que el imán sea fuerte</button><button type="button" class="pr-opc" data-o="d">No, porque una bobina solo responde a campos eléctricos</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">La ley de Faraday dice que la corriente inducida aparece cuando el flujo magnético cambia. Un imán quieto da un flujo constante: no hay corriente.</p></div></div>
+      <div class="pc-q" data-ok="d"><div class="pr-q">Una emisora de FM transmite a \(100\,\mathrm{MHz}\). ¿Cuál es la longitud de onda de su señal?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(30\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="b">\(0{,}3\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="c">\(3\times 10^{16}\,\mathrm{m}\)</button><button type="button" class="pr-opc" data-o="d">\(3\,\mathrm{m}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\lambda = c/f = (3\times 10^{8}\,\mathrm{m/s})/(10^{8}\,\mathrm{Hz}) = 3\,\mathrm{m}\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-rec-induccion">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-rec-induccion" class="gform-dlg" aria-label="Formulario: Actividad: Recuerda sin mirar: inducción y ondas">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Recuerda sin mirar: inducción y ondas" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
 
 <section class="diapositiva compacta" data-seccion="Del átomo clásico a Bohr" id="dp-binaria" data-label="Estrella de neutrones y agujero negro" data-speaker-notes="Pregunta de predicción para la clase, antes de iniciar: si el sistema pierde energía, ¿la estrella se aleja o se acerca? ¿Gira más rápido o más lento? § 4.7. Antes del átomo clásico, el mismo mecanismo a escala astronómica: una estrella de neutrones de 1,4 masas solares (radio ≈ 12 km) cae en espiral hacia un agujero negro de 30 masas solares (radio del horizonte 2GM/c² ≈ 89 km). LIGO y Virgo detectaron sistemas así en 2020 (GW200105 y GW200115, con agujeros de 9 y 6 masas solares). Centro de masa: m₁r₁ = m₂r₂ con m₁ ≫ m₂, así que queda a menos de 50 km del centro del agujero negro, dentro del horizonte: la estrella gira alrededor del agujero negro, que apenas se bambolea. Rapideces: v₂/v₁ = m₁/m₂ ≈ 21. La animación empieza cuando las ondas tienen 20 Hz (r ≈ 1000 km, unos 16 s antes del final) y termina en la última órbita estable, r = 6GM/c² ≈ 280 km (un resultado de la relatividad general), donde la estrella va a 0,39c y el agujero negro a 0,02c; las ondas tienen 140 Hz. Después la estrella cae y cruza el horizonte: el agujero se la traga entera, sin kilonova, porque con esta razón de masas las fuerzas de marea no alcanzan a romperla antes. La energía ligada E = −Gm₁m₂/(2r) tiene la forma de la del átomo, con ke² → Gm₁m₂. Potencia (fórmula del cuadrupolo, que no hace parte del curso): P = (32/5) G⁴ m₁²m₂² M/(c⁵r⁵). Hasta la última órbita estable se radian ≈ 1,4×10⁴⁶ J ≈ 0,08 M☉c² en esta estimación newtoniana. No hay radiación dipolar porque el centro de masa no acelera. La animación es a cámara lenta y a escala fija: la estela muestra la espiral. Cada vuelta es casi un círculo, y la separación baja como r ∝ (t_c − t)^(1/4): despacio al principio y cada vez más rápido. En la última órbita estable deja de ser una espiral: la estrella se precipita al horizonte en menos de una vuelta.">
   <p class="ceja">§ 4.7 · Ondas gravitacionales</p>
@@ -2467,7 +2578,7 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <section class="poster" data-seccion="Práctica" data-label="§ 6 · Práctica" data-speaker-notes="Separador: Práctica. 4 diapositivas.">
   <div class="p-num">§ 6</div>
   <h2 class="p-tit">Práctica</h2>
-  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>¿De qué nivel cayó el electrón? (siempre llega a n = 2)</span><span>Comprueba lo aprendido</span><span>Dos protones en el núcleo de helio: la energía de repulsión</span><span>Diseño de un electroimán: ¿cuántas vueltas hacen falta?</span></div>
+  <div class="p-pie" style="grid-template-columns:repeat(4,1fr)"><span>¿De qué nivel cayó el electrón? (siempre llega a n = 2)</span><span>Comprueba lo aprendido</span><span>Práctica intercalada: lo de capítulos anteriores</span><span>Dos protones en el núcleo de helio: la energía de repulsión</span></div>
 </section>
 
 
@@ -2511,6 +2622,23 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
   </div>
 </section>
 
+<section class="diapositiva compacta pc-slide ac-slide ac-individual" data-seccion="Práctica" id="ac-intercalada-cap4" data-label="Actividad: Práctica intercalada: lo de capítulos anteriores" data-speaker-notes="Práctica intercalada (ficha G02): preguntas de capítulos anteriores mezcladas con las de este. Pregunta 1, intercalada: capítulo 3. Respuesta: opción 1, \(200\,\mathrm{kJ}\). Errores: 2, olvida el \(\tfrac12\); 3, no eleva al cuadrado; 4, confunde energía con cantidad de movimiento. Pregunta 2, intercalada: capítulo 2. Respuesta: opción 3, \(\gamma = 2\). Errores: 1, cree que \(\gamma\) es la energía cinética en unidades de la masa; 2, confunde \(\gamma\) con \(v/c\); 4, suma la energía en reposo dos veces.">
+  <p class="ceja">Práctica intercalada · Actividad individual</p>
+  <h2 class="titulo">Práctica intercalada: lo de capítulos anteriores</h2>
+  <div class="pila pc-col">
+      <div class="pc-q" data-ok="a"><div class="pr-q">Capítulo 3. ¿Qué energía cinética tiene un carro de \(1000\,\mathrm{kg}\) a \(20\,\mathrm{m/s}\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(200\,\mathrm{kJ}\)</button><button type="button" class="pr-opc" data-o="b">\(400\,\mathrm{kJ}\)</button><button type="button" class="pr-opc" data-o="c">\(10\,\mathrm{kJ}\)</button><button type="button" class="pr-opc" data-o="d">\(20\,000\,\mathrm{kg\,m/s}\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(K = \tfrac12 m v^{2} = \tfrac12(1000)(20)^{2} = 2\times 10^{5}\,\mathrm{J}\). Es la energía que el frenado regenerativo puede recuperar en parte.</p></div></div>
+      <div class="pc-q" data-ok="c"><div class="pr-q">Capítulo 2. Un protón (\(m_pc^{2} \approx 938\,\mathrm{MeV}\)) tiene una energía total de \(1876\,\mathrm{MeV}\). ¿Cuánto vale \(\gamma\)?</div><div class="pr-opcs"><button type="button" class="pr-opc" data-o="a">\(1\)</button><button type="button" class="pr-opc" data-o="b">\(0{,}5\)</button><button type="button" class="pr-opc" data-o="c">\(2\)</button><button type="button" class="pr-opc" data-o="d">\(3\)</button></div>
+        <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E = \gamma\,m c^{2}\), así que \(\gamma = 1876/938 = 2\). Su energía cinética es otra vez \(938\,\mathrm{MeV}\).</p></div></div>
+      <div class="fila-btn"><button type="button" class="gform-btn" data-gform-open="gform-ac-intercalada-cap4">📝 Votar en el formulario</button><button type="button" class="btn pc-verexp">Ver explicación</button></div>
+      <div class="ac-pasos"><strong>Actividad individual</strong><ol><li><strong>Resuelve solo</strong>, sin consultar a tus compañeros.</li><li><strong>Vota</strong> en el formulario con el número de tu respuesta.</li><li><strong>Comprueba</strong> aquí tu respuesta y lee la explicación.</li></ol></div>
+  </div>
+  <dialog id="gform-ac-intercalada-cap4" class="gform-dlg" aria-label="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores">
+    <button type="button" class="gform-cerrar" aria-label="Cerrar">✕</button>
+    <iframe data-src="https://docs.google.com/forms/d/1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k/viewform?embedded=true" title="Formulario: Actividad: Práctica intercalada: lo de capítulos anteriores" loading="lazy">Cargando…</iframe>
+  </dialog>
+</section>
+
 <section class="diapositiva compacta pc-slide pq-slide" data-seccion="Práctica" id="pq-helio" data-label="Ejercicio 2: dos protones en el núcleo de helio" data-speaker-notes="Ejercicio 2 de las notas. Pregunta de predicción para la clase, antes de calcular: dos protones a 2 fm, ¿la fuerza eléctrica entre ellos es de micronewtons, de newtons o de toneladas? U_e = ke²/r = (8,99×10⁹)(1,6×10⁻¹⁹)²/(2,0×10⁻¹⁵) ≈ 1,15×10⁻¹³ J; dividiendo por 1,6×10⁻¹³ J/MeV ≈ 0,72 MeV. La fuerza, F = ke²/r² ≈ 58 N: el peso de unos 6 kg sobre dos partículas de 10⁻²⁷ kg. Algo más fuerte que la repulsión eléctrica los mantiene juntos: la fuerza nuclear fuerte. Respuestas: 1,15; 0,72; 58. Error común: olvidar elevar e al cuadrado o usar r² en la energía.">
   <p class="ceja">Ejercicios del capítulo · Ejercicio 2</p>
   <h2 class="titulo">Dos protones en el núcleo de helio: la energía de repulsión</h2>
@@ -2520,11 +2648,11 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <div class="pq-enun">En el núcleo de helio hay dos protones, cada uno con carga \(e = \qty{1{,}6\times 10^{-19}}{C}\), separados \(r = \qty{2{,}0\times 10^{-15}}{m}\). Calcule la energía potencial eléctrica \(U_e = k\,e^{2}/r\) que tiende a separarlos, con \(k = \qty{8{,}99\times 10^{9}}{N\,m^2/C^2}\) y \(\qty{1}{MeV} = \qty{1{,}6\times 10^{-13}}{J}\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="1.15" data-tol="0.02"><div class="pq-fila"><div class="pr-q">a) Energía \(U_e\), en \(10^{-13}\,\mathrm{J}\)</div><input class="pr-in pc-in" type="text" placeholder="×10⁻¹³ J" aria-label="a) Energía U_e, en 10^-13 J"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.15" data-tol="0.02"><div class="pq-fila"><div class="pr-q">a) Energía \(U_e\) (\(\times 10^{-13}\))</div><input class="pr-in pc-in" type="text" placeholder="×10⁻¹³" aria-label="a) Energía U_e, en 10^-13 J"><select class="pq-unidad" data-ok="J" aria-label="Unidad"><option value="">unidad</option><option>N</option><option>J</option><option>W</option><option>kg·m/s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(U_e = \dfrac{(8{,}99\times 10^{9})(1{,}6\times 10^{-19})^{2}}{2{,}0\times 10^{-15}}\,\mathrm{J} \approx \qty{1{,}15\times 10^{-13}}{J}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="0.72" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) La misma energía, en \(\mathrm{MeV}\)</div><input class="pr-in pc-in" type="text" placeholder="MeV" aria-label="b) La misma energía, en MeV"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="0.72" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) La misma energía, en \(\mathrm{MeV}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) La misma energía, en MeV"><select class="pq-unidad" data-ok="MeV" aria-label="Unidad"><option value="">unidad</option><option>MV</option><option>MeV/c²</option><option>MeV</option><option>N</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(U_e = \dfrac{\qty{1{,}15\times 10^{-13}}{J}}{\qty{1{,}6\times 10^{-13}}{J/MeV}} \approx \qty{0{,}72}{MeV}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="57.5" data-tol="1"><div class="pq-fila"><div class="pr-q">c) Fuerza de repulsión \(F = k\,e^{2}/r^{2}\), en \(\mathrm{N}\)</div><input class="pr-in pc-in" type="text" placeholder="N" aria-label="c) Fuerza de repulsión, en N"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="57.5" data-tol="1"><div class="pq-fila"><div class="pr-q">c) Fuerza de repulsión \(F = k\,e^{2}/r^{2}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Fuerza de repulsión, en N"><select class="pq-unidad" data-ok="N" aria-label="Unidad"><option value="">unidad</option><option>N</option><option>J</option><option>kg</option><option>W</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(F = U_e/r = (\qty{1{,}15\times 10^{-13}}{J})/(\qty{2{,}0\times 10^{-15}}{m}) \approx \qty{58}{N}\): el peso de unos \(\qty{6}{kg}\), sobre dos partículas diminutas.</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-helio-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Eleva al cuadrado la carga: \(e^{2} = \qty{2{,}56\times 10^{-38}}{C^2}\). Para pasar a MeV, divide por los julios que tiene un MeV. Y fíjate que \(F = U_e/r\).</p></div>
@@ -2559,7 +2687,7 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <div class="pq-enun">Un electroimán cilíndrico (solenoide) de \(L = \qty{0{,}5}{m}\) debe producir en su interior un campo uniforme \(B = \qty{0{,}02}{T}\). El alambre soporta como máximo \(I = \qty{5{,}0}{A}\). Dentro del solenoide, \(B = \mu_0 N I/L\), con \(\mu_0 = 4\pi\times 10^{-7}\,\mathrm{T\,m/A}\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="3183" data-tol="5"><div class="pq-fila"><div class="pr-q">a) Vueltas por metro, \(n = N/L\), en \(\mathrm{m^{-1}}\)</div><input class="pr-in pc-in" type="text" placeholder="1/m" aria-label="a) Vueltas por metro, en 1/m"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3183" data-tol="5"><div class="pq-fila"><div class="pr-q">a) Vueltas por metro, \(n = N/L\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Vueltas por metro, en 1/m"><select class="pq-unidad" data-ok="m⁻¹" aria-label="Unidad"><option value="">unidad</option><option>m⁻¹</option><option>m</option><option>m²</option><option>s⁻¹</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(n = \dfrac{B}{\mu_0 I} = \dfrac{0{,}02}{(4\pi\times 10^{-7})(5{,}0)}\,\mathrm{m^{-1}} \approx \qty{3183}{m^{-1}}\).</p></div></div>
       <div class="pc-q pq-q" data-ok-num="1592" data-tol="1"><div class="pq-fila"><div class="pr-q">b) Número mínimo de vueltas \(N\)</div><input class="pr-in pc-in" type="text" placeholder="vueltas" aria-label="b) Número mínimo de vueltas N"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(N = nL \approx (3183)(0{,}5) = 1591{,}5\). Como es el mínimo, se redondea hacia arriba: \(N = 1592\) vueltas.</p></div></div>
@@ -2597,11 +2725,11 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <div class="pq-enun">Un enrutador de Wi-Fi transmite con ondas electromagnéticas de frecuencia \(f = \qty{2{,}4}{GHz} = \qty{2{,}4\times 10^{9}}{Hz}\), que viajan a \(c = \qty{3\times 10^{8}}{m/s}\). La antena óptima mide un cuarto de la longitud de onda, \(\lambda/4\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="12.5" data-tol="0.1"><div class="pq-fila"><div class="pr-q">a) Longitud de onda \(\lambda\), en \(\mathrm{cm}\)</div><input class="pr-in pc-in" type="text" placeholder="cm" aria-label="a) Longitud de onda, en cm"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="12.5" data-tol="0.1"><div class="pq-fila"><div class="pr-q">a) Longitud de onda \(\lambda\), en \(\mathrm{cm}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Longitud de onda, en cm"><select class="pq-unidad" data-ok="cm" aria-label="Unidad"><option value="">unidad</option><option>cm</option><option>Hz</option><option>cm/s</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\lambda = c/f = (\qty{3\times 10^{8}}{m/s})/(\qty{2{,}4\times 10^{9}}{Hz}) = \qty{0{,}125}{m} = \qty{12{,}5}{cm}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="3.125" data-tol="0.03"><div class="pq-fila"><div class="pr-q">b) Largo de la antena, \(\lambda/4\), en \(\mathrm{cm}\)</div><input class="pr-in pc-in" type="text" placeholder="cm" aria-label="b) Largo de la antena, en cm"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="3.125" data-tol="0.03"><div class="pq-fila"><div class="pr-q">b) Largo de la antena, \(\lambda/4\), en \(\mathrm{cm}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Largo de la antena, en cm"><select class="pq-unidad" data-ok="cm" aria-label="Unidad"><option value="">unidad</option><option>Hz</option><option>cm/s</option><option>cm</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\lambda/4 = \qty{12{,}5}{cm}/4 \approx \qty{3{,}1}{cm}\): el tamaño de las antenitas de un enrutador.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="0.417" data-tol="0.005"><div class="pq-fila"><div class="pr-q">c) Período de la oscilación \(T = 1/f\), en \(\mathrm{ns}\)</div><input class="pr-in pc-in" type="text" placeholder="ns" aria-label="c) Período de la oscilación, en ns"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="0.417" data-tol="0.005"><div class="pq-fila"><div class="pr-q">c) Período de la oscilación \(T = 1/f\), en \(\mathrm{ns}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Período de la oscilación, en ns"><select class="pq-unidad" data-ok="ns" aria-label="Unidad"><option value="">unidad</option><option>ns</option><option>GHz</option><option>m</option><option>Hz</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(T = 1/(\qty{2{,}4\times 10^{9}}{Hz}) \approx \qty{4{,}17\times 10^{-10}}{s} = \qty{0{,}417}{ns}\).</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-wifi-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Una onda avanza una longitud de onda en cada período: \(c = \lambda f\). Recuerda que \(\mathrm{G} = 10^{9}\) y que \(\qty{1}{m} = \qty{100}{cm}\).</p></div>
@@ -2634,13 +2762,13 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <div class="pq-enun">En el modelo de Bohr, las energías del electrón del hidrógeno son \(E_n = -\qty{13{,}6}{eV}/n^{2}\). Cuando el electrón cae de \(n = 3\) a \(n = 2\), el átomo emite la línea roja \(H_\alpha\). La longitud de onda del fotón es \(\lambda = hc/E_{\text{fotón}}\), con \(hc = \qty{1239{,}84}{eV\,nm}\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="-1.511" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Energía del nivel \(n = 3\), \(E_3\), en \(\mathrm{eV}\)</div><input class="pr-in pc-in" type="text" placeholder="eV" aria-label="a) Energía del nivel 3, en eV"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="-1.511" data-tol="0.01"><div class="pq-fila"><div class="pr-q">a) Energía del nivel \(n = 3\), \(E_3\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) Energía del nivel 3, en eV"><select class="pq-unidad" data-ok="eV" aria-label="Unidad"><option value="">unidad</option><option>V</option><option>nm</option><option>eV</option><option>Hz</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E_3 = -\qty{13{,}6}{eV}/9 \approx -\qty{1{,}51}{eV}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="-3.40" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) Energía del nivel \(n = 2\), \(E_2\), en \(\mathrm{eV}\)</div><input class="pr-in pc-in" type="text" placeholder="eV" aria-label="b) Energía del nivel 2, en eV"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="-3.40" data-tol="0.01"><div class="pq-fila"><div class="pr-q">b) Energía del nivel \(n = 2\), \(E_2\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Energía del nivel 2, en eV"><select class="pq-unidad" data-ok="eV" aria-label="Unidad"><option value="">unidad</option><option>V</option><option>nm</option><option>eV</option><option>Hz</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E_2 = -\qty{13{,}6}{eV}/4 = -\qty{3{,}40}{eV}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="1.889" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Energía del fotón, \(E_3 - E_2\), en \(\mathrm{eV}\)</div><input class="pr-in pc-in" type="text" placeholder="eV" aria-label="c) Energía del fotón, en eV"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.889" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Energía del fotón, \(E_3 - E_2\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Energía del fotón, en eV"><select class="pq-unidad" data-ok="eV" aria-label="Unidad"><option value="">unidad</option><option>V</option><option>eV</option><option>nm</option><option>Hz</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(E_{\text{fotón}} = -1{,}51 - (-3{,}40) \approx \qty{1{,}89}{eV}\): lo que pierde el átomo se lo lleva el fotón.</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="656" data-tol="2"><div class="pq-fila"><div class="pr-q">d) Longitud de onda del fotón, en \(\mathrm{nm}\)</div><input class="pr-in pc-in" type="text" placeholder="nm" aria-label="d) Longitud de onda del fotón, en nm"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="656" data-tol="2"><div class="pq-fila"><div class="pr-q">d) Longitud de onda del fotón, en \(\mathrm{nm}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="d) Longitud de onda del fotón, en nm"><select class="pq-unidad" data-ok="nm" aria-label="Unidad"><option value="">unidad</option><option>nm</option><option>eV</option><option>Hz</option><option>m</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(\lambda = (\qty{1239{,}84}{eV\,nm})/(\qty{1{,}889}{eV}) \approx \qty{656}{nm}\): luz roja.</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-halfa-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 No olvides el signo menos de \(E_n\). Al caer, el electrón pasa de una energía mayor (\(E_3\), menos negativa) a una menor: la diferencia, positiva, es la energía del fotón.</p></div>
@@ -2674,13 +2802,13 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
       <div class="pq-enun">Una esfera de \(m = \qty{2{,}0}{g}\) y \(q = +\qty{2{,}0}{\mu C}\) parte del reposo en \(A\) y se mueve sin fricción por una vía sobre una mesa horizontal, vista desde arriba, en un campo uniforme \(E = \qty{5{,}0\times 10^{3}}{N/C}\). Las distancias se miden en contra del campo desde la recta de \(B\), y \(U = qEy\).</div>
     </div>
     <div class="pila pc-col">
-      <div class="pc-q pq-q" data-ok-num="5.0" data-tol="0.05"><div class="pq-fila"><div class="pr-q">a) Aceleración que da el campo, \(qE/m\), en \(\mathrm{m/s^2}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s²" aria-label="a) qE/m en m/s²"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="5.0" data-tol="0.05"><div class="pq-fila"><div class="pr-q">a) Aceleración que da el campo, \(qE/m\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="a) qE/m en m/s²"><select class="pq-unidad" data-ok="m/s²" aria-label="Unidad"><option value="">unidad</option><option>m/s</option><option>N</option><option>m/s²</option><option>m</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(qE/m = (\qty{2{,}0\times 10^{-6}}{C})(\qty{5{,}0\times 10^{3}}{N/C})/(\qty{2{,}0\times 10^{-3}}{kg}) = \qty{5{,}0}{m/s^2}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="1.414" data-tol="0.02"><div class="pq-fila"><div class="pr-q">b) Rapidez en \(B\), en \(\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s" aria-label="b) Rapidez en B, en m/s"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="1.414" data-tol="0.02"><div class="pq-fila"><div class="pr-q">b) Rapidez en \(B\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="b) Rapidez en B, en m/s"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m</option><option>m/s</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(v_B = \sqrt{2(5{,}0)(0{,}20)}\,\mathrm{m/s} \approx \qty{1{,}41}{m/s}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="0.894" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Rapidez en \(C\), en \(\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s" aria-label="c) Rapidez en C, en m/s"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="0.894" data-tol="0.01"><div class="pq-fila"><div class="pr-q">c) Rapidez en \(C\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="c) Rapidez en C, en m/s"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s</option><option>m/s²</option><option>m</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">\(v_C = \sqrt{2(5{,}0)(0{,}20 - 0{,}12)}\,\mathrm{m/s} \approx \qty{0{,}89}{m/s}\).</p></div></div>
-      <div class="pc-q pq-q" data-ok-num="2.43" data-tol="0.03"><div class="pq-fila"><div class="pr-q">d) Rapidez en \(B\) si la vía fuera vertical, con \(\vect{E}\) hacia abajo como \(\vect{g}\), en \(\mathrm{m/s}\)</div><input class="pr-in pc-in" type="text" placeholder="m/s" aria-label="d) Rapidez en B con la vía vertical, en m/s"><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
+      <div class="pc-q pq-q" data-ok-num="2.43" data-tol="0.03"><div class="pq-fila"><div class="pr-q">d) Rapidez en \(B\) si la vía fuera vertical, con \(\vect{E}\) hacia abajo como \(\vect{g}\)</div><input class="pr-in pc-in" type="text" placeholder="número" aria-label="d) Rapidez en B con la vía vertical, en m/s"><select class="pq-unidad" data-ok="m/s" aria-label="Unidad"><option value="">unidad</option><option>m/s²</option><option>m/s</option><option>m</option><option>s</option></select><button type="button" class="pr-btn pc-comprobar">Comprobar</button></div>
         <div class="pc-fb"></div><div class="pc-exp" style="display:none"><p style="margin:0">El peso se suma: \(g + qE/m = \qty{14{,}8}{m/s^2}\) y \(v_B = \sqrt{2(14{,}8)(0{,}20)}\,\mathrm{m/s} \approx \qty{2{,}43}{m/s}\).</p></div></div>
       <div class="fila-btn pc-btns"><button type="button" class="btn pc-verpista">💡 Pista</button><button type="button" class="btn pq-solbtn" data-pop="pq-montana-e-sol">📖 Solución completa</button></div>
       <div class="pc-pista" style="display:none"><p style="margin:0">💡 Es la montaña rusa con \(qE\) en lugar de \(mg\): \(\tfrac12 m v^{2} + qEy = qEy_A\). En la vía vertical, ¿qué fuerzas empujan la esfera hacia abajo?</p></div>
@@ -3681,10 +3809,16 @@ const unidadSI = (v, u, d) => {       /* 1,23 mT, 45,6 μT… */
       const inp = $('.pc-in', q);                    /* problemas con respuesta numérica */
       if (inp) {
         const lee = v => parseFloat(String(v).replace(/\s/g, '').replace('−', '-').replace(',', '.'));
+        const uni = $('.pq-unidad', q);              /* ficha E03: la unidad se elige y se valida */
         const revisa = () => {
-          const ok = Math.abs(lee(inp.value) - +q.dataset.okNum) <= +q.dataset.tol;
-          inp.style.borderColor = ok ? 'var(--res)' : 'var(--mal)';
-          fb.className = 'pc-fb ' + (ok ? 'ok' : 'mal'); fb.textContent = ok ? '✓ ¡Correcto!' : '✗ Aún no. Revisa el cálculo o pide una pista.';
+          const okN = Math.abs(lee(inp.value) - +q.dataset.okNum) <= +q.dataset.tol;
+          const okU = !uni || uni.value === uni.dataset.ok;
+          const ok = okN && okU;
+          inp.style.borderColor = okN ? 'var(--res)' : 'var(--mal)';
+          if (uni) uni.style.borderColor = okU ? 'var(--res)' : 'var(--mal)';
+          fb.className = 'pc-fb ' + (ok ? 'ok' : 'mal');
+          fb.textContent = ok ? '✓ ¡Correcto!' : !okN ? '✗ Aún no. Revisa el cálculo o pide una pista.'
+            : uni.value ? '✗ El número está bien, pero la unidad no.' : '✗ El número está bien. Falta elegir la unidad.';
           if (ok) muestra(q);
         };
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); revisa(); } });
@@ -6270,6 +6404,8 @@ function sentidoLazo(svg, P) {           /* flechas que marcan el recorrido anti
   rm.addEventListener('input', () => { prepara(); dibuja(); });
   prepara(); dibuja(); requestAnimationFrame(bucle);
 })();
+
+
 
 
 

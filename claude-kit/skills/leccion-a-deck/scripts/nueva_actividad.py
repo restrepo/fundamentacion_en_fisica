@@ -7,6 +7,8 @@ Tipos:
   individual  selección múltiple sin interacción con otro estudiante
   captura     el estudiante resuelve en la diapositiva y envía una captura PNG
               por un formulario de Google (botón de la skill boton-formulario)
+  ejemplo     ejemplo resuelto (ficha G03): pasos que se revelan con ↓, cada uno
+              con su casilla «¿Por qué?», y el cierre «Antes de seguir» (ficha E03)
 
 Uso:
   python nueva_actividad.py FUENTE.html actividad.json [--boton RUTA/agregar_boton_formulario.py]
@@ -31,6 +33,15 @@ El JSON es un objeto o una lista de objetos:
    "formulario": "1_f4tDlfpjM18APUR145CmdcKjKXl5g40Zws70QzCX0k",   ID o URL; null = sin votación
    "captura": {"form": "https://forms.gle/…", "texto": "📷 Enviar mis respuestas",
                "titulo": "Enviar tus respuestas", "archivo": "aplicaciones.png"}}
+
+Ejemplo resuelto (no es una actividad: no lleva votación ni entrega; el problema
+gemelo que lo sigue es una actividad «captura» con la misma estructura):
+  {"tipo": "ejemplo", "id": "ej-rampa", "despues_de": "dp-metodo", "seccion": "…",
+   "ceja": "§ 3.7 · Dinámica", "titulo": "…", "enunciado": "<p>…</p>",
+   "figura": "<svg …>",                   opcional: bajo el enunciado
+   "pasos": [{"titulo": "Ejes", "hace": "lo que se escribe", "porque": "la razón"}, …],
+   "cierre": true,                        «Antes de seguir» (por defecto); false lo quita
+   "notas": "…"}
 
 Es idempotente: si ya existe una diapositiva con ese id, la reemplaza.
 También añade, una sola vez por lección, el CSS (assets/actividades.css, por
@@ -84,8 +95,41 @@ def pasos(a):
     return '<div class="ac-pasos"><strong>%s</strong><ol>%s</ol></div>' % (tit, ''.join('<li>%s</li>' % x for x in li))
 
 
+CIERRE = ('¿Llegué a un <strong>número</strong>, no a una expresión sin evaluar?',
+          '¿Tiene <strong>unidad</strong>, y es la que se pidió?',
+          '¿El <strong>redondeo</strong> tiene sentido físico (cifras de los datos, vueltas enteras)?',
+          '¿Respondí <strong>lo que se preguntó</strong>, con su interpretación?')
+
+
+def antes_de_seguir():
+    """Bloque reutilizable «Antes de seguir» (ficha E03): las cuatro preguntas de cierre."""
+    return ('<div class="er-cierre"><strong>Antes de seguir</strong><ol>%s</ol></div>'
+            % ''.join('<li>%s</li>' % x for x in CIERRE))
+
+
+def ejemplo(a):
+    """Ejemplo resuelto con autoexplicación (ficha G03)."""
+    if not a.get('pasos'): sys.exit('%s: un ejemplo resuelto necesita pasos' % a['id'])
+    lis = []
+    for k, p in enumerate(a['pasos'], 1):
+        lis.append('<li class="frag er-paso"><div class="er-hace"><strong>%d · %s.</strong> %s</div>'
+                   '<details class="er-porque"><summary>¿Por qué? Explícalo antes de abrir</summary><div>%s</div></details></li>'
+                   % (k, p['titulo'], p['hace'], p['porque']))
+    izq = ['<div class="caja neutra er-enun">%s</div>' % a['enunciado']]
+    if a.get('figura'): izq.append('<figure class="svgbox" style="margin:0">%s</figure>' % a['figura'])
+    if a.get('cierre', True): izq.append(antes_de_seguir().replace('class="er-cierre"', 'class="er-cierre frag"'))
+    rej = a.get('columnas', 'minmax(0,0.85fr) minmax(0,1.15fr)')
+    etiqueta = 'Ejemplo resuelto: ' + re.sub(r'<[^>]+>', '', a.get('etiqueta', a['titulo']))
+    cuerpo = ('<div class="g2-60" style="grid-template-columns:%s">\n    <div class="pila">%s</div>\n'
+              '    <ol class="er-pasos">\n      %s\n    </ol>\n  </div>') % (rej, ''.join(izq), '\n      '.join(lis))
+    return ('<section class="diapositiva compacta er-slide" data-seccion="{s}" id="{i}" data-label="{e}" data-speaker-notes="{n}">\n'
+            '  <p class="ceja">{ceja} · Ejemplo resuelto</p>\n  <h2 class="titulo">{t}</h2>\n  {cuerpo}\n</section>\n').format(
+        s=at(a['seccion']), i=a['id'], e=at(etiqueta), n=at(a.get('notas', '')), ceja=a['ceja'], t=a['titulo'], cuerpo=cuerpo)
+
+
 def seccion(a):
     t = a['tipo']
+    if t == 'ejemplo': return ejemplo(a)
     if t not in NOMBRE_TIPO: sys.exit('tipo desconocido: %s' % t)
     if t == 'captura' and not a.get('captura'): a['captura'] = {}
     if t == 'pares' and not a.get('preguntas'): sys.exit('%s: una actividad en parejas necesita preguntas' % a['id'])
