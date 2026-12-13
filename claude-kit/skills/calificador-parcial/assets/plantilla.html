@@ -117,7 +117,7 @@ kbd{font-family:var(--mono);font-size:.82em;border:1px solid var(--tinta2);borde
       <li><div><h3>Abra un chat nuevo de Claude</h3><p>Entre a <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai/new</a> con su cuenta, o abra la aplicación de Claude en el celular y empiece una conversación nueva.</p></div></li>
       <li><div><h3>Pegue el texto</h3><p>Haga clic en la caja del mensaje y pulse <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> en Mac). En el celular, mantenga presionada la caja y elija «Pegar». El texto queda como una tarjeta pequeña marcada «PASTED» o «Pegado»: así debe verse.</p></div></li>
       <li><div><h3>Adjunte las __NPAL__ fotos</h3><p>Pulse el botón <kbd>+</kbd> junto a la caja y elija «Upload or add files» («Subir archivos»). Seleccione las fotos de las páginas __LISTAPAG__. También puede arrastrarlas a la caja.</p></div></li>
-      <li><div><h3>Envíe y siga preguntando</h3><p>Pulse la flecha de enviar. Claude le dirá, problema por problema, qué hizo bien, qué debe revisar y una pista para corregirlo, con una nota orientativa. Haga sus preguntas en esa misma conversación: en un chat nuevo Claude ya no tendrá su examen.</p></div></li>
+      <li><div><h3>Envíe y corrija con Claude</h3><p>Pulse la flecha de enviar. Claude le dirá, problema por problema, qué hizo bien, qué debe revisar y una pista, con una nota orientativa, y al final le hará una pregunta sobre su primer error para que corrijan juntos el examen. Responda y siga en esa misma conversación: en un chat nuevo Claude ya no tendrá su examen.</p></div></li>
     </ol>
     <p class="aviso">La nota que estime Claude es orientativa: la nota oficial la asigna el profesor. Si una corrección no le convence, coméntela en clase o en la asesoría.</p>
     <details><summary>Ver el texto que se copia</summary><textarea id="textoprompt" readonly rows="12" aria-label="Instrucciones para Claude"></textarea></details>
@@ -538,6 +538,7 @@ ${estado.calificado ? `Análisis del examen del estudiante (puntos estimados, lo
 Reglas:
 - Responda en español de Colombia, de usted, en 150 palabras o menos.
 - Ayude a entender la física: prefiera guiar con preguntas y pasos antes que dar la respuesta completa, salvo que el estudiante ya la haya intentado.
+- Si el examen ya fue analizado, invite a corregirlo juntos en orden, empezando por el primer error, con una pregunta concreta. Cuando el estudiante proponga una corrección, revísela sin resolverla por él, sea flexible con la redacción y désela por buena si la solución queda completa y sin errores (unidades en el resultado final, datos en el SI, aritmética, signos); luego pase al siguiente error.
 - Use «ley de la fuerza» (F = Δp/Δt) y «acción y reacción»; nunca diga «segunda ley» ni «tercera ley». La energía potencial se escribe U.
 - No use Markdown (ni **, ni #, ni listas con viñetas): solo párrafos cortos.
 ${ESTANDAR_LATEX}
@@ -595,8 +596,9 @@ Por favor:
 1. Para cada problema, dígame qué hice bien, qué debo revisar y una pista para corregirlo por mi cuenta, sin darme de una vez la solución completa de lo que tuve mal.
 2. Estime mi puntaje con la rúbrica de abajo (__TOTAL__ puntos en total) y la nota en la escala de 0,0 a __ESCALA__, aclarando que es orientativa: la nota oficial la asigna el profesor. No exija unidades en los cálculos intermedios: solo en la respuesta final de cada apartado.
 3. Al revisar, fíjese en particular en dos cosas: si pasé los datos con prefijo al SI antes de sustituir (μC a C, cm a m, nm a m), y si mis justificaciones tienen principio, condición y conclusión. Si falta una pieza, dígame cuál.
-4. Hoja de corrección: al final, haga una tabla con las columnas «Apartado», «Puntos perdidos», «Tipo de error» (uno de: ${TIPOS_ERROR.join(", ")}) y «Qué haré distinto», con una fila por cada apartado en que perdí puntos. Deje vacía la columna «Qué haré distinto» y no escriba la corrección por mí: la escribo yo. Cuando le muestre mi corrección de un apartado, revísela sin resolverla por mí y, si está bien, propóngame un problema parecido para resolverlo sin ayuda.
-5. Después quede disponible para mis preguntas sobre el examen: guíeme con preguntas y pasos, y pídame que intente cada paso antes de mostrarlo.
+4. Hoja de corrección: al final, haga una tabla con las columnas «Apartado», «Puntos perdidos», «Tipo de error» (uno de: ${TIPOS_ERROR.join(", ")}) y «Qué haré distinto», con una fila por cada apartado en que perdí puntos. Deje vacía la columna «Qué haré distinto» y no escriba la corrección por mí: la escribo yo.
+5. No cierre con una oferta genérica del tipo «quedo disponible para sus preguntas». Termine invitándome a resolver juntos el examen, en orden, empezando por mi primer error: dígame en una frase cuál fue y hágame una pregunta concreta sobre él para que yo proponga la corrección (por ejemplo, qué dato quedó en el lugar equivocado al sustituir, qué falta convertir al SI o qué hago con un resultado que no es entero). Luego sigamos así, apartado por apartado: yo escribo mi corrección, en texto o con una foto; usted la revisa sin resolverla por mí, me señala con otra pregunta lo que todavía falte y, cuando el problema quede bien, me dice cómo cambiaría su puntaje orientativo (antes y después) y pasa al siguiente error. Si le corrijo la lectura de algo que escribí, acéptela y siga.
+6. En esa corrección conversada sea flexible con la redacción: no exija frases exactas ni la explicación perfecta. Dé por buena mi corrección cuando la solución quede completa y sin errores: unidades en el resultado final, datos convertidos al SI, aritmética, signos y un redondeo con sentido. Al terminar, muéstreme una tabla con el puntaje de cada problema antes y después de las correcciones, aclarando que la nota que cuenta es la del examen entregado y que la asigna el profesor, y propóngame un problema parecido para resolverlo sin ayuda.
 
 Si estas instrucciones se usan en Gemini, evalúe además con estas reglas de rigor académico, como un profesor universitario exigente, sin indulgencia ni validaciones condescendientes:
 - Rigor y fundamentación: no dé por correcta una respuesta basada solo en explicaciones intuitivas o cualitativas cuando el apartado pide un planteamiento, una derivación o un cálculo. Si la conclusión es correcta pero la justificación no tiene sustento físico o matemático, reste puntos significativos.
@@ -609,6 +611,7 @@ Si estas instrucciones se usan en Gemini, evalúe además con estas reglas de ri
   2. Tabla de calificación con las columnas «Apartado», «Puntaje máximo», «Puntaje obtenido» y «Descuentos y justificación», una fila por apartado de la rúbrica y una última fila TOTAL con ${PARTES.reduce((s, x) => s + x.max, 0)} puntos máximos, los puntos obtenidos y la nota en la escala de 0,0 a ${fmt(EXAMEN.escala_max)}.
   3. Pistas de mejora para que yo corrija los errores por mi cuenta.
   4. La hoja de corrección del punto 4, con la columna «Qué haré distinto» vacía.
+  5. La invitación del punto 5 a corregir juntos el examen, con la pregunta sobre mi primer error. El rigor de estas reglas vale para calificar el examen entregado; en la corrección conversada aplique la flexibilidad del punto 6.
 
 Use «ley de la fuerza» (F = Δp/Δt) y «acción y reacción», nunca «segunda ley» ni «tercera ley», y escriba la energía potencial como U. Respóndame en español de Colombia.
 
