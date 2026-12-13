@@ -20,6 +20,9 @@ def error(msg):
     sys.exit("ERROR: " + msg)
 
 
+TIPOS_APARTADO = ["planteamiento", "calculo", "cálculo", "justificacion", "justificación", "cierre"]
+
+
 def validar(ex):
     for k in ["curso", "institucion", "examen", "tema", "paginas", "distribucion", "problemas"]:
         if k not in ex:
@@ -49,6 +52,22 @@ def validar(ex):
             ids.add(x["id"])
             if not (isinstance(x["max"], (int, float)) and x["max"] > 0):
                 error(f"máximo inválido en {x['id']}")
+            if "tipo" in x and x["tipo"] not in TIPOS_APARTADO:
+                error(f"«tipo» de {x['id']} debe ser uno de: {', '.join(TIPOS_APARTADO)} (ficha G09)")
+        if "acumulativo" in p and not isinstance(p["acumulativo"], bool):
+            error(f"«acumulativo» del problema {p['n']} debe ser true o false (ficha G02)")
+        if "gemelo" in p and not (isinstance(p["gemelo"], str) and p["gemelo"].strip()):
+            error(f"«gemelo» del problema {p['n']} debe ser el enunciado del problema gemelo (ficha G08)")
+    if "fase2" in ex:
+        f2 = ex["fase2"]
+        if not isinstance(f2, dict) or not f2.get("problemas"):
+            error("«fase2» debe ser {\"problemas\": [1, 3], \"peso\": 0.15} (ficha G07)")
+        for n in f2["problemas"]:
+            if n not in ns:
+                error(f"«fase2» nombra el problema {n}, que no existe")
+        peso = f2.get("peso", 0.15)
+        if not (isinstance(peso, (int, float)) and 0 < peso < 1):
+            error("«fase2.peso» debe estar entre 0 y 1")
     return ex
 
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Verifica un calificador generado: abre los modos profesor y estudiante con
 Playwright, revisa errores de JavaScript, que KaTeX renderice y que las
-instrucciones para Claude incluyan todos los problemas.
+instrucciones para Claude incluyan todos los problemas y las
+reglas del tutor con salvaguardas (ficha G08).
 
 Uso: python3 verificar.py calificador.html [carpeta_capturas]
 """
@@ -35,6 +36,7 @@ with sync_playwright() as p:
             katex: d.querySelectorAll('.katex').length > 0,
             todos_en_chat: PROBLEMAS.every(p => chat.includes('PROBLEMA ' + p.n + ' ')),
             todos_en_calificacion: PARTES.every(x => calif.includes('"' + x.id + '"')),
+            reglas_tutor: ['en escalera', 'dame la respuesta', 'gemelo', 'tipos de error'].every(s => reglasChat().includes(s) && chat.includes(s)) && reglasChat().includes('qué intentó') && chat.includes('qué intenté'),
             desborda: document.documentElement.scrollWidth > innerWidth + 1};
         }""")
         r["errores"] = errs
@@ -44,5 +46,5 @@ with sync_playwright() as p:
     b.close()
 print(json.dumps(res, ensure_ascii=False, indent=1))
 print("capturas en", caps)
-ok = all(not r["errores"] and r["katex"] and r["todos_en_chat"] and r["todos_en_calificacion"] and not r["desborda"] for r in res.values())
+ok = all(not r["errores"] and r["katex"] and r["todos_en_chat"] and r["todos_en_calificacion"] and r["reglas_tutor"] and not r["desborda"] for r in res.values())
 sys.exit(0 if ok else 1)

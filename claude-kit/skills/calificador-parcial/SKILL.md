@@ -107,6 +107,11 @@ Reglas del JSON:
 - **Identificadores:** `id` es único y corto, con la forma `<n>-<parte>`: `3-a`, `6-II`.
 - **Criterio del apartado:** `txt` dice qué se espera para dar el puntaje completo, incluido el valor numérico si lo hay.
 - **Enunciado:** `enunciado` lleva todo lo que se preguntó. Si hay figura, describe en palabras los datos que trae: alturas, puntos, ángulos. El asistente no verá la figura.
+- **Campos opcionales de las fichas aprobadas:**
+  - `"tipo"` en un apartado: `"planteamiento"`, `"cálculo"`, `"justificación"` o `"cierre"` (ficha G09). El modo profesor lo usa como criterio y el modo estudiante muestra el puntaje por tipo de apartado.
+  - `"acumulativo": true` en un problema de temas de capítulos anteriores (ficha G02): se marca en la rúbrica y en las instrucciones.
+  - `"gemelo"` en un problema: el enunciado, escrito por el profesor, de un problema gemelo para resolver sin ayuda al final de la corrección (ficha G08). Sin gemelo, el asistente no inventa uno.
+  - `"fase2": {"problemas": [1, 3], "peso": 0.15}` en el examen (ficha G07): el modo profesor muestra la casilla de la nota de la fase en grupo y la nota final es la mayor entre la individual y $(1-\mathrm{peso})$ individual + peso grupal.
 - **Texto plano:** escribe `enunciado` y `solucion` en texto plano con Unicode (√, ×10^24, Δp, ≈), no en LaTeX. Usa coma decimal (`9,8`) y las convenciones del curso: «ley de la fuerza», «acción y reacción», energía potencial `U`. Las instrucciones de la página ya piden al asistente responder en LaTeX con los estándares del curso.
 
 ## 3. Construir y verificar
@@ -152,6 +157,11 @@ Si el usuario pide cambiar el comportamiento del calificador (textos de la guía
   - **E01 · Unidades SI:** el modo profesor nombra en el comentario el dato con prefijo que no se pasó al SI y su conversión; el estudiante pide que se revise.
   - **E02 · Justificación:** en los apartados que piden explicar, el comentario dice qué pieza falta (principio, condición o conclusión).
   - **G06 · Corrección de exámenes:** el modo profesor clasifica cada apartado sin puntaje completo en `"tipo"` (constante `TIPOS_ERROR`: concepto, planteamiento, unidades, aritmética, no terminó, no justificó, en blanco; `examen.json` puede reemplazarla con `"tipos_error"`), y el tipo aparece entre corchetes al final del comentario. Las instrucciones que copia el estudiante piden al final la **hoja de corrección** (apartado, puntos perdidos, tipo de error, «qué haré distinto» vacía), sin escribir la corrección por él, y revisar su corrección con un problema parecido. La versión impresa es `plantilla/hoja-correccion.tex`.
+  - **E03 · Unidad de la respuesta final:** el comentario dice si falta la unidad o no corresponde a la magnitud.
+  - **E04 · Interacciones:** se da crédito al planteamiento que identifica qué cuerpo hace la fuerza, sobre cuál y en qué dirección.
+  - **E05 · Entrega completa:** al calificar, la página avisa qué páginas no tienen foto; lo que no aparece vale 0 y Claude lo dice en el comentario.
+  - **E06 · Escala:** una respuesta completa usa la expresión simbólica y concluye el factor con una razón.
+  - **G02, G03, G07, G08 y G09:** los campos opcionales del JSON (arriba). G03 además da la mayor parte del apartado al planteamiento correcto. G08 son las cuatro reglas del tutor, en el chat de la página y en las instrucciones que copia el estudiante: preguntar qué intentó, pistas en escalera (y ante «dame la respuesta», la pista siguiente), el gemelo del profesor solo para verificar y un resumen final de los tipos de error. `verificar.py` comprueba que estén.
   Antes de cambiar estas reglas o añadir otra metodología, revisa su estado en el registro.
 - Las convenciones de lenguaje del curso están en `CLAUDE.md` de este repositorio y en `instructions.md` del repositorio de las lecciones (`restrepo/fundamentacion_en_fisica`).
 
