@@ -67,7 +67,7 @@ button.ghost{background:transparent;color:var(--bar)}
   <div style="grid-column:1/-1"><label for="src">Fuente: URL de la aplicación web de Apps Script (termina en /exec) o enlace de la hoja</label><input id="src" type="url" autocomplete="off" spellcheck="false"></div>
   <div><label for="tab">Pestaña (solo con el enlace de la hoja)</label><input id="tab" type="text" autocomplete="off" value="Form Responses 1"></div>
 </div>
-<p class="note">Con la URL de Apps Script la página recibe solo la hora y la respuesta de cada fila, sin cédulas ni nombres. Con el enlace directo de la hoja solo funciona si este navegador puede ver la hoja sin pedir inicio de sesión. La hoja se lee únicamente al pulsar Actualizar. Los ajustes se guardan en este navegador.</p>
+<p class="note">Con la URL de Apps Script la página recibe solo la hora y la respuesta de cada fila, sin cédulas ni nombres. Con el enlace directo de la hoja solo funciona si este navegador puede ver la hoja sin pedir inicio de sesión. La hoja se lee al abrir la página y cada vez que se pulsa Actualizar. Los ajustes se guardan en este navegador.</p>
 <h2 style="font-size:20px;margin:18px 0 6px">Código de Apps Script</h2>
 <p class="note">En la hoja: Extensiones, Apps Script. Pegue este código, guarde y use Implementar, Nueva implementación, Aplicación web. Copie la URL que termina en /exec y péguela arriba en Fuente.</p>
 <button id="cp" type="button" class="ghost">Copiar código</button>
@@ -100,11 +100,11 @@ function doGet(e) {
 </main>
 <script>
 {
-const DEF_SRC='';
+const DEF_SRC='https://script.google.com/macros/s/AKfycbwZDAjvQMz4g7fxXO7FnFDwa2Ux5tTWDHvNvo8qb0Vko7le94Z_5P2XCWY5k9k6Sk9DRA/exec';   // aplicación de Apps Script del curso; Ajustes puede reemplazarla
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('histlocal.'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('histlocal.'+k,v)}catch(e){}}};
 $('win').value=store.get('win','10');$('ref').value=store.get('ref','last');$('bins').value=store.get('bins','8');
-$('src').value=store.get('src',DEF_SRC);$('tab').value=store.get('tab','Form Responses 1');
+$('src').value=store.get('src',DEF_SRC)||DEF_SRC;$('tab').value=store.get('tab','Form Responses 1');
 
 let rows=[],readAt=null,busy=false,seq=0;
 const fmtT=ms=>new Date(ms).toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'numeric',minute:'2-digit',second:'2-digit'});
@@ -203,7 +203,8 @@ $('cp').onclick=async()=>{const t=$('gs');try{await navigator.clipboard.writeTex
 ['src','tab'].forEach(k=>$(k).addEventListener('change',()=>{store.set(k,$(k).value);rows=[];readAt=null;render()}));
 setInterval(()=>{if($('ref').value==='now'&&rows.length)render()},5000);
 render();
-if(!isScript($('src').value))msg('Para leer la hoja, conecte la aplicación de Apps Script en Ajustes; luego pulse Actualizar.');
+if(isScript($('src').value))refresh();
+else msg('Para leer la hoja, conecte la aplicación de Apps Script en Ajustes; luego pulse Actualizar.');
 }
 </script>
 </body>
