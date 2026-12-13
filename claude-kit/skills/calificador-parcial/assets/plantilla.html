@@ -247,7 +247,8 @@ const fmt = (x, d=1) => Number(x).toLocaleString("es-CO",{minimumFractionDigits:
 
 /* ---------- Ranuras de páginas ---------- */
 let ranuraActiva = 0;
-let MAXIMG = 20;   /* se ajusta al límite de imágenes por consulta de la cuenta */
+const MAXIMG = 16;   /* ranuras como máximo en la página */
+let MAXENVIO = 20;   /* imágenes por consulta; se ajusta al límite de la cuenta */
 const etiquetaPag = i => i < NP ? `Página ${i+1}` : `Hoja adicional ${i-NP+1}`;
 const cortaPag = i => i < NP ? `Pág. ${i+1}` : `Adic. ${i-NP+1}`;
 function quitarRanura(i){
@@ -308,10 +309,33 @@ function recibir(files, desde, agregar){
   estado.imgs = estado.imgs.filter((f, i) => i < NP || f);
   pintarRanuras();
 }
-function describirFotos(){
-  const fotos = estado.imgs.map((f, i) => f ? etiquetaPag(i).toLowerCase() : null).filter(Boolean);
+function describirFotos(desc){
+  if (!desc){ const ll = estado.imgs.map((f, i) => f ? etiquetaPag(i).toLowerCase() : null).filter(Boolean); desc = ll.length ? ll : Array.from({length: NP}, (_, i) => `página ${i+1}`); }
   const faltan = estado.imgs.slice(0, NP).map((f, i) => f ? null : `la página ${i+1}`).filter(Boolean);
-  return `Las ${fotos.length} imágenes son, en este orden: ${fotos.join(", ")} del examen resuelto a mano por un estudiante. El examen impreso tiene __NPAL__ páginas; las hojas adicionales son el respaldo de alguna hoja o continuaciones (el estudiante puede escribir «continúa en…»): úselas para completar la respuesta de cada apartado.` + (faltan.length ? ` No se subió la foto de ${faltan.join(" ni de ")}: lo que no aparezca en las imágenes vale 0, y dígalo en el comentario.` : "");
+  const lista = desc.map((d, k) => desc.length > 1 ? `imagen ${k+1}: ${d}` : d).join("; ");
+  return `Las ${desc.length} imágenes son, en este orden, ${lista}, del examen resuelto a mano por un estudiante. Cuando una imagen une varias hojas, van una al lado de la otra en el orden indicado. El examen impreso tiene __NPAL__ páginas; las hojas adicionales son el respaldo de alguna hoja o continuaciones (el estudiante puede escribir «continúa en…»): úselas para completar la respuesta de cada apartado.` + (faltan.length ? ` No se subió la foto de ${faltan.join(" ni de ")}: lo que no aparezca en las imágenes vale 0, y dígalo en el comentario.` : "");
+}
+/* Si hay más fotos que imágenes por consulta, une hojas consecutivas lado a lado en una sola imagen. */
+async function prepararImagenes(){
+  const ent = estado.imgs.map((f, i) => f ? {f, et: etiquetaPag(i).toLowerCase()} : null).filter(Boolean);
+  if (ent.length <= MAXENVIO) return {imgs: ent.map(e => e.f), desc: ent.map(e => e.et)};
+  const por = Math.ceil(ent.length / MAXENVIO), grupos = [];
+  for (let k = 0; k < ent.length; k += por) grupos.push(ent.slice(k, k + por));
+  const imgs = [], desc = [];
+  for (const g of grupos){
+    if (g.length === 1){ imgs.push(g[0].f); desc.push(g[0].et); continue; }
+    const bm = await Promise.all(g.map(e => createImageBitmap(e.f)));
+    const H = Math.min(1800, ...bm.map(b => b.height));
+    const W = bm.reduce((t, b) => t + Math.round(b.width * H / b.height), 0);
+    const esc = Math.min(1, 4800 / W);
+    const c = document.createElement("canvas"); c.width = Math.round(W * esc); c.height = Math.round(H * esc);
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    let x = 0;
+    bm.forEach(b => { const w = Math.round(b.width * H / b.height * esc); ctx.drawImage(b, x, 0, w, c.height); x += w; if (b.close) b.close(); });
+    imgs.push(await new Promise(r => c.toBlob(r, "image/jpeg", 0.85)));
+    desc.push(g.length === 2 ? `${g[0].et} (izquierda) y ${g[1].et} (derecha)` : "de izquierda a derecha, " + g.map(e => e.et).join(", "));
+  }
+  return {imgs, desc};
 }
 $("selector").onchange = e => { recibir([...e.target.files], ranuraActiva, ranuraActiva >= NP); e.target.value = ""; };
 $("selector").addEventListener("cancel", () => { estado.imgs = estado.imgs.filter((f, i) => i < NP || f); pintarRanuras(); });
@@ -382,14 +406,14 @@ function actualizarNota(){
 }
 
 /* ---------- Calificar con Claude ---------- */
-function prompt(){
+function prompt(desc){
   const rub = PROBLEMAS.map(p => `PROBLEMA ${p.n} (${p.titulo})
 Enunciado: ${p.enunciado}
 Solución de referencia: ${p.solucion}
 Apartados calificables:
 ${p.partes.map(x => `- id "${x.id}" (máximo ${x.max} puntos): ${x.txt}`).join("\n")}`).join("\n\n");
   return `Usted es profesor de física universitaria en Colombia y califica el ${EXAMEN.examen} de ${EXAMEN.curso} (${EXAMEN.tema}).
-${describirFotos()} Distribución del examen impreso: ${DISTRIB}. El estudiante puede haber escrito en otra parte de la hoja: busque la respuesta en todas las imágenes.
+${describirFotos(desc)} Distribución del examen impreso: ${DISTRIB}. El estudiante puede haber escrito en otra parte de la hoja: busque la respuesta en todas las imágenes.
 
 ${rub}
 
@@ -417,7 +441,8 @@ $("calificar").onclick = async () => {
   $("calificar").disabled = true; $("detener").hidden = false;
   const est = $("estado"); est.className = "estado"; const nf = estado.imgs.filter(Boolean).length; est.textContent = `Claude está leyendo ${nf === 1 ? "la foto" : `las ${nf} fotos`}. Suele tardar entre 30 segundos y 2 minutos…`;
   try {
-    const r = await sample.json(prompt(), {images: estado.imgs.filter(Boolean), modelTier: modo === "estudiante" ? "default" : "complex", signal: ctl.signal,
+    const envio = await prepararImagenes();
+    const r = await sample.json(prompt(envio.desc), {images: envio.imgs, modelTier: modo === "estudiante" ? "default" : "complex", signal: ctl.signal,
       onText: () => { est.textContent = "Claude está escribiendo la calificación…"; }});
     const lista = Array.isArray(r?.apartados) ? r.apartados : [];
     estado.puntos = {}; estado.comentarios = {}; estado.lectura = {};
@@ -684,7 +709,7 @@ pintarRanuras(); pintarRubrica(); pintarHist(); pintarRetro(); aplicarModo();
     const lim = await s.limits().catch(() => null);
     if (!lim?.images){ mostrar("enviar imágenes a Claude con esta cuenta (el chat de preguntas sí funciona)"); return; }
     if (lim.images.maxCount < NP){ mostrar(`enviar más de ${lim.images.maxCount} imágenes por consulta y se necesitan ${NP} (el chat de preguntas sí funciona)`); return; }
-    if (lim.images.maxCount) MAXIMG = Math.min(MAXIMG, lim.images.maxCount);
+    if (lim.images.maxCount) MAXENVIO = lim.images.maxCount;
     sample = s; document.body.dataset.claude = "si"; pintarRanuras();
   } catch { mostrar("consultar a Claude"); }
 })();
