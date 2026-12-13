@@ -21,6 +21,8 @@ El sitio está publicado con GitHub Pages en
 
 📘 **Guía de estudio:** [Cómo estudiar este curso](https://restrepo.github.io/fundamentacion_en_fisica/guia-de-estudio.html) (`guia-de-estudio.html`), una página con los hábitos que funcionan y lo que pide el examen.
 
+📊 **Histograma de respuestas en clase:** [histograma-respuestas.html](https://restrepo.github.io/fundamentacion_en_fisica/histograma-respuestas.html) lee las respuestas de un formulario de Google al pulsar Actualizar y grafica la última respuesta de cada estudiante en los últimos minutos. Se conecta a la hoja con una aplicación web de Apps Script cuyo código está en la propia página (Ajustes); esa aplicación devuelve solo la hora y la respuesta, sin identificaciones.
+
 Cada lección es **un único archivo HTML autocontenido** (MathJax y estilos en
 línea): también funciona descargado y abierto sin conexión.
 
@@ -135,6 +137,7 @@ cuestionario, cuatro problemas con respuesta numérica, pista y solución comple
 
 ```
 index.html                          página de inicio (GitHub Pages)
+histograma-respuestas.html          histograma de las respuestas de un formulario (Apps Script)
 .nojekyll                           publica los archivos tal cual, sin Jekyll
 lecciones/
   capitulo-0-estructura-de-la-materia.html

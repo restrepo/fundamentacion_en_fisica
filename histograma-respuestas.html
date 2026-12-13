@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histograma de respuestas · Fundamentación en Física</title>
+<meta name="description" content="Histograma de las respuestas de un formulario de clase, leído de una hoja de Google Sheets cuando se pulsa Actualizar. Muestra cuántos estudiantes eligieron cada respuesta en los últimos minutos, contando solo la última respuesta de cada identificación. Sirve para proyectar en clase como un sondeo o votación en tiempo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F6,#171614);--ink:light-dark(#1B1A18,#F2F0EA);--mut:light-dark(#57524C,#B3ADA2);--line:light-dark(#D6D1C6,#3A3632);--bar:light-dark(#1D4ED8,#7FA2F5);--hot:light-dark(#C2410C,#FB923C);--panel:light-dark(#F2F0EA,#211F1C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline;margin-bottom:12px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1}
+.big small{font-size:18px;font-weight:400;color:var(--mut);margin-inline-start:8px}
+.meta{color:var(--mut);font-size:15px}
+#chart{position:relative;height:min(58vh,520px);min-height:280px;display:flex;align-items:flex-end;gap:clamp(6px,2vw,24px);border-bottom:2px solid var(--ink);padding:36px 4px 0}
+.col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:100%;max-width:180px;background:var(--bar);border-radius:3px 3px 0 0;transition:height .5s ease;min-height:2px}
+.col.top1 .bar{background:var(--hot)}
+.n{font-weight:700;font-size:clamp(18px,2.6vw,30px);line-height:1.1;margin-bottom:6px;text-align:center;white-space:nowrap}
+.n span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.labels{display:flex;gap:clamp(6px,2vw,24px);padding:8px 4px 0}
+.labels div{flex:1 1 0;text-align:center;font-weight:600;font-size:clamp(15px,2.2vw,26px)}
+.axis{color:var(--mut);text-align:center;margin-top:4px;font-size:15px}
+#empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:20px;padding:20px}
+#msg{display:none;margin:16px 0;padding:12px 14px;border-inline-start:4px solid var(--hot);background:var(--panel)}
+#msg button{margin-top:8px}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:10px}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select{display:block;width:100%;font:16px Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}
+button{font:600 16px Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--bar);background:var(--bar);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--bar)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0 0 10px"><a href="index.html" style="color:var(--bar)">← Fundamentación en Física</a></p>
+<h1 id="ttl">Respuestas de los últimos 10 minutos</h1>
+<p class="sub" id="sub">Una respuesta por estudiante: la última que envió dentro de la ventana.</p>
+<div class="top">
+  <div class="big" id="cnt">–<small>estudiantes</small></div>
+  <div class="meta"><div id="last">Pulse Actualizar para leer la hoja.</div><div id="upd"></div></div>
+  <button id="now" type="button">Actualizar</button>
+</div>
+<div id="msg" role="status"><div id="msgt"></div></div>
+<div id="chart"><div id="empty">Sin respuestas en la ventana.</div></div>
+<div class="labels" id="labels"></div>
+<div class="axis">Respuesta</div>
+
+<details id="aj">
+<summary>Ajustes y conexión con la hoja</summary>
+<div class="ctl">
+  <div><label for="win">Ventana (minutos)</label><input id="win" type="number" min="1" max="1440" step="1" value="10"></div>
+  <div><label for="ref">Contar los minutos hasta</label><select id="ref"><option value="last">la última respuesta registrada</option><option value="now">la hora actual</option></select></div>
+  <div><label for="bins">Barras si las respuestas no son enteras</label><input id="bins" type="number" min="2" max="40" step="1" value="8"></div>
+  <div style="grid-column:1/-1"><label for="src">Fuente: URL de la aplicación web de Apps Script (termina en /exec) o enlace de la hoja</label><input id="src" type="url" autocomplete="off" spellcheck="false"></div>
+  <div><label for="tab">Pestaña (solo con el enlace de la hoja)</label><input id="tab" type="text" autocomplete="off" value="Form Responses 1"></div>
+</div>
+<p class="note">Con la URL de Apps Script la página recibe solo la hora y la respuesta de cada fila, sin cédulas ni nombres. Con el enlace directo de la hoja solo funciona si este navegador puede ver la hoja sin pedir inicio de sesión. La hoja se lee únicamente al pulsar Actualizar. Los ajustes se guardan en este navegador.</p>
+<h2 style="font-size:20px;margin:18px 0 6px">Código de Apps Script</h2>
+<p class="note">En la hoja: Extensiones, Apps Script. Pegue este código, guarde y use Implementar, Nueva implementación, Aplicación web. Copie la URL que termina en /exec y péguela arriba en Fuente.</p>
+<button id="cp" type="button" class="ghost">Copiar código</button>
+<textarea id="gs" readonly rows="14" style="display:block;width:100%;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)">// Pegue este código en la hoja de respuestas: Extensiones &gt; Apps Script
+// (debe crearse desde la propia hoja para que lea esa hoja).
+// Devuelve solo la hora y la respuesta de cada fila, con un número anónimo
+// por identificación para descartar repetidos. No devuelve cédulas ni nombres.
+var PESTANA = &#x27;Form Responses 1&#x27;;
+
+function doGet(e) {
+  var cb = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.callback) || &#x27;&#x27;;
+  if (!/^[A-Za-z_$][\w$]*$/.test(cb)) cb = &#x27;&#x27;;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(PESTANA) || ss.getSheets()[0];
+  var vals = sh.getDataRange().getValues();
+  var anon = {}, n = 0, filas = [];
+  for (var i = 1; i &lt; vals.length; i++) {
+    var t = vals[i][0], id = String(vals[i][1]).trim().toLowerCase().replace(/\s+/g, &#x27;&#x27;), r = vals[i][2];
+    if (!(t instanceof Date) || id === &#x27;&#x27; || r === &#x27;&#x27; || r === null) continue;
+    if (!anon[id]) anon[id] = ++n;
+    filas.push([t.getTime(), anon[id], r]);
+  }
+  var json = JSON.stringify({ filas: filas, leido: Date.now() });
+  var out = cb ? cb + &#x27;(&#x27; + json + &#x27;);&#x27; : json;
+  return ContentService.createTextOutput(out)
+    .setMimeType(cb ? ContentService.MimeType.JAVASCRIPT : ContentService.MimeType.JSON);
+}
+</textarea>
+</details>
+</main>
+<script>
+{
+const DEF_SRC='';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('histlocal.'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('histlocal.'+k,v)}catch(e){}}};
+$('win').value=store.get('win','10');$('ref').value=store.get('ref','last');$('bins').value=store.get('bins','8');
+$('src').value=store.get('src',DEF_SRC);$('tab').value=store.get('tab','Form Responses 1');
+
+let rows=[],readAt=null,busy=false,seq=0;
+const fmtT=ms=>new Date(ms).toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'numeric',minute:'2-digit',second:'2-digit'});
+const fmtD=ms=>new Date(ms).toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short'});
+function parseNum(v){if(typeof v==='number')return v;const t=String(v??'').trim().replace(',','.');if(!/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(t))return NaN;return parseFloat(t)}
+function gvizDate(v){const m=String(v).match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?/);if(!m)return NaN;return Date.UTC(+m[1],+m[2],+m[3],(+(m[4]||0))+5,+(m[5]||0),+(m[6]||0))}
+function sheetId(v){const m=String(v).match(/\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})/);return m?m[1]:null}
+function isScript(v){return /^https:\/\/script\.google(usercontent)?\.com\//.test(String(v).trim())}
+
+function msg(t){const m=$('msg');if(!t){m.style.display='none';return}m.style.display='block';$('msgt').textContent=t}
+
+function jsonp(url,timeout){
+  return new Promise((ok,ko)=>{
+    const name='__hcb'+(++seq)+'_'+Date.now();const sc=document.createElement('script');
+    let done=false;const end=()=>{done=true;try{delete window[name]}catch(e){window[name]=undefined}sc.remove();clearTimeout(tm)};
+    window[name]=d=>{if(done)return;end();ok(d)};
+    const tm=setTimeout(()=>{if(done)return;end();ko(new Error('timeout'))},timeout);
+    sc.onerror=()=>{if(done)return;end();ko(new Error('load'))};
+    sc.src=url.replace('{cb}',name);document.head.appendChild(sc);
+  });
+}
+
+async function read(){
+  const src=$('src').value.trim();
+  if(isScript(src)){
+    const u=src.split('#')[0];const d=await jsonp(u+(u.includes('?')?'&':'?')+'callback={cb}&t='+Date.now(),25000);
+    if(!d||!Array.isArray(d.filas))throw new Error('format');
+    return d.filas.map(f=>({t:+f[0],id:'a'+f[1],x:parseNum(f[2])}));
+  }
+  const id=sheetId(src);if(!id)throw new Error('src');
+  const tab=$('tab').value.trim()||'Form Responses 1';
+  const u='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:json;responseHandler:{cb}&headers=1&sheet='+encodeURIComponent(tab)+'&t='+Date.now();
+  const d=await jsonp(u,25000);
+  if(!d||d.status==='error'||!d.table)throw new Error('gviz');
+  return d.table.rows.map((r,i)=>{const c=r.c||[];const t=c[0]?(typeof c[0].v==='string'&&c[0].v.startsWith('Date(')?gvizDate(c[0].v):NaN):NaN;
+    const idv=c[1]&&c[1].v!=null?String(c[1].v):(c[1]&&c[1].f?c[1].f:'');
+    return {t,id:idv?idv.trim().toLowerCase().replace(/\s+/g,''):'sin-id-'+i,x:c[2]?parseNum(c[2].v):NaN}});
+}
+
+async function refresh(){
+  if(busy)return;busy=true;const b=$('now');b.disabled=true;b.textContent='Leyendo…';
+  try{
+    const r=await read();rows=r.filter(o=>isFinite(o.t)&&isFinite(o.x)).sort((a,b)=>a.t-b.t);readAt=Date.now();msg(null);render();
+  }catch(e){
+    const src=$('src').value.trim();
+    if(e.message==='src')msg('La fuente no es válida. Pegue en Ajustes la URL de Apps Script que termina en /exec, o el enlace de la hoja.');
+    else if(isScript(src))msg('No se pudo leer la aplicación de Apps Script. Revise que la URL termine en /exec y que la implementación permita el acceso a quien abre esta página. Se mantiene lo último leído.');
+    else msg('No se pudo leer la hoja directamente: este navegador no tiene acceso a ella sin iniciar sesión. Use la URL de Apps Script (vea Ajustes). Se mantiene lo último leído.');
+  }finally{busy=false;b.disabled=false;b.textContent='Actualizar'}
+}
+function render(){
+  const W=Math.max(1,+$('win').value||10)*6e4;
+  $('ttl').textContent='Respuestas de los últimos '+(W/6e4)+' minutos';
+  const chart=$('chart'),labels=$('labels');
+  chart.querySelectorAll('.col').forEach(e=>e.remove());labels.textContent='';
+  if(readAt)$('upd').textContent='Hoja leída a las '+fmtT(readAt);
+  if(!rows.length){$('cnt').firstChild.textContent='0';$('last').textContent=readAt?'La hoja no tiene respuestas.':'Pulse Actualizar para leer la hoja.';$('empty').style.display='flex';return}
+  const lastT=rows[rows.length-1].t;
+  const end=$('ref').value==='now'?Date.now():lastT, start=end-W;
+  $('last').textContent='Última respuesta: '+fmtD(lastT)+', '+fmtT(lastT)+' · ventana '+fmtT(start)+' a '+fmtT(end);
+  const latest=new Map();
+  for(const r of rows){if(r.t>start&&r.t<=end)latest.set(r.id,r)}
+  const xs=[...latest.values()].map(r=>r.x);
+  $('cnt').firstChild.textContent=String(xs.length);
+  $('sub').textContent='Una respuesta por estudiante: la última que envió dentro de la ventana.';
+  if(!xs.length){$('empty').style.display='flex';return}
+  $('empty').style.display='none';
+  let cats=[];
+  const mn=Math.min(...xs),mx=Math.max(...xs);
+  const ints=xs.every(x=>Number.isInteger(x));
+  if(ints&&mx-mn<=12){
+    const lo=Math.min(mn,ints&&mn>=1&&mx<=4?1:mn),hi=Math.max(mx,ints&&mn>=1&&mx<=4?4:mx);
+    for(let v=lo;v<=hi;v++)cats.push({lab:String(v),n:xs.filter(x=>x===v).length});
+  }else if(new Set(xs).size<=8){
+    [...new Set(xs)].sort((a,b)=>a-b).forEach(v=>cats.push({lab:v.toLocaleString('es-CO'),n:xs.filter(x=>x===v).length}));
+  }else{
+    const k=Math.min(40,Math.max(2,+$('bins').value||8)),w=(mx-mn)/k||1;
+    const f=v=>v.toLocaleString('es-CO',{maximumSignificantDigits:3});
+    for(let i=0;i<k;i++){const a=mn+i*w,b=a+w;cats.push({lab:f(a)+'–'+f(b),n:xs.filter(x=>x>=a&&(i===k-1?x<=b:x<b)).length})}
+  }
+  const top=Math.max(...cats.map(c=>c.n));
+  for(const c of cats){
+    const col=document.createElement('div');col.className='col'+(c.n===top&&top>0?' top1':'');
+    const n=document.createElement('div');n.className='n';n.textContent=String(c.n);
+    const p=document.createElement('span');p.textContent=Math.round(100*c.n/xs.length)+'%';n.appendChild(p);
+    const bar=document.createElement('div');bar.className='bar';bar.style.height=(top?78*c.n/top:0)+'%';
+    col.append(n,bar);chart.appendChild(col);
+    const l=document.createElement('div');l.textContent=c.lab;labels.appendChild(l);
+  }
+}
+
+
+$('now').onclick=refresh;
+$('cp').onclick=async()=>{const t=$('gs');try{await navigator.clipboard.writeText(t.value);$('cp').textContent='Código copiado'}catch(e){t.focus();t.select();$('cp').textContent='Selecciónelo y cópielo'}};
+['win','ref','bins'].forEach(k=>$(k).addEventListener('input',()=>{store.set(k,$(k).value);render()}));
+['src','tab'].forEach(k=>$(k).addEventListener('change',()=>{store.set(k,$(k).value);rows=[];readAt=null;render()}));
+setInterval(()=>{if($('ref').value==='now'&&rows.length)render()},5000);
+render();
+if(!isScript($('src').value))msg('Para leer la hoja, conecte la aplicación de Apps Script en Ajustes; luego pulse Actualizar.');
+}
+</script>
+</body>
+</html>
