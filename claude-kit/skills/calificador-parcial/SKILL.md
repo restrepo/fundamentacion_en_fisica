@@ -110,7 +110,7 @@ Reglas del JSON:
 - **Campos opcionales de las fichas aprobadas:**
   - `"tipo"` en un apartado: `"planteamiento"`, `"cálculo"`, `"justificación"` o `"cierre"` (ficha G09). El modo profesor lo usa como criterio y el modo estudiante muestra el puntaje por tipo de apartado.
   - `"acumulativo": true` en un problema de temas de capítulos anteriores (ficha G02): se marca en la rúbrica y en las instrucciones.
-  - `"gemelo"` en un problema: el enunciado, escrito por el profesor, de un problema gemelo para resolver sin ayuda al final de la corrección (ficha G08). Sin gemelo, el asistente no inventa uno.
+  - `"gemelo"` en un problema: el enunciado (texto, o `{"enunciado": …, "respuesta": …}` para que el asistente solo verifique), escrito por el profesor, de un problema gemelo para resolver sin ayuda al final de la corrección (ficha G08). Sin gemelo, el asistente no inventa uno.
   - `"fase2": {"problemas": [1, 3], "peso": 0.15}` en el examen (ficha G07): el modo profesor muestra la casilla de la nota de la fase en grupo y la nota final es la mayor entre la individual y $(1-\mathrm{peso})$ individual + peso grupal.
 - **Texto plano:** escribe `enunciado` y `solucion` en texto plano con Unicode (√, ×10^24, Δp, ≈), no en LaTeX. Usa coma decimal (`9,8`) y las convenciones del curso: «ley de la fuerza», «acción y reacción», energía potencial `U`. Las instrucciones de la página ya piden al asistente responder en LaTeX con los estándares del curso.
 

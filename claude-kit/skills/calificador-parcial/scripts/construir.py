@@ -56,8 +56,10 @@ def validar(ex):
                 error(f"«tipo» de {x['id']} debe ser uno de: {', '.join(TIPOS_APARTADO)} (ficha G09)")
         if "acumulativo" in p and not isinstance(p["acumulativo"], bool):
             error(f"«acumulativo» del problema {p['n']} debe ser true o false (ficha G02)")
-        if "gemelo" in p and not (isinstance(p["gemelo"], str) and p["gemelo"].strip()):
-            error(f"«gemelo» del problema {p['n']} debe ser el enunciado del problema gemelo (ficha G08)")
+        g = p.get("gemelo")
+        if "gemelo" in p and not ((isinstance(g, str) and g.strip())
+                                  or (isinstance(g, dict) and str(g.get("enunciado", "")).strip())):
+            error(f"«gemelo» del problema {p['n']} debe ser el enunciado del gemelo o {{\"enunciado\": …, \"respuesta\": …}} (ficha G08)")
     if "fase2" in ex:
         f2 = ex["fase2"]
         if not isinstance(f2, dict) or not f2.get("problemas"):

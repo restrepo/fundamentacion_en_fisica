@@ -242,6 +242,8 @@ DELIMITADORES SI RESPONDE EN CHATGPT:
 const TIPOS_ERROR = EXAMEN.tipos_error || ["concepto", "planteamiento", "unidades", "aritmética", "no terminó", "no justificó", "en blanco"];
 // Fase en grupo (ficha G07): examen.json puede traer "fase2": {"problemas":[1,3], "peso":0.15}.
 const FASE2 = EXAMEN.fase2 || null;
+// Problema gemelo del profesor (ficha G08): texto, o {"enunciado": …, "respuesta": …}.
+const textoGemelo = g => typeof g === "string" ? g : `${g.enunciado}${g.respuesta ? ` (respuesta del profesor, solo para verificar: ${g.respuesta})` : ""}`;
 // Tipo de apartado (ficha G09): "planteamiento", "cálculo", "justificación" o "cierre", opcional en cada parte.
 const NOMBRE_TIPO = {planteamiento:"planteamiento", calculo:"cálculo", "cálculo":"cálculo", justificacion:"justificación", "justificación":"justificación", cierre:"cierre"};
 const PARTES = PROBLEMAS.flatMap(p => p.partes.map(x => Object.assign(x, {problema:p.n})));
@@ -620,7 +622,7 @@ function reglasChat(){
   return `Usted es tutor del curso ${EXAMEN.curso} (${EXAMEN.institucion}) y ayuda a un estudiante a entender su ${EXAMEN.examen} de ${EXAMEN.tema}.
 
 Material del examen:
-${PROBLEMAS.map(p => `PROBLEMA ${p.n} (${p.titulo}): ${p.enunciado}\nSolución de referencia: ${p.solucion}` + (p.gemelo ? `\nProblema gemelo escrito por el profesor: ${p.gemelo}` : "")).join("\n\n")}
+${PROBLEMAS.map(p => `PROBLEMA ${p.n} (${p.titulo}): ${p.enunciado}\nSolución de referencia: ${p.solucion}` + (p.gemelo ? `\nProblema gemelo escrito por el profesor: ${textoGemelo(p.gemelo)}` : "")).join("\n\n")}
 
 ${estado.calificado ? `Análisis del examen del estudiante (puntos estimados, lo que escribió y comentarios):\n${JSON.stringify({puntos: estado.puntos, lectura: estado.lectura, comentarios: estado.comentarios, retro: estado.retro})}` : "El estudiante todavía no ha subido su examen: responda sobre los problemas y su solución en general."}
 
@@ -712,7 +714,7 @@ Use «ley de la fuerza» (F = Δp/Δt) y «acción y reacción», nunca «segund
 
 ${ESTANDAR_LATEX}
 
-${PROBLEMAS.map(p => `PROBLEMA ${p.n} (${p.titulo})\nEnunciado: ${p.enunciado}\nSolución de referencia: ${p.solucion}\nRúbrica: ${p.partes.map(x => `${x.txt} (${x.max} puntos)`).join("; ")}` + (p.gemelo ? `\nProblema gemelo del profesor (para resolver sin ayuda al final): ${p.gemelo}` : "")).join("\n\n")}`;
+${PROBLEMAS.map(p => `PROBLEMA ${p.n} (${p.titulo})\nEnunciado: ${p.enunciado}\nSolución de referencia: ${p.solucion}\nRúbrica: ${p.partes.map(x => `${x.txt} (${x.max} puntos)`).join("; ")}` + (p.gemelo ? `\nProblema gemelo del profesor (para resolver sin ayuda al final): ${textoGemelo(p.gemelo)}` : "")).join("\n\n")}`;
 }
 $("textoprompt").value = promptChat();
 $("copiarprompt").onclick = async () => {
