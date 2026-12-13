@@ -43,6 +43,9 @@ header p{margin:6px 0 0;color:var(--tinta2);max-width:68ch}
   border-radius:50%;width:28px;height:28px;font-size:1rem;line-height:1;cursor:pointer}
 .ranura .pie{position:absolute;left:0;right:0;bottom:0;background:var(--hoja);color:var(--tinta);font-family:var(--mono);font-size:.72rem;padding:3px 6px}
 .ranura.arrastre{border-color:var(--rojo);background:var(--hoja)}
+.ranura.extra:not(.llena){border-color:var(--azul)}
+.ranura.mas{border-style:dotted;color:var(--azul)}
+.ranura.mas .num{color:var(--azul)}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .campo{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}
 .campo input{font:inherit;padding:8px 10px;border:1px solid var(--cuadro);border-radius:4px;background:var(--papel);color:var(--tinta);width:100%}
@@ -105,7 +108,7 @@ kbd{font-family:var(--mono);font-size:.82em;border:1px solid var(--tinta2);borde
   <header>
     <span class="etiqueta">__ETIQUETA__</span>
     <h1 id="titulo">Calificador del __EXAMEN__</h1>
-    <p id="intro">Suba las __NPAL__ páginas del parcial resuelto por un estudiante. Claude lee las respuestas, las compara con la solución del examen y asigna puntos por apartado. Usted revisa cada puntaje y lo corrige si hace falta; la nota se recalcula sola en la escala de 0,0 a __ESCALA__.</p>
+    <p id="intro">Suba las __NPAL__ páginas del parcial resuelto por un estudiante y, si escribió en el respaldo o en hojas adicionales, agréguelas con «+ Agregar página». Claude lee las respuestas, las compara con la solución del examen y asigna puntos por apartado. Usted revisa cada puntaje y lo corrige si hace falta; la nota se recalcula sola en la escala de 0,0 a __ESCALA__.</p>
     <div class="modo" role="group" aria-label="Modo de uso"><button type="button" data-modo="profesor" aria-pressed="true">Profesor</button><button type="button" data-modo="estudiante" aria-pressed="false">Estudiante</button></div>
   </header>
 
@@ -116,7 +119,7 @@ kbd{font-family:var(--mono);font-size:.82em;border:1px solid var(--tinta2);borde
       <li><div><h3>Copie las instrucciones</h3><p>El botón copia un texto con los enunciados, las soluciones y la rúbrica del parcial, y le explica a Claude cómo revisar su examen.</p><div class="fila"><button class="primario" id="copiarprompt" type="button">Copiar instrucciones</button><span class="estado" id="estcopia" role="status" aria-live="polite"></span></div></div></li>
       <li><div><h3>Abra un chat nuevo de Claude</h3><p>Entre a <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai/new</a> con su cuenta, o abra la aplicación de Claude en el celular y empiece una conversación nueva.</p></div></li>
       <li><div><h3>Pegue el texto</h3><p>Haga clic en la caja del mensaje y pulse <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> en Mac). En el celular, mantenga presionada la caja y elija «Pegar». El texto queda como una tarjeta pequeña marcada «PASTED» o «Pegado»: así debe verse.</p></div></li>
-      <li><div><h3>Adjunte las __NPAL__ fotos</h3><p>Pulse el botón <kbd>+</kbd> junto a la caja y elija «Upload or add files» («Subir archivos»). Seleccione las fotos de las páginas __LISTAPAG__. También puede arrastrarlas a la caja.</p></div></li>
+      <li><div><h3>Adjunte las fotos</h3><p>Pulse el botón <kbd>+</kbd> junto a la caja y elija «Upload or add files» («Subir archivos»). Seleccione las fotos de las páginas __LISTAPAG__ y, si escribió en el respaldo o en hojas adicionales, también esas, al final. También puede arrastrarlas a la caja.</p></div></li>
       <li><div><h3>Envíe y corrija con Claude</h3><p>Pulse la flecha de enviar. Claude le dirá, problema por problema, qué hizo bien, qué debe revisar y una pista, con una nota orientativa, y al final le hará una pregunta sobre su primer error para que corrijan juntos el examen. Responda y siga en esa misma conversación: en un chat nuevo Claude ya no tendrá su examen.</p></div></li>
     </ol>
     <p class="aviso">La nota que estime Claude es orientativa: la nota oficial la asigna el profesor. Si una corrección no le convence, coméntela en clase o en la asesoría.</p>
@@ -128,7 +131,7 @@ kbd{font-family:var(--mono);font-size:.82em;border:1px solid var(--tinta2);borde
       <h2 id="t-paginas">Páginas del examen</h2>
       <div class="paginas" id="paginas"></div>
       <input type="file" id="selector" accept="image/jpeg,image/png,image/webp" multiple hidden>
-      <span class="estado">Toque una ranura para elegir la foto de esa página, o arrastre las __NPAL__ fotos a la vez: se ordenan por nombre de archivo.</span>
+      <span class="estado">Toque una ranura para elegir la foto de esa página, o arrastre todas las fotos a la vez: se ordenan por nombre de archivo. Si el estudiante escribió en el respaldo o en hojas sueltas, agréguelas con «+ Agregar página», una por una, todas las que hagan falta.</span>
       <div class="fila solo-prof">
         <label class="campo"><span class="etiqueta">Estudiante</span><input id="nombre" placeholder="Se lee de la página 1 si se deja vacío"></label>
         <label class="campo"><span class="etiqueta">Identificación</span><input id="ident" placeholder="Opcional"></label>
@@ -244,21 +247,32 @@ const fmt = (x, d=1) => Number(x).toLocaleString("es-CO",{minimumFractionDigits:
 
 /* ---------- Ranuras de páginas ---------- */
 let ranuraActiva = 0;
+let MAXIMG = 20;   /* se ajusta al límite de imágenes por consulta de la cuenta */
+const etiquetaPag = i => i < NP ? `Página ${i+1}` : `Hoja adicional ${i-NP+1}`;
+const cortaPag = i => i < NP ? `Pág. ${i+1}` : `Adic. ${i-NP+1}`;
+function quitarRanura(i){
+  const f = estado.imgs[i]; if (f) URL.revokeObjectURL(f._url);
+  if (i < NP) estado.imgs[i] = null; else estado.imgs.splice(i, 1);
+  pintarRanuras();
+}
 function pintarRanuras(){
   const cont = $("paginas"); cont.innerHTML = "";
   estado.imgs.forEach((f, i) => {
     const r = document.createElement("div");
-    r.className = "ranura" + (f ? " llena" : "");
+    const et = etiquetaPag(i);
+    r.className = "ranura" + (f ? " llena" : "") + (i >= NP ? " extra" : "");
     r.tabIndex = 0; r.setAttribute("role","button");
-    r.setAttribute("aria-label", f ? `Página ${i+1}: ${f.name}. Toque para cambiarla` : `Elegir foto de la página ${i+1}`);
+    r.setAttribute("aria-label", f ? `${et}: ${f.name}. Toque para cambiarla` : `Elegir foto: ${et.toLowerCase()}`);
     if (f){
-      const img = document.createElement("img"); img.alt = `Página ${i+1}`; img.src = f._url; r.append(img);
-      const pie = document.createElement("span"); pie.className = "pie"; pie.textContent = `Pág. ${i+1} · ${f.name}`; r.append(pie);
-      const q = document.createElement("button"); q.className = "quitar"; q.type="button"; q.textContent = "×"; q.setAttribute("aria-label",`Quitar página ${i+1}`);
-      q.onclick = e => { e.stopPropagation(); URL.revokeObjectURL(f._url); estado.imgs[i] = null; pintarRanuras(); };
-      r.append(q);
+      const img = document.createElement("img"); img.alt = et; img.src = f._url; r.append(img);
+      const pie = document.createElement("span"); pie.className = "pie"; pie.textContent = `${cortaPag(i)} · ${f.name}`; r.append(pie);
     } else {
-      r.innerHTML = `<span class="num">${i+1}</span><span>Página ${i+1}</span>`;
+      r.innerHTML = i < NP ? `<span class="num">${i+1}</span><span>Página ${i+1}</span>` : `<span class="num">+${i-NP+1}</span><span>${et}</span>`;
+    }
+    if (f || i >= NP){
+      const q = document.createElement("button"); q.className = "quitar"; q.type="button"; q.textContent = "×"; q.setAttribute("aria-label",`Quitar: ${et.toLowerCase()}`);
+      q.onclick = e => { e.stopPropagation(); quitarRanura(i); };
+      r.append(q);
     }
     r.onclick = () => { ranuraActiva = i; $("selector").click(); };
     r.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); r.click(); } };
@@ -267,20 +281,40 @@ function pintarRanuras(){
     r.ondrop = e => { e.preventDefault(); e.stopPropagation(); r.classList.remove("arrastre"); recibir([...e.dataTransfer.files], i); };
     cont.append(r);
   });
-  $("calificar").disabled = !(sample && estado.imgs.every(Boolean));
+  if (estado.imgs.length < MAXIMG){
+    const m = document.createElement("div"); m.className = "ranura mas"; m.tabIndex = 0; m.setAttribute("role","button");
+    m.setAttribute("aria-label", "Agregar otra página: el respaldo de una hoja o una hoja adicional");
+    m.innerHTML = `<span class="num">+</span><span>Agregar página</span><span style="font-size:.78rem">respaldo u hoja adicional</span>`;
+    m.onclick = () => { estado.imgs.push(null); ranuraActiva = estado.imgs.length - 1; pintarRanuras(); $("selector").click(); };
+    m.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); m.click(); } };
+    m.ondragover = e => { e.preventDefault(); m.classList.add("arrastre"); };
+    m.ondragleave = () => m.classList.remove("arrastre");
+    m.ondrop = e => { e.preventDefault(); e.stopPropagation(); m.classList.remove("arrastre"); recibir([...e.dataTransfer.files], estado.imgs.length, true); };
+    cont.append(m);
+  }
+  $("calificar").disabled = !(sample && estado.imgs.some(Boolean));
 }
-function recibir(files, desde){
+function recibir(files, desde, agregar){
   files = files.filter(f => /^image\//.test(f.type));
   if (!files.length) return;
-  if (files.length > 1){ files.sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true})); desde = 0; }
-  files.slice(0, 4 - desde).forEach((f, k) => {
+  if (files.length > 1){ files.sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true})); if (!agregar && desde < NP) desde = 0; }
+  files.slice(0, Math.max(0, MAXIMG - desde)).forEach((f, k) => {
     const i = desde + k;
+    while (estado.imgs.length <= i) estado.imgs.push(null);
     if (estado.imgs[i]) URL.revokeObjectURL(estado.imgs[i]._url);
     f._url = URL.createObjectURL(f); estado.imgs[i] = f;
   });
+  /* una ranura adicional que quedó vacía (se canceló el selector) se quita al recibir otras fotos */
+  estado.imgs = estado.imgs.filter((f, i) => i < NP || f);
   pintarRanuras();
 }
-$("selector").onchange = e => { recibir([...e.target.files], ranuraActiva); e.target.value = ""; };
+function describirFotos(){
+  const fotos = estado.imgs.map((f, i) => f ? etiquetaPag(i).toLowerCase() : null).filter(Boolean);
+  const faltan = estado.imgs.slice(0, NP).map((f, i) => f ? null : `la página ${i+1}`).filter(Boolean);
+  return `Las ${fotos.length} imágenes son, en este orden: ${fotos.join(", ")} del examen resuelto a mano por un estudiante. El examen impreso tiene __NPAL__ páginas; las hojas adicionales son el respaldo de alguna hoja o continuaciones (el estudiante puede escribir «continúa en…»): úselas para completar la respuesta de cada apartado.` + (faltan.length ? ` No se subió la foto de ${faltan.join(" ni de ")}: lo que no aparezca en las imágenes vale 0, y dígalo en el comentario.` : "");
+}
+$("selector").onchange = e => { recibir([...e.target.files], ranuraActiva, ranuraActiva >= NP); e.target.value = ""; };
+$("selector").addEventListener("cancel", () => { estado.imgs = estado.imgs.filter((f, i) => i < NP || f); pintarRanuras(); });
 document.addEventListener("dragover", e => e.preventDefault());
 document.addEventListener("drop", e => { e.preventDefault(); recibir([...e.dataTransfer.files], 0); });
 
@@ -355,7 +389,7 @@ Solución de referencia: ${p.solucion}
 Apartados calificables:
 ${p.partes.map(x => `- id "${x.id}" (máximo ${x.max} puntos): ${x.txt}`).join("\n")}`).join("\n\n");
   return `Usted es profesor de física universitaria en Colombia y califica el ${EXAMEN.examen} de ${EXAMEN.curso} (${EXAMEN.tema}).
-Las __NPAL__ imágenes son, en orden, las páginas __LISTAPAG__ del examen resuelto a mano por un estudiante. Distribución: ${DISTRIB}. El estudiante puede haber escrito en otra parte de la hoja: busque la respuesta en todas las páginas.
+${describirFotos()} Distribución del examen impreso: ${DISTRIB}. El estudiante puede haber escrito en otra parte de la hoja: busque la respuesta en todas las imágenes.
 
 ${rub}
 
@@ -381,9 +415,9 @@ $("calificar").onclick = async () => {
   if (!sample) return;
   ctl = new AbortController();
   $("calificar").disabled = true; $("detener").hidden = false;
-  const est = $("estado"); est.className = "estado"; est.textContent = "Claude está leyendo las __NPAL__ páginas. Suele tardar entre 30 segundos y 2 minutos…";
+  const est = $("estado"); est.className = "estado"; const nf = estado.imgs.filter(Boolean).length; est.textContent = `Claude está leyendo ${nf === 1 ? "la foto" : `las ${nf} fotos`}. Suele tardar entre 30 segundos y 2 minutos…`;
   try {
-    const r = await sample.json(prompt(), {images: estado.imgs, modelTier: modo === "estudiante" ? "default" : "complex", signal: ctl.signal,
+    const r = await sample.json(prompt(), {images: estado.imgs.filter(Boolean), modelTier: modo === "estudiante" ? "default" : "complex", signal: ctl.signal,
       onText: () => { est.textContent = "Claude está escribiendo la calificación…"; }});
     const lista = Array.isArray(r?.apartados) ? r.apartados : [];
     estado.puntos = {}; estado.comentarios = {}; estado.lectura = {};
@@ -578,7 +612,7 @@ function aplicarModo(){
   $("titulo").textContent = est ? "Revise su __EXAMEN__" : "Calificador del __EXAMEN__";
   $("intro").textContent = est
     ? "Siga estos cinco pasos para que Claude revise su parcial desde su propia cuenta: le dirá qué hizo bien, qué revisar y podrá hacerle preguntas sobre cada problema."
-    : "Suba las __NPAL__ páginas del parcial resuelto por un estudiante. Claude lee las respuestas, las compara con la solución del examen y asigna puntos por apartado. Usted revisa cada puntaje y lo corrige si hace falta; la nota se recalcula sola en la escala de 0,0 a __ESCALA__.";
+    : "Suba las __NPAL__ páginas del parcial resuelto por un estudiante y, si escribió en el respaldo o en hojas adicionales, agréguelas con «+ Agregar página». Claude lee las respuestas, las compara con la solución del examen y asigna puntos por apartado. Usted revisa cada puntaje y lo corrige si hace falta; la nota se recalcula sola en la escala de 0,0 a __ESCALA__.";
   $("calificar").textContent = est ? "Analizar mi examen" : "Calificar";
   $("limpiar").textContent = est ? "Empezar de nuevo" : "Nuevo estudiante";
   document.querySelectorAll(".modo button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
@@ -589,7 +623,7 @@ window.addEventListener("hashchange", aplicarModo);
 
 /* ---------- Alternativa: instrucciones para el chat de Claude ---------- */
 function promptChat(){
-  return `Soy estudiante de ${EXAMEN.curso} (${EXAMEN.institucion}). Adjunto las fotos de las __NPAL__ páginas de mi ${EXAMEN.examen} de ${EXAMEN.tema}. ${DISTRIB[0].toUpperCase() + DISTRIB.slice(1)}.
+  return `Soy estudiante de ${EXAMEN.curso} (${EXAMEN.institucion}). Adjunto las fotos de las __NPAL__ páginas de mi ${EXAMEN.examen} de ${EXAMEN.tema}. ${DISTRIB[0].toUpperCase() + DISTRIB.slice(1)}. Si adjunto más fotos, son el respaldo de alguna hoja u hojas adicionales donde continué una respuesta: téngalas en cuenta.
 
 Por favor:
 0. Antes de evaluar cada problema, repita mi respuesta reescrita en LaTeX de la forma más literal posible: lo que escribí, en el orden en que lo escribí, con mis mismos errores y sin completar ni corregir nada; si algo no se lee, márquelo como [ilegible]. Así la evaluación se puede revisar aunque al compartir la conversación se pierdan las imágenes.
@@ -650,6 +684,7 @@ pintarRanuras(); pintarRubrica(); pintarHist(); pintarRetro(); aplicarModo();
     const lim = await s.limits().catch(() => null);
     if (!lim?.images){ mostrar("enviar imágenes a Claude con esta cuenta (el chat de preguntas sí funciona)"); return; }
     if (lim.images.maxCount < NP){ mostrar(`enviar más de ${lim.images.maxCount} imágenes por consulta y se necesitan ${NP} (el chat de preguntas sí funciona)`); return; }
+    if (lim.images.maxCount) MAXIMG = Math.min(MAXIMG, lim.images.maxCount);
     sample = s; document.body.dataset.claude = "si"; pintarRanuras();
   } catch { mostrar("consultar a Claude"); }
 })();
